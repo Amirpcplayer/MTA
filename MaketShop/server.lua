@@ -191,8 +191,25 @@ end
 local posEditors, posPreview = {}, {}
 
 local function getAdminRank(player)
-    local keys = {"pAdmin", "pAdminLevel", "Admin", "adminLevel", "adminRank"}
     local rank = 0
+
+    -- Read all replicated/local element data keys: different gamemode modules
+    -- may use different names for the same admin-level field.
+    local allData = getAllElementData and getAllElementData(player) or {}
+    for key, value in pairs(allData or {}) do
+        local normalized = tostring(key):lower()
+        if normalized:find("admin", 1, true) or normalized:find("staff", 1, true) then
+            local numeric = tonumber(value)
+            if numeric then rank = math.max(rank, numeric) end
+        end
+    end
+
+    -- Also query common Accounts field names in case the rank is not element data.
+    local keys = {
+        "pAdmin", "pAdminLevel", "pAdminRank", "pAdminlvl",
+        "Admin", "AdminLevel", "AdminRank", "adminLevel",
+        "adminRank", "admin", "staffLevel"
+    }
     for _, key in ipairs(keys) do
         local value = getElementData(player, key)
         if tonumber(value) then rank = math.max(rank, tonumber(value)) end
