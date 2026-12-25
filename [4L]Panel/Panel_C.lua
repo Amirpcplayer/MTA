@@ -91,14 +91,14 @@ end)
 
 addEventHandler("onClientMouseEnter",getRootElement(),function()
 	if stat[source] then
-		guiLabelSetColor(source,math.random(1,255),math.random(1,255),math.random(1,255))
+		guiLabelSetColor(source,95,185,255)
 		playClick()
 	end
 end)
 
 addEventHandler("onClientMouseLeave",getRootElement(),function()
 	if stat[source] then
-		guiLabelSetColor(source,math.random(255,255),math.random(255,255),math.random(255,255))
+		guiLabelSetColor(source,235,238,248)
 	end
 end)
 
@@ -118,16 +118,18 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 end)
 
 -- Shared page header for the refreshed F1 theme.
+local F1TitleFont = guiCreateFont("Files/IranSans.ttf", 20)
+local F1TabFont = guiCreateFont("Files/IranSans.ttf", 14)
 local function addF1Header(page, activePage, pageTitle)
     local title = guiCreateLabel(0.04, 0.045, 0.92, 0.055, pageTitle, true, page)
-    guiSetFont(title, "default-bold-small")
+    guiSetFont(title, F1TitleFont)
     guiLabelSetColor(title, 245, 247, 255)
     guiLabelSetHorizontalAlign(title, "center", false)
     local tabs = {"STATS", "SHOP", "SETTINGS", "SKILLS"}
     for index, tabName in ipairs(tabs) do
         local x = 0.245 + (index - 1) * 0.17
         local tab = guiCreateLabel(x, 0.115, 0.115, 0.035, tabName, true, page)
-        guiSetFont(tab, "default-bold-small")
+        guiSetFont(tab, F1TabFont)
         guiLabelSetHorizontalAlign(tab, "center", true)
         guiLabelSetVerticalAlign(tab, "center")
         if index == activePage then
