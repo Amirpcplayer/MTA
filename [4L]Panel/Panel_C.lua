@@ -1,5 +1,5 @@
 sx, sy = guiGetScreenSize()
-Status = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Status.png", false)
+Status = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
 guiSetAlpha(Status,1)
 
 ClickNext = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Status)
@@ -10,6 +10,8 @@ function playClick()
 end
 
 Labels = {}
+-- Player avatar uses the same numbered skin artwork as the /id resource.
+local StatsAvatar
 local StatsFont = guiCreateFont("Files/IranSans.ttf", 15)
 Labels[1] = guiCreateLabel(0.12, 0.232, 0.26, 0.04, "Nickname:", true, Status)
 Labels[2] = guiCreateLabel(0.12, 0.32, 0.27, 0.04, "Email:", true, Status)
@@ -25,6 +27,8 @@ Labels[11] = guiCreateLabel(0.6, 0.50, 0.26, 0.04, "Warns:", true, Status)
 Labels[12] = guiCreateLabel(0.6, 0.59, 0.26, 0.04, "Gold:", true, Status)
 Labels[13] = guiCreateLabel(0.6, 0.675, 0.26, 0.04, "Bank Money:", true, Status)
 Labels[14] = guiCreateLabel(0.6, 0.765, 0.26, 0.04, "Car Slot:", true, Status)
+StatsAvatar = guiCreateStaticImage(0.445, 0.19, 0.105, 0.19, "Imgs/avatar_overlay.png", true, Status)
+guiSetAlpha(StatsAvatar, 1)
 
 DefText = {}
 DefText[1] = "Nickname:"
@@ -63,6 +67,12 @@ stat = {}
 
 addEvent("SendDataToClientForStats",true)
 addEventHandler("SendDataToClientForStats",getLocalPlayer(),function(thePlayer,Stats)
+    if isElement(StatsAvatar) then
+        local skinID = tonumber(getElementModel(localPlayer)) or 0
+        local skinPath = ":ID/Files/Avatars/" .. tostring(skinID) .. ".png"
+        if not fileExists(skinPath) then skinPath = ":ID/Files/Avatars/0.png" end
+        guiStaticImageLoadImage(StatsAvatar, skinPath)
+    end
 	for i=1,14 do
 		guiSetText(Labels[i],DefText[i])
 		stat[Labels[i]] = true
@@ -106,14 +116,14 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 end)
 
 -- Main SHOP page and VIP SHOP are separate pages.
-ShopMain = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Shop.png", false)
+ShopMain = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
 -- Main SHOP items restored (Car Slot, Change Name, VIP, Color Name, Clear FP, Money).
-CarSlot = guiCreateStaticImage(sx*0.08, sy*0.225, sx*0.15, sy*0.225, "Imgs/CarSlot.png", false, ShopMain)
+CarSlot = guiCreateStaticImage(sx*0.08, sy*0.225, sx*0.15, sy*0.225, "Imgs/VehicleSlot.png", false, ShopMain)
 ChangeName = guiCreateStaticImage(sx*0.24, sy*0.225, sx*0.15, sy*0.225, "Imgs/ChangeName.png", false, ShopMain)
 VIP7 = guiCreateStaticImage(sx*0.40, sy*0.225, sx*0.15, sy*0.225, "Imgs/VIP-7.png", false, ShopMain)
 VIP30 = guiCreateStaticImage(sx*0.56, sy*0.225, sx*0.15, sy*0.225, "Imgs/VIP-30.png", false, ShopMain)
-ColorName = guiCreateStaticImage(sx*0.16, sy*0.465, sx*0.15, sy*0.225, "Imgs/ColorName.png", false, ShopMain)
-ClearFP = guiCreateStaticImage(sx*0.32, sy*0.465, sx*0.15, sy*0.225, "Imgs/ClearFP.png", false, ShopMain)
+ColorName = guiCreateStaticImage(sx*0.16, sy*0.465, sx*0.15, sy*0.225, "Imgs/ColorrName.png", false, ShopMain)
+ClearFP = guiCreateStaticImage(sx*0.32, sy*0.465, sx*0.15, sy*0.225, "Imgs/Clear30FP.png", false, ShopMain)
 Money = guiCreateStaticImage(sx*0.48, sy*0.465, sx*0.15, sy*0.225, "Imgs/Money.png", false, ShopMain)
 
 addEventHandler("onClientMouseEnter", root, function()
@@ -133,7 +143,7 @@ end)
 ShopMainNext = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, ShopMain)
 ShopMainBack = guiCreateStaticImage(sx*0.31, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
 
-Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-VIPShop.png", false)
+Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
 
 ClickNext2 = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
 
@@ -169,7 +179,7 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 end)
 
 -- VIP Shop: only Speaker packages are available for purchase.
-SpeakerMonth = guiCreateStaticImage(sx*0.21, sy*0.23, sx*0.19, sy*0.28, "Imgs/SpeakerMonth.png", false, Shop)
+SpeakerMonth = guiCreateStaticImage(sx*0.21, sy*0.23, sx*0.19, sy*0.28, "Imgs/Speaker_1Month.png", false, Shop)
 SpeakerYear = guiCreateStaticImage(sx*0.41, sy*0.23, sx*0.19, sy*0.28, "Imgs/SpeakerYear.png", false, Shop)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
@@ -258,11 +268,29 @@ function(element, hex)
 triggerServerEvent("setColorName", getLocalPlayer(), getLocalPlayer(), hex)
 end)
 
-Setting = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Settings.png", false)
+Setting = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
 
-Civilian = guiCreateStaticImage(sx*0.16, sy*0.3, sx*0.15, sy*0.225, "Imgs/Civilian.png", false, Setting)
-Faction = guiCreateStaticImage(sx*0.32, sy*0.3, sx*0.15, sy*0.225, "Imgs/Faction.png", false, Setting)
-House = guiCreateStaticImage(sx*0.48, sy*0.3, sx*0.15, sy*0.225, "Imgs/House.png", false, Setting)
+Civilian = guiCreateStaticImage(sx*0.16, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawn_Civilian.png", false, Setting)
+Faction = guiCreateStaticImage(sx*0.32, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawn_FactionFamily.png", false, Setting)
+House = guiCreateStaticImage(sx*0.48, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawn_House.png", false, Setting)
+
+-- The check PNG is a transparent overlay; matching each card's bounds keeps
+-- its checkmark pinned to the card's upper-right corner.
+SpawnActiveCivilian = guiCreateStaticImage(sx*0.16, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawnactive.png", false, Setting)
+SpawnActiveFaction = guiCreateStaticImage(sx*0.32, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawnactive.png", false, Setting)
+SpawnActiveHouse = guiCreateStaticImage(sx*0.48, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawnactive.png", false, Setting)
+guiSetProperty(SpawnActiveCivilian, "Visible", "False")
+guiSetProperty(SpawnActiveFaction, "Visible", "False")
+guiSetProperty(SpawnActiveHouse, "Visible", "False")
+
+local function setActiveSpawn(spawnID)
+    guiSetProperty(SpawnActiveCivilian, "Visible", tostring(tonumber(spawnID) or -1) == "0" and "True" or "False")
+    guiSetProperty(SpawnActiveFaction, "Visible", tostring(tonumber(spawnID) or -1) == "1" and "True" or "False")
+    guiSetProperty(SpawnActiveHouse, "Visible", tostring(tonumber(spawnID) or -1) == "2" and "True" or "False")
+end
+
+addEvent("F1SetSpawn", true)
+addEventHandler("F1SetSpawn", root, setActiveSpawn)
 
 ClickNext3 = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Setting)
 
@@ -304,7 +332,7 @@ end)
 
 ---------------------------------------------------------------------- Skills ----------------------------------------------------------------------
 
-Skills = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Skills.png", false)
+Skills = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
 
 ClickBackSkills = guiCreateStaticImage(sx*0.31, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
 
