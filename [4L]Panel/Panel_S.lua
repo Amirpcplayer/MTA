@@ -52,6 +52,23 @@ addEventHandler("requestDataFromServer", root, function()
     data[9] = getData("pNumber")
     data[10] = tostring(getData("pWarns")) .. "/3"
     data[11] = getData("pCarSlot")
+    local factionNames = {
+        [0]="Civilian", [1]="PD", [2]="FBI", [3]="NG", [4]="Medic",
+        [5]="ICA", [6]="Training", [7]="Khabar Negari", [9]="Mechanic"
+    }
+    local factionID = tonumber(getData("pFaction")) or 0
+    data.factionID = factionID
+    data.factionName = factionNames[factionID] or (factionID == 0 and "Civilian" or ("Faction "..factionID))
+    data.factionRank = factionID == 0 and "-" or tostring(getData("pFactionRank"))
+    data.fp = tonumber(getData("pFactionPunish")) or 0
+    data.fw = tonumber(getData("pFactionWarn")) or 0
+    data.playtime = getData("pPlayTime")
+    data.register = getData("pRegisterDate")
+    data.lastlogin = getData("pLastLogin")
+    data.age = getData("pAge")
+    data.phone = getData("pNumber")
+    data.warns = getData("pWarns")
+    data.carSlots = getData("pCarSlot")
 
     triggerClientEvent(thePlayer, "SendDataToClientForStats", thePlayer, thePlayer, StatsData)
     triggerClientEvent(thePlayer, "F1SetSpawn", thePlayer, tonumber(getData("pSpawn")) or 0)
@@ -315,22 +332,52 @@ addEventHandler("Money",getRootElement(),function(thePlayer)
 end)
 
 addEvent("House",true)
-addEventHandler("House",getRootElement(),function(thePlayer)
-	accSys:SetPlayerData(thePlayer,"pSpawn",2)
-    triggerClientEvent(thePlayer, "F1SetSpawn", thePlayer, 2)
-	exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Spawn Khod Ra Be House Kardid","success")
+addEventHandler("House",root,function()
+    local thePlayer = client
+    if not isElement(thePlayer) then return end
+    accSys:SetPlayerData(thePlayer,"pSpawn",2)
+    triggerClientEvent(thePlayer,"F1SetSpawn",thePlayer,2)
+    exports["[4L]Notification"]:addNotification(thePlayer,"Spawn shoma be House set shod.","success")
 end)
 addEvent("Civilian",true)
-addEventHandler("Civilian",getRootElement(),function(thePlayer)
-	accSys:SetPlayerData(thePlayer,"pSpawn",0)
-    triggerClientEvent(thePlayer, "F1SetSpawn", thePlayer, 0)
-	exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Spawn Khod Ra Be Civilian Kardid","success")
+addEventHandler("Civilian",root,function()
+    local thePlayer = client
+    if not isElement(thePlayer) then return end
+    accSys:SetPlayerData(thePlayer,"pSpawn",0)
+    triggerClientEvent(thePlayer,"F1SetSpawn",thePlayer,0)
+    exports["[4L]Notification"]:addNotification(thePlayer,"Spawn shoma be Civilian set shod.","success")
 end)
 addEvent("Faction",true)
-addEventHandler("Faction",getRootElement(),function(thePlayer)
-	accSys:SetPlayerData(thePlayer,"pSpawn",1)
-    triggerClientEvent(thePlayer, "F1SetSpawn", thePlayer, 1)
-	exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Spawn Khod Ra Be Faction Kardid","success")
+addEventHandler("Faction",root,function()
+    local thePlayer = client
+    if not isElement(thePlayer) then return end
+    accSys:SetPlayerData(thePlayer,"pSpawn",1)
+    triggerClientEvent(thePlayer,"F1SetSpawn",thePlayer,1)
+    exports["[4L]Notification"]:addNotification(thePlayer,"Spawn shoma be Faction set shod.","success")
+end)
+
+-- Last Location is persisted per account. Death temporarily uses Civilian spawn.
+addEvent("LastLocation",true)
+addEventHandler("LastLocation",root,function()
+    local p = client
+    if not isElement(p) then return end
+    f1SaveLastLocation(p)
+    local id = f1id(p)
+    if id < 1 then return end
+    dbQuery(function(qh,player)
+        if not isElement(player) then dbFree(qh); return end
+        local rows = dbPoll(qh,0) or {}
+        if #rows == 0 then
+            accSys:SetPlayerData(player,"pSpawn",0)
+            triggerClientEvent(player,"F1SetSpawn",player,0)
+            exports["[4L]Notification"]:addNotification(player,"Hanooz Last Locationi baraye hesab shoma sabt نشده؛ Civilian entekhab shod.","error")
+        else
+            accSys:SetPlayerData(player,"pSpawn",3)
+            triggerClientEvent(player,"F1SetSpawn",player,3)
+            exports["[4L]Notification"]:addNotification(player,"Last Location baraye spawn baadi entekhab shod.","success")
+        end
+        dbFree(qh)
+    end,{p},f1db(),"SELECT player_id FROM f1_last_locations WHERE player_id=? LIMIT 1",id)
 end)
 
 -- Legacy /maket command and old VIP maket purchase handlers removed.
@@ -373,7 +420,61 @@ local function f1id(p) return tonumber(accSys:GetPlayerData(p,"pID")) or 0 end
 addEventHandler("onResourceStart",resourceRoot,function()
  dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_level_reward_claims (player_id INT NOT NULL,reward_level INT NOT NULL,claimed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(player_id,reward_level)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
  dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_referrals (referred_id INT NOT NULL,referrer_id INT NOT NULL,created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(referred_id),KEY(referrer_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
+ dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_last_locations (player_id INT NOT NULL PRIMARY KEY,x DOUBLE NOT NULL,y DOUBLE NOT NULL,z DOUBLE NOT NULL,interior INT NOT NULL DEFAULT 0,dimension INT NOT NULL DEFAULT 0,rotation FLOAT NOT NULL DEFAULT 0,updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
 end)
+
+local function f1SaveLastLocation(p)
+    if not isElement(p) or getElementData(p,"loggedIn") ~= true then return end
+    local id = f1id(p)
+    if id < 1 or isPedDead(p) then return end
+    local x,y,z = getElementPosition(p)
+    local _,_,rz = getElementRotation(p)
+    dbExec(f1db(),"INSERT INTO f1_last_locations (player_id,x,y,z,interior,dimension,rotation) VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE x=VALUES(x),y=VALUES(y),z=VALUES(z),interior=VALUES(interior),dimension=VALUES(dimension),rotation=VALUES(rotation)",id,x,y,z,getElementInterior(p),getElementDimension(p),rz)
+end
+
+local function f1ApplyLastLocation(p)
+    if not isElement(p) or getElementData(p,"loggedIn") ~= true or isPedDead(p) then return end
+    local id = f1id(p)
+    if id < 1 then return end
+    dbQuery(function(qh,player)
+        if not isElement(player) then dbFree(qh); return end
+        local rows = dbPoll(qh,0) or {}
+        local row = rows[1]
+        if row and tonumber(accSys:GetPlayerData(player,"pSpawn")) == 3 then
+            setElementInterior(player,tonumber(row.interior) or 0)
+            setElementDimension(player,tonumber(row.dimension) or 0)
+            setElementPosition(player,tonumber(row.x),tonumber(row.y),tonumber(row.z))
+            setPedRotation(player,tonumber(row.rotation) or 0)
+        end
+        dbFree(qh)
+    end,{p},f1db(),"SELECT x,y,z,interior,dimension,rotation FROM f1_last_locations WHERE player_id=? LIMIT 1",id)
+end
+
+addEventHandler("onPlayerQuit",root,function() f1SaveLastLocation(source) end)
+addEventHandler("onElementDataChange",root,function(key,oldValue,newValue)
+    if getElementType(source) ~= "player" or key ~= "loggedIn" or newValue ~= true then return end
+    local p = source
+    setTimer(function() f1ApplyLastLocation(p) end,1800,1)
+end)
+addEventHandler("onPlayerWasted",root,function()
+    local p = source
+    local selected = tonumber(accSys:GetPlayerData(p,"pSpawn")) or 0
+    setElementData(p,"f1SavedSpawnChoice",selected,false)
+    accSys:SetPlayerData(p,"pSpawn",0)
+end)
+addEventHandler("onPlayerSpawn",root,function()
+    local p = source
+    local selected = getElementData(p,"f1SavedSpawnChoice")
+    if selected ~= false and selected ~= nil then
+        setElementData(p,"f1SavedSpawnChoice",false,false)
+        setTimer(function()
+            if isElement(p) and getElementData(p,"loggedIn") == true then
+                accSys:SetPlayerData(p,"pSpawn",tonumber(selected) or 0)
+            end
+        end,1200,1)
+    end
+end)
+
 local function f1SendRewards(p)
  if not isElement(p) then return end
  local id=f1id(p); local level=tonumber(accSys:GetPlayerData(p,"pLevel")) or 1
