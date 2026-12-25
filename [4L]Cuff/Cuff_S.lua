@@ -28,9 +28,10 @@ local function findTarget(player, value)
     local byID = tonumber(value)
     for _, target in ipairs(getElementsByType("player")) do
         if target ~= player then
-            local id = tonumber(accSys:GetPlayerData(target, "pID"))
+            local visibleID = tonumber(getElementData(target, "ID"))
+            local accountID = tonumber(accSys:GetPlayerData(target, "pID"))
             local name = getPlayerName(target):gsub("#%x%x%x%x%x%x", "")
-            if (byID and id == byID) or name:lower() == tostring(value):lower() then
+            if (byID and (visibleID == byID or accountID == byID)) or name:lower() == tostring(value):lower() then
                 return target
             end
         end
@@ -63,6 +64,7 @@ local function applyCuff(target, officer)
     if stage == 0 then
         setElementData(target, "cuff:stage", 1, true)
         setElementData(target, "inCuffp", true, true)
+        setElementData(target, "iscuff", true, true)
         toggleControl(target, "enter_exit", false)
         toggleControl(target, "enter_passenger", false)
         setPedAnimation(target, "POLICE", "CopTraf_Away", -1, true, false, false, false)
@@ -74,6 +76,7 @@ local function applyCuff(target, officer)
     if isPedInVehicle(target) then removePedFromVehicle(target) end
     setElementData(target, "cuff:stage", 2, true)
     setElementData(target, "inCuffp", true, true)
+    setElementData(target, "iscuff", true, true)
     toggleAllControls(target, false)
     setElementFrozen(target, true)
     setPedAnimation(target, "CRACK", "crckdeth2", -1, false, false, false, true)
@@ -117,6 +120,7 @@ addCommandHandler("uncuff", function(player, _, targetArg)
     end
     setElementData(target, "cuff:stage", 0, true)
     setElementData(target, "inCuffp", false, true)
+    setElementData(target, "iscuff", false, true)
     setElementFrozen(target, false)
     toggleAllControls(target, true)
     toggleControl(target, "enter_exit", true)
