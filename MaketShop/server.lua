@@ -191,41 +191,13 @@ end
 local posEditors, posPreview = {}, {}
 
 local function getAdminRank(player)
-    local rank = 0
-
-    -- Read all replicated/local element data keys: different gamemode modules
-    -- may use different names for the same admin-level field.
-    local allData = getAllElementData and getAllElementData(player) or {}
-    for key, value in pairs(allData or {}) do
-        local normalized = tostring(key):lower()
-        if normalized:find("admin", 1, true) or normalized:find("staff", 1, true) then
-            local numeric = tonumber(value)
-            if numeric then rank = math.max(rank, numeric) end
-        end
-    end
-
-    -- Also query common Accounts field names in case the rank is not element data.
-    local keys = {
-        "pAdmin", "pAdminLevel", "pAdminRank", "pAdminlvl",
-        "Admin", "AdminLevel", "AdminRank", "adminLevel",
-        "adminRank", "admin", "staffLevel"
-    }
-    for _, key in ipairs(keys) do
-        local value = getElementData(player, key)
-        if tonumber(value) then rank = math.max(rank, tonumber(value)) end
-        local ok, accountValue = pcall(function()
-            return accSys:GetPlayerData(player, key)
-        end)
-        if ok and tonumber(accountValue) then
-            rank = math.max(rank, tonumber(accountValue))
-        end
-    end
-    return rank
+    -- This gamemode stores the admin rank in accounts.pAdmin.
+    local value = accSys:GetPlayerData(player, "pAdmin")
+    return tonumber(value) or 0
 end
 
 local function canUsePosBag(player)
     return getAdminRank(player) >= 12
-        or hasObjectPermissionTo(player, "command.posbag", false)
 end
 
 local function destroyPosPreview(player)
@@ -278,10 +250,14 @@ local function getEditorData()
 end
 
 local function openPosBag(player)
-    if not validPlayer(player) or not canUsePosBag(player) then
-        chat(player, "Shoma dastresi estefade az in panel ra nadarid.", 255, 90, 90)
+    if not isElement(player) or getElementType(player) ~= "player" then return end
+
+    local rank = getAdminRank(player)
+    if rank < 12 then
+        chat(player, "Dastresi nadarid. Admin rank detect shode: "..tostring(rank).." (niyaz: 12+)", 255, 90, 90)
         return
     end
+
     posEditors[player] = true
     local firstKey = order[1]
     createPosPreview(player, firstKey)
