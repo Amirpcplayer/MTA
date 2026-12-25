@@ -9,13 +9,53 @@ local BOT = { x=207.1016, y=-127.6844, z=1003.5078, int=3, dim=0 }
 
 -- Every accessory is attached to the same back bone as the Sniper.
 -- Offsets are individually adjusted for each model so the props sit on the back.
+-- =========================================================
+-- ACCESSORY ATTACH SETTINGS - edit values in this section only
+--
+-- bone: 3 = upper back, 2 = pelvis/waist. Change only if needed.
+-- pos:  x = left/right, y = forward/back, z = up/down.
+-- rot:  rx/ry/rz = rotation in degrees.
+-- scale: object size.
+-- Each entry inside parts = one attached object (Katana uses two).
+-- =========================================================
 local items = {
-    m4      = { name="M4", price=15000, models={356}, bones={3}, scales={1.0}, offsets={{0.02,-0.20,0.015,0,90,90}} },
-    ak47    = { name="AK47", price=17000, models={355}, bones={3}, scales={1.0}, offsets={{0.015,-0.20,0.005,0,90,90}} },
-    katana  = { name="Katana", price=20000, models={339,339}, bones={3,3}, scales={0.92,0.92}, offsets={{0.115,-0.205,0.145,0,90,66},{-0.115,-0.205,0.145,0,90,114}} },
-    sniper  = { name="Sniper", price=30000, models={358}, bones={3}, scales={1.0}, offsets={{0.02,-0.20,0,0,90,90}} },
-    money   = { name="Money", price=10000, models={1550}, bones={2}, scales={0.68}, offsets={{0,-0.155,-0.105,0,0,0}} },
-    deagle  = { name="Deagle", price=5000, models={348}, bones={2}, scales={0.9}, offsets={{0.075,-0.105,-0.075,0,90,90}} }
+    m4 = {
+        name="M4", price=15000,
+        parts={
+            { model=356, bone=3, scale=1.0, pos={0.02,-0.20,0.015}, rot={0,90,90} }
+        }
+    },
+    ak47 = {
+        name="AK47", price=17000,
+        parts={
+            { model=355, bone=3, scale=1.0, pos={0.015,-0.20,0.005}, rot={0,90,90} }
+        }
+    },
+    katana = {
+        name="Katana", price=20000,
+        parts={
+            { model=339, bone=3, scale=0.92, pos={0.115,-0.205,0.145}, rot={0,90,66} },
+            { model=339, bone=3, scale=0.92, pos={-0.115,-0.205,0.145}, rot={0,90,114} }
+        }
+    },
+    sniper = {
+        name="Sniper", price=30000,
+        parts={
+            { model=358, bone=3, scale=1.0, pos={0.02,-0.20,0}, rot={0,90,90} }
+        }
+    },
+    money = {
+        name="Money", price=10000,
+        parts={
+            { model=1550, bone=2, scale=0.68, pos={0,-0.155,-0.105}, rot={0,0,0} }
+        }
+    },
+    deagle = {
+        name="Deagle", price=5000,
+        parts={
+            { model=348, bone=2, scale=0.9, pos={0.075,-0.105,-0.075}, rot={0,90,90} }
+        }
+    }
 }
 local order = {"m4","ak47","katana","sniper","money","deagle"}
 local owned, attached, mode, nearNPC = {}, {}, {}, {}
@@ -61,18 +101,18 @@ local function applyItem(player, key)
     destroyAttachments(player, key)
     attached[player][key] = {}
 
-    for i, model in ipairs(data.models) do
-        local object = createObject(model, 0, 0, 0)
+    for _, part in ipairs(data.parts or {}) do
+        local object = createObject(part.model, 0, 0, 0)
         if object then
             setElementDoubleSided(object, true)
             setElementCollisionsEnabled(object, false)
-            if data.scales and data.scales[i] then setObjectScale(object, data.scales[i]) end
+            setObjectScale(object, part.scale or 1)
             setElementInterior(object, getElementInterior(player))
             setElementDimension(object, getElementDimension(player))
-            local o = data.offsets[i]
+            local p, r = part.pos, part.rot
             local ok = attachSys:attachElementToBone(
-                object, player, data.bones[i],
-                o[1],o[2],o[3],o[4],o[5],o[6]
+                object, player, part.bone,
+                p[1],p[2],p[3],r[1],r[2],r[3]
             )
             if not ok then
                 destroyElement(object)
