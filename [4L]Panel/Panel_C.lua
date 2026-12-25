@@ -2,7 +2,7 @@ sx, sy = guiGetScreenSize()
 Status = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Status.png", false)
 guiSetAlpha(Status,1)
 
-ClickNext = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Status)
+ClickNext = guiCreateStaticImage(sx*0.41, sy*0.725+5, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Status)
 
 function playClick()
 	local ClickSound = playSound("Sounds/Click.mp3",false)
@@ -130,14 +130,14 @@ addEventHandler("onClientMouseLeave", root, function()
     end
 end)
 
-ShopMainNext = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, ShopMain)
-ShopMainBack = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
+ShopMainNext = guiCreateStaticImage(sx*0.41, sy*0.725+5, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, ShopMain)
+ShopMainBack = guiCreateStaticImage(sx*0.31, sy*0.725+5, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
 
 Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-VIPShop.png", false)
 
-ClickNext2 = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
+ClickNext2 = guiCreateStaticImage(sx*0.41, sy*0.725+5, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
 
-ClickBack = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Shop)
+ClickBack = guiCreateStaticImage(sx*0.31, sy*0.725+5, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Shop)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
 	if (source == ClickNext2) then
@@ -264,9 +264,9 @@ Civilian = guiCreateStaticImage(sx*0.16, sy*0.3, sx*0.15, sy*0.225, "Imgs/Civili
 Faction = guiCreateStaticImage(sx*0.32, sy*0.3, sx*0.15, sy*0.225, "Imgs/Faction.png", false, Setting)
 House = guiCreateStaticImage(sx*0.48, sy*0.3, sx*0.15, sy*0.225, "Imgs/House.png", false, Setting)
 
-ClickNext3 = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Setting)
+ClickNext3 = guiCreateStaticImage(sx*0.41, sy*0.725+5, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Setting)
 
-ClickBack2 = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Setting)
+ClickBack2 = guiCreateStaticImage(sx*0.31, sy*0.725+5, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Setting)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
 	if (source == Civilian) then
@@ -306,7 +306,7 @@ end)
 
 Skills = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Skills.png", false)
 
-ClickBackSkills = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
+ClickBackSkills = guiCreateStaticImage(sx*0.31, sy*0.725+5, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
 
 SkillsGun = {}
 LabelSkillsGun = {}
