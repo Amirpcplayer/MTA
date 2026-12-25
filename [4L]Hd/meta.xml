@@ -129,14 +129,12 @@
 	<file src="files/Gunskin/ak47.txd" />
 	<file src="files/Gunskin/ak47.dff" />
 
+	<file src="files/Gunskin/Combat.txd" />
+	<file src="files/Gunskin/Combat.dff" />
+
         <file src="files/Gunskin/desert_eagle.txd" />
 	<file src="files/Gunskin/desert_eagle.dff" />
 
-        <file src="files/Gunskin/grenade.txd" />
-	<file src="files/Gunskin/grenade.dff" />
-
-        <file src="files/Gunskin/knifecur.txd" />
-	<file src="files/Gunskin/knifecur.dff" />
 
         <file src="files/Gunskin/m4.txd" />
 	<file src="files/Gunskin/m4.dff" />
@@ -144,8 +142,6 @@
         <file src="files/Gunskin/mp5lng.txd" />
 	<file src="files/Gunskin/mp5lng.dff" />
 	
-	<file src="files/Gunskin/339.txd" />
-	<file src="files/Gunskin/339.dff" />
 
         
 
@@ -154,6 +150,9 @@
 
         <file src="files/Gunskin/shotgspa.txd" />
 	<file src="files/Gunskin/shotgspa.dff" />
+
+        <file src="files/Gunskin/silenced.txd" />
+	<file src="files/Gunskin/silenced.dff" />
 
 
 	<file src="files/Gunskin/colt45.txd" />
@@ -165,8 +164,7 @@
 	<file src="files/Gunskin/rifle.txd" />
 	<file src="files/Gunskin/rifle.dff" />
 	
-	<file src="files/Gunskin/rocketla.txd" />
-	<file src="files/Gunskin/rocketla.dff" />
+
 	
 	<file src="files/Gunskin/sawnoff.txd" />
 	<file src="files/Gunskin/sawnoff.dff" />
