@@ -38,6 +38,7 @@
     <file src="Imgs/spawn_FactionFamily.png" type="client" />
     <file src="Imgs/spawn_House.png" type="client" />
     <file src="Imgs/spawnactive.png" type="client" />
+	    <file src="Imgs/Speaker_Lifetime.png" type="client" />
 	<!-- Sounds -->
     <file src="Sounds/Click.mp3" type="client" />
 	<!-- Files -->
