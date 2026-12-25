@@ -191,9 +191,13 @@ end
 local posEditors, posPreview = {}, {}
 
 local function getAdminRank(player)
-    -- This gamemode stores the admin rank in accounts.pAdmin.
-    local value = accSys:GetPlayerData(player, "pAdmin")
-    return tonumber(value) or 0
+    -- Use the same exported account API used by the Staff resource.
+    local ok, value = pcall(function()
+        return exports["[4L]Accounts"]:GetPlayerData(player, "pAdmin")
+    end)
+    if ok then return tonumber(value) or 0 end
+    outputDebugString("[MaketShop/posbag] GetPlayerData failed: "..tostring(value), 1)
+    return 0
 end
 
 local function canUsePosBag(player)
@@ -252,7 +256,15 @@ end
 local function openPosBag(player)
     if not isElement(player) or getElementType(player) ~= "player" then return end
 
+    local loggedIn = getElementData(player, "loggedIn") == true
     local rank = getAdminRank(player)
+    outputDebugString("[MaketShop/posbag] command reached; player="..getPlayerName(player)
+        .."; loggedIn="..tostring(loggedIn).."; pAdmin="..tostring(rank), 3)
+
+    if not loggedIn then
+        chat(player, "Hesab shoma login nist; lotfan relog konid.", 255, 90, 90)
+        return
+    end
     if rank < 12 then
         chat(player, "Dastresi nadarid. Admin rank detect shode: "..tostring(rank).." (niyaz: 12+)", 255, 90, 90)
         return
@@ -261,8 +273,9 @@ local function openPosBag(player)
     posEditors[player] = true
     local firstKey = order[1]
     createPosPreview(player, firstKey)
-    triggerClientEvent(player, "maket:posbag:open", resourceRoot, getEditorData(), order)
-    chat(player, "Panel edit maket baz shod. Baraye sabt nahaei Save ra bezanid.", 100, 255, 120)
+    local sent = triggerClientEvent(player, "maket:posbag:open", resourceRoot, getEditorData(), order)
+    outputDebugString("[MaketShop/posbag] open event sent="..tostring(sent), 3)
+    chat(player, sent and "Darkhast baz kardan panel ersal shod." or "Ersal panel be client namovafagh bood; F8/server log ra check konid.", sent and 100 or 255, sent and 255 or 90, sent and 120 or 90)
 end
 addCommandHandler("posbag", openPosBag)
 
