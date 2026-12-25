@@ -79,7 +79,6 @@ local function profile()
  image("avatarOverlay",170,193,161,161)
  image("account",362,193,592,161)
  image("wallet",850,193,592,161)
- text("ID",378,216,40,22,C.muted,.75,font.small,"center")
  text(ui.refCode,378,235,40,26,C.white,.9,font.bold,"center")
  text(tostring(ui.stats[1] or getPlayerName(localPlayer)),474,214,260,36,C.white,1.15,font.bold)
  text("Level: "..tostring(ui.level).."   Membership: "..tostring(ui.stats[7] or "No").."   Play Time: "..tostring(ui.stats.playtime or "0"),362,266,575,26,C.muted,.78,font.reg)
@@ -189,7 +188,7 @@ local function settingsPage()
   local x=925+col*125; local y=455+row*116
   rounded(x,y,105,82,tocolor(28,29,45,230))
   path("Files/setting/"..v[2],x+22,y+7,61,55)
-  text(v[1],x-4,y+59,113,21,C.white,.64,font.reg,"center")
+  -- Spawn artwork already contains its own label; do not draw a second caption.
   if ui.spawn==i then text("✓",x+77,y-6,23,23,C.green,1,font.bold,"center") end
  end
 end
