@@ -53,7 +53,7 @@ addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
 		end
 		if mafiaQuery then dbFree(mafiaQuery) end
 	end
-	StatsData[thePlayer][2] = #memberships > 0 and table.concat(memberships, " / ") or "Civilian"
+	StatsData[thePlayer][2] = #memberships > 0 and table.concat(memberships, " / ") or "None"
 	StatsData[thePlayer][3] = accSys:GetPlayerData(thePlayer,"pID")
 	StatsData[thePlayer][4] = accSys:GetPlayerData(thePlayer,"pLevel")
 	
