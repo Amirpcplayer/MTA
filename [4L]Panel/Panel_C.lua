@@ -1,223 +1,325 @@
 sx, sy = guiGetScreenSize()
 
-local panelW, panelH = sx * 0.80, sy * 0.78
-local panelX, panelY = (sx - panelW) / 2, (sy - panelH) / 2
-Status = guiCreateStaticImage(panelX, panelY, panelW, panelH, "Imgs/bg.png", false)
-guiSetAlpha(Status, 1)
+local screenW, screenH = guiGetScreenSize()
+local panelW, panelH = math.min(screenW * 0.90, 1440), math.min(screenH * 0.88, 900)
+local panelX, panelY = (screenW - panelW) / 2, (screenH - panelH) / 2
 
-local function makeFont(size)
-    return guiCreateFont("Files/IranSans.ttf", size) or "default"
-end
-
-local titleFont = makeFont(16)
-local statFont = makeFont(11)
-local detailFont = makeFont(9)
-local headingFont = makeFont(14)
-
-local function createLabel(x, y, w, h, value, font, color, parent)
-    local label = guiCreateLabel(x, y, w, h, value, true, parent or Status)
-    guiSetFont(label, font)
-    guiLabelSetColor(label, color[1], color[2], color[3])
-    guiLabelSetVerticalAlign(label, "center")
-    guiLabelSetHorizontalAlign(label, "left", false)
-    return label
-end
-
-local function playClick()
-    local sound = playSound("Sounds/Click.mp3", false)
-    if sound then setSoundVolume(sound, 0.75) end
-end
-
--- Character portrait on the left; the ID resource supplies numbered skin portraits.
-local StatsAvatar = guiCreateStaticImage(0.055, 0.095, 0.100, 0.165, ":ID/Files/Avatars/0.png", true, Status)
-local StatsAvatarFrame = guiCreateStaticImage(0.055, 0.095, 0.100, 0.165, "Imgs/avatar_overlay.png", true, Status)
-guiSetAlpha(StatsAvatar, 1)
-guiSetAlpha(StatsAvatarFrame, 1)
-
--- Two rows of three account stats, placed to the right of the portrait.
-local statLabels = {}
-local statFields = {
-    {"Name", 1}, {"Money", 2}, {"Bank-Money", 3},
-    {"Referral", 4}, {"Level", 5}, {"Gold", 6}
+local colors = {
+    background = tocolor(7, 8, 20, 248),
+    header = tocolor(12, 12, 30, 250),
+    card = tocolor(19, 20, 42, 245),
+    cardHover = tocolor(34, 24, 66, 250),
+    border = tocolor(102, 47, 210, 210),
+    borderSoft = tocolor(82, 61, 140, 150),
+    purple = tocolor(166, 93, 255, 255),
+    white = tocolor(245, 242, 255, 255),
+    muted = tocolor(166, 164, 190, 255),
+    gold = tocolor(255, 197, 62, 255),
+    green = tocolor(91, 220, 130, 255),
+    blue = tocolor(92, 155, 255, 255)
 }
-local statXs = {0.205, 0.385, 0.565}
-local statYs = {0.105, 0.215}
-for index, item in ipairs(statFields) do
-    local row = math.floor((index - 1) / 3) + 1
-    local col = ((index - 1) % 3) + 1
-    statLabels[item[2]] = createLabel(statXs[col], statYs[row], 0.17, 0.060,
-        item[1] .. " : -", statFont, {235, 238, 248})
-end
 
--- Additional account details in one horizontal row below the portrait.
-local detailFields = {
-    {"Member Ship", 7}, {"Respect", 8}, {"Phone-Number", 9},
-    {"Warns", 10}, {"Car Slot", 11}
-}
-local detailXs = {0.045, 0.235, 0.425, 0.615, 0.805}
-local detailLabels = {}
-for index, item in ipairs(detailFields) do
-    detailLabels[item[2]] = createLabel(detailXs[index], 0.325, 0.17, 0.045,
-        item[1] .. " : -", detailFont, {190, 202, 222})
-end
-
-local shopTitle = createLabel(0.35, 0.395, 0.30, 0.040, "SHOP", headingFont, {90, 190, 255})
-guiLabelSetHorizontalAlign(shopTitle, "center", true)
-
--- Five shop products in a single centered row.
-local productWidth = 0.090
-local productHeight = productWidth * panelW / ((115 / 79) * panelH)
-local productY = 0.445
-local productXs = {0.095, 0.275, 0.455, 0.635, 0.815}
-local products = {}
-products.CarSlot = guiCreateStaticImage(productXs[1], productY, productWidth, productHeight, "Imgs/VehicleSlot.png", true, Status)
-products.ClearFP = guiCreateStaticImage(productXs[2], productY, productWidth, productHeight, "Imgs/Clear30FP.png", true, Status)
-products.ColorName = guiCreateStaticImage(productXs[3], productY, productWidth, productHeight, "Imgs/ColorrName.png", true, Status)
-products.SpeakerMonth = guiCreateStaticImage(productXs[4], productY, productWidth, productHeight, "Imgs/Speaker_1Month.png", true, Status)
-products.SpeakerLife = guiCreateStaticImage(productXs[5], productY, productWidth, productHeight, "Imgs/Speaker_Lifetime.png", true, Status)
-
-local spawnTitle = createLabel(0.35, 0.585, 0.30, 0.040, "SPAWN", headingFont, {90, 190, 255})
-guiLabelSetHorizontalAlign(spawnTitle, "center", true)
-
--- Spawn choices sit beneath SHOP; the remaining lower area is intentionally clear.
-local spawnWidth = 0.100
-local spawnHeight = spawnWidth * panelW / ((97 / 79) * panelH)
-local spawnY = 0.635
-local spawnXs = {0.245, 0.450, 0.655}
-local Civilian = guiCreateStaticImage(spawnXs[1], spawnY, spawnWidth, spawnHeight, "Imgs/spawn_Civilian.png", true, Status)
-local Faction = guiCreateStaticImage(spawnXs[2], spawnY, spawnWidth, spawnHeight, "Imgs/spawn_FactionFamily.png", true, Status)
-local House = guiCreateStaticImage(spawnXs[3], spawnY, spawnWidth, spawnHeight, "Imgs/spawn_House.png", true, Status)
-local SpawnActiveCivilian = guiCreateStaticImage(spawnXs[1], spawnY, spawnWidth, spawnHeight, "Imgs/spawnactive.png", true, Status)
-local SpawnActiveFaction = guiCreateStaticImage(spawnXs[2], spawnY, spawnWidth, spawnHeight, "Imgs/spawnactive.png", true, Status)
-local SpawnActiveHouse = guiCreateStaticImage(spawnXs[3], spawnY, spawnWidth, spawnHeight, "Imgs/spawnactive.png", true, Status)
-guiSetProperty(SpawnActiveCivilian, "Visible", "False")
-guiSetProperty(SpawnActiveFaction, "Visible", "False")
-guiSetProperty(SpawnActiveHouse, "Visible", "False")
-
-local function setActiveSpawn(id)
-    id = tonumber(id) or -1
-    guiSetProperty(SpawnActiveCivilian, "Visible", id == 0 and "True" or "False")
-    guiSetProperty(SpawnActiveFaction, "Visible", id == 1 and "True" or "False")
-    guiSetProperty(SpawnActiveHouse, "Visible", id == 2 and "True" or "False")
-end
-addEvent("F1SetSpawn", true)
-addEventHandler("F1SetSpawn", root, setActiveSpawn)
-
-local function updateAvatar()
-    if not isElement(StatsAvatar) then return end
-    local skinID = tonumber(getElementModel(localPlayer)) or 0
-    local skinPath = ":ID/Files/Avatars/" .. tostring(skinID) .. ".png"
-    if not fileExists(skinPath) then skinPath = ":ID/Files/Avatars/0.png" end
-    guiStaticImageLoadImage(StatsAvatar, skinPath)
-end
-
-local function setStat(index, label, value)
-    if isElement(statLabels[index]) then
-        guiSetText(statLabels[index], label .. " : " .. tostring(value == nil and "-" or value))
-    end
-end
-
-local function setDetail(index, label, value)
-    if isElement(detailLabels[index]) then
-        guiSetText(detailLabels[index], label .. " : " .. tostring(value == nil and "-" or value))
-    end
-end
-
-addEvent("SendDataToClientForStats", true)
-addEventHandler("SendDataToClientForStats", localPlayer, function(thePlayer, stats)
-    updateAvatar()
-    local data = stats and stats[thePlayer]
-    if not data then return end
-
-    setStat(1, "Name", data[1])
-    setStat(2, "Money", data[2])
-    setStat(3, "Bank-Money", data[3])
-    setStat(4, "Referral", data[4])
-    setStat(5, "Level", data[5])
-    setStat(6, "Gold", data[6])
-
-    setDetail(7, "Member Ship", data[7])
-    setDetail(8, "Respect", data[8])
-    setDetail(9, "Phone-Number", data[9])
-    setDetail(10, "Warns", data[10])
-    setDetail(11, "Car Slot", data[11])
-end)
-
-local function isProduct(element)
-    for _, product in pairs(products) do
-        if element == product then return true end
-    end
-    return false
-end
-
-addEventHandler("onClientMouseEnter", root, function()
-    if isProduct(source) or source == Civilian or source == Faction or source == House then
-        guiSetAlpha(source, 0.72)
-        playClick()
-    end
-end)
-addEventHandler("onClientMouseLeave", root, function()
-    if isProduct(source) or source == Civilian or source == Faction or source == House then
-        guiSetAlpha(source, 1)
-    end
-end)
-
-addEventHandler("onColorPickerOK2", root, function(element, hex)
-    triggerServerEvent("setColorName", localPlayer, localPlayer, hex)
-end)
+local fontRegular = dxCreateFont("Files/IranSans.ttf", math.max(9, math.floor(screenH * 0.014))) or "default"
+local fontSmall = dxCreateFont("Files/IranSans.ttf", math.max(8, math.floor(screenH * 0.011))) or "default"
+local fontBold = "default-bold"
 
 local f1Open = false
 local f1SpamTimer
-local closeF1
+local playerStats = {}
+local activeSpawn = 0
+local avatarPath = ":ID/Files/Avatars/0.png"
 
-addEventHandler("onClientGUIClick", root, function()
-    if source == products.CarSlot then
-        triggerServerEvent("CarSlot", localPlayer, localPlayer)
-    elseif source == products.ClearFP then
-        triggerServerEvent("ClearFP", localPlayer, localPlayer)
-    elseif source == products.ColorName then
-        triggerServerEvent("ColorName", localPlayer, localPlayer)
-        exports["[4L]Cpicker2"]:openPicker(localPlayer, "#ffffff", "Change Color Name")
-    elseif source == products.SpeakerMonth then
-        triggerServerEvent("SpeakerMonth", localPlayer, localPlayer)
-    elseif source == products.SpeakerLife then
-        triggerServerEvent("SpeakerYear", localPlayer, localPlayer)
-    elseif source == Civilian then
-        triggerServerEvent("Civilian", localPlayer, localPlayer)
-        if closeF1 then closeF1() end
-    elseif source == Faction then
-        triggerServerEvent("Faction", localPlayer, localPlayer)
-        if closeF1 then closeF1() end
-    elseif source == House then
-        triggerServerEvent("House", localPlayer, localPlayer)
-        if closeF1 then closeF1() end
+local productItems = {
+    {key = "CarSlot", image = "Imgs/VehicleSlot.png", price = "1,600 Gold", action = "CarSlot"},
+    {key = "ClearFP", image = "Imgs/Clear30FP.png", price = "400 Gold", action = "ClearFP"},
+    {key = "ColorName", image = "Imgs/ColorrName.png", price = "500 Gold", action = "ColorName"},
+    {key = "SpeakerMonth", image = "Imgs/Speaker_1Month.png", price = "5,000 Gold", action = "SpeakerMonth"},
+    {key = "SpeakerLife", image = "Imgs/Speaker_Lifetime.png", price = "35,000 Gold", action = "SpeakerYear"}
+}
+
+local spawnItems = {
+    {key = "Civilian", label = "CIVILIAN", image = "Imgs/spawn_Civilian.png", id = 0},
+    {key = "Faction", label = "FAC / FAM", image = "Imgs/spawn_FactionFamily.png", id = 1},
+    {key = "House", label = "HOUSE", image = "Imgs/spawn_House.png", id = 2}
+}
+
+local function getLayout()
+    local x, y, w, h = panelX, panelY, panelW, panelH
+    local headerH = h * 0.085
+    local avatar = {x = x + w * 0.025, y = y + headerH + h * 0.025, w = w * 0.105, h = h * 0.185}
+    local statsX, statsW = x + w * 0.15, w * 0.825
+    local statGapX, statGapY = w * 0.012, h * 0.018
+    local statW = (statsW - statGapX * 2) / 3
+    local statH = h * 0.078
+    local statY = y + headerH + h * 0.035
+    local details = {x = x + w * 0.025, y = y + h * 0.305, w = w * 0.95, h = h * 0.065}
+    local shopTitleY = y + h * 0.405
+    local shopCardsY = y + h * 0.465
+    local shopCardH = h * 0.175
+    local shopGap = w * 0.012
+    local shopCardW = (w * 0.95 - shopGap * 4) / 5
+    local shopStartX = x + w * 0.025
+    local spawnTitleY = y + h * 0.685
+    local spawnCardsY = y + h * 0.745
+    local spawnCardH = h * 0.145
+    local spawnGap = w * 0.025
+    local spawnCardW = (w * 0.95 - spawnGap * 2) / 3
+    local spawnStartX = x + w * 0.025
+
+    return {
+        header = {x = x, y = y, w = w, h = headerH},
+        avatar = avatar,
+        stats = {x = statsX, y = statY, w = statW, h = statH, gapX = statGapX, gapY = statGapY},
+        details = details,
+        shopTitleY = shopTitleY,
+        shopCardsY = shopCardsY,
+        shopCardH = shopCardH,
+        shopCardW = shopCardW,
+        shopGap = shopGap,
+        shopStartX = shopStartX,
+        spawnTitleY = spawnTitleY,
+        spawnCardsY = spawnCardsY,
+        spawnCardH = spawnCardH,
+        spawnCardW = spawnCardW,
+        spawnGap = spawnGap,
+        spawnStartX = spawnStartX
+    }
+end
+
+local function drawPanelRect(x, y, w, h, color, borderColor, borderSize)
+    dxDrawRectangle(x, y, w, h, color, true)
+    if borderColor then
+        local b = borderSize or 1
+        dxDrawRectangle(x, y, w, b, borderColor, true)
+        dxDrawRectangle(x, y + h - b, w, b, borderColor, true)
+        dxDrawRectangle(x, y, b, h, borderColor, true)
+        dxDrawRectangle(x + w - b, y, b, h, borderColor, true)
     end
-end)
+end
 
-closeF1 = function()
+local function drawSectionTitle(title, y, iconText)
+    local centerX = panelX + panelW / 2
+    local width = panelW * 0.22
+    dxDrawRectangle(panelX + panelW * 0.025, y + panelH * 0.022, panelW * 0.95, 2, colors.border, true)
+    drawPanelRect(centerX - width / 2, y, width, panelH * 0.052, colors.header, colors.borderSoft, 1)
+    dxDrawText((iconText and iconText .. "   " or "") .. title, centerX - width / 2, y, centerX + width / 2, y + panelH * 0.052,
+        colors.white, 1, fontBold, "center", "center", false, false, true)
+end
+
+local function getCursor()
+    if not isCursorShowing() then return -1, -1 end
+    local cx, cy = getCursorPosition()
+    if not cx then return -1, -1 end
+    return cx * screenW, cy * screenH
+end
+
+local function isHover(x, y, w, h, mx, my)
+    return mx >= x and mx <= x + w and my >= y and my <= y + h
+end
+
+local function drawStatCard(x, y, w, h, label, value, accent, mx, my)
+    local hover = isHover(x, y, w, h, mx, my)
+    drawPanelRect(x, y, w, h, hover and colors.cardHover or colors.card, hover and colors.border or colors.borderSoft, 1)
+    dxDrawRectangle(x, y + h * 0.20, 3, h * 0.60, accent, true)
+    dxDrawText(label, x + w * 0.055, y, x + w * 0.47, y + h, colors.muted, 0.88, fontSmall, "left", "center", true, false, true)
+    dxDrawText(tostring(value or "-"), x + w * 0.47, y, x + w * 0.95, y + h, colors.white, 0.94, fontRegular, "right", "center", true, false, true)
+end
+
+local function drawShopCard(item, index, layout, mx, my)
+    local x = layout.shopStartX + (index - 1) * (layout.shopCardW + layout.shopGap)
+    local y, w, h = layout.shopCardsY, layout.shopCardW, layout.shopCardH
+    local hover = isHover(x, y, w, h, mx, my)
+    drawPanelRect(x, y, w, h, hover and colors.cardHover or colors.card, hover and colors.purple or colors.borderSoft, hover and 2 or 1)
+
+    local imageW, imageH = w * 0.70, h * 0.66
+    dxDrawImage(x + (w - imageW) / 2, y + h * 0.045, imageW, imageH, item.image, 0, 0, 0, tocolor(255, 255, 255, 255), true)
+    dxDrawText(item.price, x + 4, y + h * 0.72, x + w - 4, y + h * 0.96, colors.gold, 0.92, fontSmall, "center", "center", true, false, true)
+    return {x = x, y = y, w = w, h = h}
+end
+
+local function drawSpawnCard(item, index, layout, mx, my)
+    local x = layout.spawnStartX + (index - 1) * (layout.spawnCardW + layout.spawnGap)
+    local y, w, h = layout.spawnCardsY, layout.spawnCardW, layout.spawnCardH
+    local selected = activeSpawn == item.id
+    local hover = isHover(x, y, w, h, mx, my)
+    drawPanelRect(x, y, w, h, selected and tocolor(36, 22, 72, 250) or (hover and colors.cardHover or colors.card),
+        selected and colors.purple or (hover and colors.border or colors.borderSoft), selected and 3 or 1)
+
+    local imageW, imageH = w * 0.90, h * 0.72
+    dxDrawImage(x + (w - imageW) / 2, y + h * 0.035, imageW, imageH, item.image, 0, 0, 0, tocolor(255, 255, 255, 255), true)
+    dxDrawText(item.label, x + 4, y + h * 0.73, x + w - 4, y + h * 0.98,
+        selected and colors.purple or colors.white, 0.9, fontBold, "center", "center", true, false, true)
+    return {x = x, y = y, w = w, h = h}
+end
+
+local function drawF1()
+    if not f1Open then return end
+    local layout = getLayout()
+    local mx, my = getCursor()
+
+    -- Main shell and header.
+    dxDrawRectangle(0, 0, screenW, screenH, tocolor(0, 0, 0, 155), true)
+    dxDrawImage(panelX, panelY, panelW, panelH, "Imgs/bg.png", 0, 0, 0, tocolor(255, 255, 255, 245), true)
+    drawPanelRect(panelX, panelY, panelW, panelH, colors.background, colors.border, 2)
+    drawPanelRect(layout.header.x, layout.header.y, layout.header.w, layout.header.h, colors.header, colors.borderSoft, 1)
+    dxDrawText("4L", panelX + panelW * 0.025, panelY, panelX + panelW * 0.075, panelY + layout.header.h,
+        colors.purple, 1.55, fontBold, "center", "center", false, false, true)
+    dxDrawText("ROLEPLAY", panelX + panelW * 0.085, panelY + layout.header.h * 0.10,
+        panelX + panelW * 0.30, panelY + layout.header.h * 0.58, colors.white, 1, fontBold, "left", "center", false, false, true)
+    dxDrawText("PLAY  •  ROLEPLAY  •  ENJOY", panelX + panelW * 0.085, panelY + layout.header.h * 0.53,
+        panelX + panelW * 0.34, panelY + layout.header.h * 0.90, colors.muted, 0.72, fontSmall, "left", "center", false, false, true)
+
+    local closeX, closeY = panelX + panelW * 0.955, panelY + layout.header.h * 0.16
+    local closeW, closeH = panelW * 0.027, layout.header.h * 0.68
+    local closeHover = isHover(closeX, closeY, closeW, closeH, mx, my)
+    drawPanelRect(closeX, closeY, closeW, closeH, closeHover and colors.cardHover or colors.header,
+        closeHover and colors.purple or colors.borderSoft, 1)
+    dxDrawText("X", closeX, closeY, closeX + closeW, closeY + closeH, colors.white, 1, fontBold, "center", "center", false, false, true)
+
+    -- Player portrait.
+    local a = layout.avatar
+    drawPanelRect(a.x, a.y, a.w, a.h, colors.card, colors.purple, 2)
+    dxDrawImage(a.x + 4, a.y + 4, a.w - 8, a.h - 8, avatarPath, 0, 0, 0, tocolor(255, 255, 255, 255), true)
+
+    -- Account stats: three compact columns, two rows.
+    local statData = {
+        {"NAME", playerStats[1] or getPlayerName(localPlayer), colors.purple},
+        {"MONEY", playerStats[2] or "-", colors.green},
+        {"BANK-MONEY", playerStats[3] or "-", colors.blue},
+        {"REFERRAL", playerStats[4] or "-", colors.purple},
+        {"LEVEL", playerStats[5] or "-", colors.gold},
+        {"GOLD", playerStats[6] or "-", colors.gold}
+    }
+    for i, item in ipairs(statData) do
+        local row, col = math.floor((i - 1) / 3), (i - 1) % 3
+        local x = layout.stats.x + col * (layout.stats.w + layout.stats.gapX)
+        local y = layout.stats.y + row * (layout.stats.h + layout.stats.gapY)
+        drawStatCard(x, y, layout.stats.w, layout.stats.h, item[1], item[2], item[3], mx, my)
+    end
+
+    -- Compact secondary information strip.
+    local d = layout.details
+    drawPanelRect(d.x, d.y, d.w, d.h, colors.card, colors.borderSoft, 1)
+    local detailData = {
+        {"MEMBERSHIP", playerStats[7] or "-", 0.20},
+        {"RESPECT", playerStats[8] or "-", 0.15},
+        {"PHONE", playerStats[9] or "-", 0.23},
+        {"WARNS", playerStats[10] or "-", 0.15},
+        {"CAR SLOT", playerStats[11] or "-", 0.17}
+    }
+    local total = 0
+    for _, v in ipairs(detailData) do total = total + v[3] end
+    local currentX = d.x + d.w * 0.015
+    for _, item in ipairs(detailData) do
+        local itemW = d.w * item[3] / total
+        dxDrawText(item[1], currentX, d.y, currentX + itemW * 0.48, d.y + d.h, colors.muted, 0.76, fontSmall, "left", "center", true, false, true)
+        dxDrawText(tostring(item[2]), currentX + itemW * 0.47, d.y, currentX + itemW * 0.96, d.y + d.h, colors.white, 0.82, fontSmall, "right", "center", true, false, true)
+        currentX = currentX + itemW
+        if item ~= detailData[#detailData] then
+            dxDrawRectangle(currentX, d.y + d.h * 0.22, 1, d.h * 0.56, colors.borderSoft, true)
+        end
+    end
+
+    drawSectionTitle("SHOP", layout.shopTitleY, "$")
+    for i, item in ipairs(productItems) do
+        drawShopCard(item, i, layout, mx, my)
+    end
+
+    drawSectionTitle("SPAWN", layout.spawnTitleY, "◆")
+    for i, item in ipairs(spawnItems) do
+        drawSpawnCard(item, i, layout, mx, my)
+    end
+end
+addEventHandler("onClientRender", root, drawF1)
+
+local function updateAvatar()
+    local skinID = tonumber(getElementModel(localPlayer)) or 0
+    local path = ":ID/Files/Avatars/" .. tostring(skinID) .. ".png"
+    avatarPath = fileExists(path) and path or ":ID/Files/Avatars/0.png"
+end
+
+local function closeF1()
+    if not f1Open then return end
     f1Open = false
-    guiSetVisible(Status, false)
     showCursor(false)
     setElementData(localPlayer, "disAll", false)
     showChat(true)
     setPlayerHudComponentVisible("radar", true)
 end
 
-bindKey("F1", "down", function()
-    if isTimer(f1SpamTimer) then return end
-    f1SpamTimer = setTimer(function() f1SpamTimer = nil end, 350, 1)
-    if f1Open then
-        closeF1()
-        return
-    end
-
+local function openF1()
+    if f1Open then return end
     f1Open = true
-    guiSetVisible(Status, true)
+    updateAvatar()
     showCursor(true)
     triggerServerEvent("requestDataFromServer", localPlayer, localPlayer)
     setElementData(localPlayer, "disAll", true)
     showChat(false)
     setPlayerHudComponentVisible("radar", false)
+end
+
+addEvent("SendDataToClientForStats", true)
+addEventHandler("SendDataToClientForStats", localPlayer, function(thePlayer, stats)
+    local data = stats and stats[thePlayer]
+    if not data then return end
+    for i = 1, 11 do playerStats[i] = data[i] end
+    updateAvatar()
+end)
+
+addEvent("F1SetSpawn", true)
+addEventHandler("F1SetSpawn", root, function(id)
+    activeSpawn = tonumber(id) or 0
+end)
+
+addEvent("onColorPickerOK2", true)
+addEventHandler("onColorPickerOK2", root, function(element, hex)
+    triggerServerEvent("setColorName", localPlayer, localPlayer, hex)
+end)
+
+local function clickShopItem(item)
+    if item.action == "ColorName" then
+        triggerServerEvent("ColorName", localPlayer, localPlayer)
+        exports["[4L]Cpicker2"]:openPicker(localPlayer, "#ffffff", "Change Color Name")
+    else
+        triggerServerEvent(item.action, localPlayer, localPlayer)
+    end
+end
+
+addEventHandler("onClientClick", root, function(button, state, cursorX, cursorY)
+    if not f1Open or button ~= "left" or state ~= "down" then return end
+    if not cursorX or not cursorY then return end
+
+    local mx, my = cursorX * screenW, cursorY * screenH
+    local layout = getLayout()
+    local closeX, closeY = panelX + panelW * 0.955, panelY + layout.header.h * 0.16
+    local closeW, closeH = panelW * 0.027, layout.header.h * 0.68
+    if isHover(closeX, closeY, closeW, closeH, mx, my) then
+        closeF1()
+        return
+    end
+
+    for i, item in ipairs(productItems) do
+        local x = layout.shopStartX + (i - 1) * (layout.shopCardW + layout.shopGap)
+        if isHover(x, layout.shopCardsY, layout.shopCardW, layout.shopCardH, mx, my) then
+            clickShopItem(item)
+            return
+        end
+    end
+
+    for i, item in ipairs(spawnItems) do
+        local x = layout.spawnStartX + (i - 1) * (layout.spawnCardW + layout.spawnGap)
+        if isHover(x, layout.spawnCardsY, layout.spawnCardW, layout.spawnCardH, mx, my) then
+            triggerServerEvent(item.key, localPlayer, localPlayer)
+            closeF1()
+            return
+        end
+    end
+end)
+
+bindKey("F1", "down", function()
+    if isTimer(f1SpamTimer) then return end
+    f1SpamTimer = setTimer(function() f1SpamTimer = nil end, 350, 1)
+    if f1Open then closeF1() else openF1() end
 end)
 
 bindKey("escape", "down", function()
@@ -227,4 +329,13 @@ bindKey("escape", "down", function()
     end
 end)
 
-guiSetVisible(Status, false)
+addEventHandler("onClientResourceStop", resourceRoot, function()
+    if f1Open then
+        showCursor(false)
+        showChat(true)
+        setPlayerHudComponentVisible("radar", true)
+        setElementData(localPlayer, "disAll", false)
+    end
+    if isElement(fontRegular) then destroyElement(fontRegular) end
+    if isElement(fontSmall) then destroyElement(fontSmall) end
+end)
