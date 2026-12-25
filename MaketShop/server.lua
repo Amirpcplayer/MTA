@@ -10,12 +10,12 @@ local BOT = { x=207.1016, y=-127.6844, z=1003.5078, int=3, dim=0 }
 -- Every accessory is attached to the same back bone as the Sniper.
 -- Offsets are individually adjusted for each model so the props sit on the back.
 local items = {
-    m4      = { name="M4", price=15000, models={356}, bones={5}, scales={1.0}, offsets={{0.02,-0.425,0.015,0,210,250}} },
-    ak47    = { name="AK47", price=17000, models={355}, bones={5}, scales={1.0}, offsets={{0.015,-0.425,0.005,0,210,250}} },
-    katana  = { name="Katana", price=20000, models={339,339}, bones={5,5}, scales={0.92,0.92}, offsets={{0.045,-0.425,-0.015,0,210,238},{-0.045,-0.425,-0.015,0,150,302}} },
-    sniper  = { name="Sniper", price=30000, models={358}, bones={5}, scales={1.0}, offsets={{0.02,-0.425,0,0,210,250}} },
-    money   = { name="Money", price=10000, models={1550}, bones={5}, scales={0.62}, offsets={{0,-0.405,-0.005,0,0,90}} },
-    deagle  = { name="Deagle", price=5000, models={348,348}, bones={5,5}, scales={0.9,0.9}, offsets={{0.055,-0.39,0.015,0,210,250},{-0.055,-0.39,0.015,0,210,250}} }
+    m4      = { name="M4", price=15000, models={356}, bones={3}, scales={1.0}, offsets={{0.02,-0.20,0.015,0,90,90}} },
+    ak47    = { name="AK47", price=17000, models={355}, bones={3}, scales={1.0}, offsets={{0.015,-0.20,0.005,0,90,90}} },
+    katana  = { name="Katana", price=20000, models={339,339}, bones={3,3}, scales={0.92,0.92}, offsets={{0.13,-0.20,0.16,90,0,42},{-0.13,-0.20,0.16,90,0,138}} },
+    sniper  = { name="Sniper", price=30000, models={358}, bones={3}, scales={1.0}, offsets={{0.02,-0.20,0,0,90,90}} },
+    money   = { name="Money", price=10000, models={1550}, bones={2}, scales={0.68}, offsets={{0,-0.075,-0.055,0,0,0}} },
+    deagle  = { name="Deagle", price=5000, models={348}, bones={2}, scales={0.9}, offsets={{0.13,-0.055,-0.035,0,90,0}} }
 }
 local order = {"m4","ak47","katana","sniper","money","deagle"}
 local owned, attached, mode, nearNPC = {}, {}, {}, {}
@@ -143,9 +143,14 @@ end
 local npc = createPed(254, BOT.x, BOT.y, BOT.z, 180)
 setElementInterior(npc, BOT.int)
 setElementDimension(npc, BOT.dim)
-setElementFrozen(npc, true)
-setPedAnimation(npc, "COP_AMBIENT", "Coplook_loop", -1, true, false, false, false)
--- COP_AMBIENT/Coplook_loop is the GTA SA crossed-arms standing guard pose.
+-- Keep the NPC idle through a looping crossed-arms guard animation. Do not freeze it: freezing can stop ped animation updates.
+setPedAnimation(npc, "COP_AMBIENT", "Coplook_loop", -1, true, false, false, false, 250, true)
+setTimer(function()
+    if isElement(npc) then
+        setPedAnimation(npc, "COP_AMBIENT", "Coplook_loop", -1, true, false, false, false, 250, true)
+    end
+end, 1000, 1)
+-- COP_AMBIENT/Coplook_loop: crossed-arms guard idle.
 
 local npcZone = createColSphere(BOT.x, BOT.y, BOT.z, 2.4)
 setElementInterior(npcZone, BOT.int)
