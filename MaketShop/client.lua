@@ -1,4 +1,14 @@
 local visible, screenMode, itemData, owned = false, "shop", {}, {}
+
+local function formatGold(value)
+    local formatted = tostring(math.floor(tonumber(value) or 0))
+    while true do
+        local nextValue, count = formatted:gsub("^(-?%d+)(%d%d%d)", "%1,%2")
+        formatted = nextValue
+        if count == 0 then break end
+    end
+    return formatted
+end
 local sx, sy = guiGetScreenSize()
 local rows = {"m4","ak47","katana","sniper","money","deagle"}
 local names = {m4="M4",ak47="AK47",katana="Katana",sniper="Sniper",money="Money",deagle="Deagle"}
@@ -166,7 +176,7 @@ addEventHandler("onClientRender", root, function()
             tocolor(255,255,255), 0.9, "default-bold", "left", "center")
 
         if screenMode == "shop" then
-            dxDrawText(string.format("%s Gold", string.format("%,d", itemData[key].price)),
+            dxDrawText(formatGold(itemData[key].price) .. " Gold",
                 x+132, ry, x+w-128, ry+rowH,
                 tocolor(255,205,90), 0.83, "default-bold", "center", "center")
 
