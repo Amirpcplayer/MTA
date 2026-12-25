@@ -17,15 +17,7 @@ function convertNumber( number )
 end
 
 StatsData = {}
-allowedGuns = {}
-allowedGuns[24] = 1
-allowedGuns[25] = 1
-allowedGuns[26] = 1
-allowedGuns[29] = 1
-allowedGuns[30] = 1
-allowedGuns[31] = 1
-allowedGuns[32] = 1
-allowedGuns[33] = 1
+-- Skills page removed from the F1 panel.
 addEvent("requestDataFromServer",true)
 addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
 	StatsData[thePlayer] = {}
@@ -36,7 +28,32 @@ addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
 	end
 	
 	StatsData[thePlayer][1] = accSys:GetPlayerData(thePlayer,"pName")
-	StatsData[thePlayer][2] = accSys:GetPlayerData(thePlayer,"pEmail")
+	-- Show current faction and/or mafia membership in the Fac/Fam field.
+	local factionNames = {
+		[1] = "Edare Police",
+		[2] = "Criminal Investigation Department",
+		[3] = "Security Unit",
+		[4] = "Pezeshk",
+		[5] = "ICA",
+		[6] = "Edare Amoozesh",
+		[7] = "KhabarNegar",
+		[9] = "Mechanic"
+	}
+	local memberships = {}
+	local factionID = tonumber(accSys:GetPlayerData(thePlayer,"pFaction")) or 0
+	local mafiaID = tonumber(accSys:GetPlayerData(thePlayer,"pMafia")) or 0
+	if factionID > 0 and factionNames[factionID] then
+		table.insert(memberships, factionNames[factionID])
+	end
+	if mafiaID > 0 then
+		local mafiaQuery = dbQuery(accSys:getMySQLC(), "SELECT mName FROM mafia WHERE mID = '"..mafiaID.."' LIMIT 1")
+		local mafiaRows = mafiaQuery and dbPoll(mafiaQuery, 500)
+		if mafiaRows and mafiaRows[1] and mafiaRows[1].mName then
+			table.insert(memberships, tostring(mafiaRows[1].mName))
+		end
+		if mafiaQuery then dbFree(mafiaQuery) end
+	end
+	StatsData[thePlayer][2] = #memberships > 0 and table.concat(memberships, " / ") or "None"
 	StatsData[thePlayer][3] = accSys:GetPlayerData(thePlayer,"pID")
 	StatsData[thePlayer][4] = accSys:GetPlayerData(thePlayer,"pLevel")
 	
@@ -45,7 +62,13 @@ addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
 	else
 		StatsData[thePlayer][5] = accSys:GetPlayerData(thePlayer,"pEpic").." Days"
 	end
-	StatsData[thePlayer][6] = accSys:GetPlayerData(thePlayer,"pAge").." Years"
+	local spawnType = tonumber(accSys:GetPlayerData(thePlayer,"pSpawn")) or 0
+	local spawnNames = {
+		[0] = "Civilian",
+		[1] = "Fac/Fam",
+		[2] = "House"
+	}
+	StatsData[thePlayer][6] = spawnNames[spawnType] or "Civilian"
 	StatsData[thePlayer][7] = "$"..convertNumber(accSys:GetPlayerData(thePlayer,"pMoney"))
 	local NexLev = tonumber(accSys:GetPlayerData(thePlayer,"pLevel")) + 1
 	
@@ -62,12 +85,7 @@ addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
 	StatsData[thePlayer][14] = accSys:GetPlayerData(thePlayer,"pCarSlot")	
 	
 	triggerClientEvent("SendDataToClientForStats",thePlayer,thePlayer,StatsData)
-	for i=20,50 do
-		if allowedGuns[i] then
-			triggerClientEvent("LoadSkillGuns",thePlayer,thePlayer,accSys:GetPlayerData(thePlayer,"pSkill"..i..""),i)
-		end
-	end
-end)
+	end)
 
 addEvent("CarSlot",true)
 addEventHandler("CarSlot",getRootElement(),function(thePlayer)
