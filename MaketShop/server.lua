@@ -225,9 +225,16 @@ addEventHandler("onColShapeLeave", safeZone, function(element)
     end
 end)
 
--- Protect the NPC unconditionally.
+-- Permanent NPC god mode: block damage events and all physical damage sources.
+setElementProofs(npc, true, true, true, true, true, true, true, true)
+setElementHealth(npc, 1000000)
 addEventHandler("onPedDamage", npc, function()
     cancelEvent()
+    setElementHealth(npc, 1000000)
+end)
+addEventHandler("onPedWasted", npc, function()
+    cancelEvent()
+    setElementHealth(npc, 1000000)
 end)
 
 -- Safe-zone damage protection for players.
@@ -237,7 +244,14 @@ addEventHandler("onPlayerDamage", root, function(attacker)
     end
 end)
 
--- Server-side backup: bullets are rejected even if a modified client fires.
+-- Server-side weapon lock: players inside the shop cannot equip or fire weapons.
+addEventHandler("onPlayerWeaponSwitch", root, function()
+    if safePlayers[source] then
+        cancelEvent()
+        setPedWeaponSlot(source, 0)
+    end
+end)
+
 addEventHandler("onPlayerWeaponFire", root, function()
     if safePlayers[source] then
         cancelEvent()
