@@ -39,18 +39,18 @@ local function createPreview(key)
     local data = itemData[key]
     if not data then return end
 
-    for i, model in ipairs(data.models or {}) do
-        local object = createObject(model, 0, 0, 0)
+    for _, part in ipairs(data.parts or {}) do
+        local object = createObject(part.model, 0, 0, 0)
         if object then
             setElementCollisionsEnabled(object, false)
             setElementDoubleSided(object, true)
-            if data.scales and data.scales[i] then setObjectScale(object, data.scales[i]) end
+            setObjectScale(object, part.scale or 1)
             setElementInterior(object, getElementInterior(localPlayer))
             setElementDimension(object, getElementDimension(localPlayer))
-            local o = data.offsets[i]
+            local p, r = part.pos, part.rot
             local ok = exports["[4L]Attach"]:attachElementToBone(
-                object, localPlayer, data.bones[i],
-                o[1],o[2],o[3],o[4],o[5],o[6]
+                object, localPlayer, part.bone,
+                p[1],p[2],p[3],r[1],r[2],r[3]
             )
             if ok then
                 table.insert(previewObjects, object)
