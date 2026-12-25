@@ -1,4 +1,6 @@
 local accSys = exports["[4L]Accounts"]
+-- Forward declarations: spawn handlers above the reward section use these helpers.
+local f1db, f1id, f1SaveLastLocation, f1ApplyLastLocation
 
 addEvent("[Stats]buyLevel",true)
 addEventHandler("[Stats]buyLevel",root,function(player)
@@ -415,15 +417,15 @@ local F1RewardConfig = {
  {level=50,money=3000000,gold=3000},
  {level=55,money=3200000,gold=3500}
 }
-local function f1db() return accSys:getMySQLC() end
-local function f1id(p) return tonumber(accSys:GetPlayerData(p,"pID")) or 0 end
+f1db = function() return accSys:getMySQLC() end
+f1id = function(p) return tonumber(accSys:GetPlayerData(p,"pID")) or 0 end
 addEventHandler("onResourceStart",resourceRoot,function()
  dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_level_reward_claims (player_id INT NOT NULL,reward_level INT NOT NULL,claimed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(player_id,reward_level)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
  dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_referrals (referred_id INT NOT NULL,referrer_id INT NOT NULL,created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(referred_id),KEY(referrer_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
  dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_last_locations (player_id INT NOT NULL PRIMARY KEY,x DOUBLE NOT NULL,y DOUBLE NOT NULL,z DOUBLE NOT NULL,interior INT NOT NULL DEFAULT 0,dimension INT NOT NULL DEFAULT 0,rotation FLOAT NOT NULL DEFAULT 0,updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
 end)
 
-local function f1SaveLastLocation(p)
+f1SaveLastLocation = function(p)
     if not isElement(p) or getElementData(p,"loggedIn") ~= true then return end
     local id = f1id(p)
     if id < 1 or isPedDead(p) then return end
@@ -432,7 +434,7 @@ local function f1SaveLastLocation(p)
     dbExec(f1db(),"INSERT INTO f1_last_locations (player_id,x,y,z,interior,dimension,rotation) VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE x=VALUES(x),y=VALUES(y),z=VALUES(z),interior=VALUES(interior),dimension=VALUES(dimension),rotation=VALUES(rotation)",id,x,y,z,getElementInterior(p),getElementDimension(p),rz)
 end
 
-local function f1ApplyLastLocation(p)
+f1ApplyLastLocation = function(p)
     if not isElement(p) or getElementData(p,"loggedIn") ~= true or isPedDead(p) then return end
     local id = f1id(p)
     if id < 1 then return end
