@@ -128,55 +128,18 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 	end
 end)
 
-CarSlot = guiCreateStaticImage(sx*0.08, sy*0.225, sx*0.15, sy*0.225, "Imgs/CarSlot.png", false, Shop)
-ChangeName = guiCreateStaticImage(sx*0.24, sy*0.225, sx*0.15, sy*0.225, "Imgs/ChangeName.png", false, Shop)
-VIP7 = guiCreateStaticImage(sx*0.40, sy*0.225, sx*0.15, sy*0.225, "Imgs/VIP-7.png", false, Shop)
-VIP30 = guiCreateStaticImage(sx*0.56, sy*0.225, sx*0.15, sy*0.225, "Imgs/VIP-30.png", false, Shop)
-
-ColorName = guiCreateStaticImage(sx*0.16, sy*0.465, sx*0.15, sy*0.225, "Imgs/ColorName.png", false, Shop)
-ClearFP = guiCreateStaticImage(sx*0.32, sy*0.465, sx*0.15, sy*0.225, "Imgs/ClearFP.png", false, Shop)
-Money = guiCreateStaticImage(sx*0.48, sy*0.465, sx*0.15, sy*0.225, "Imgs/Money.png", false, Shop)
+-- VIP Shop: only Speaker packages are available for purchase.
+SpeakerMonth = guiCreateStaticImage(sx*0.27, sy*0.28, sx*0.18, sy*0.28, "Imgs/SpeakerMonth.png", false, Shop)
+SpeakerYear = guiCreateStaticImage(sx*0.55, sy*0.28, sx*0.18, sy*0.28, "Imgs/SpeakerYear.png", false, Shop)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
-	if (source == CarSlot) then
-		guiSetAlpha(CarSlot,0.5)
-		playClick()
-	elseif (source == ChangeName) then
-		guiSetAlpha(ChangeName,0.5)
-		playClick()
-	elseif (source == VIP7) then
-		guiSetAlpha(VIP7,0.5)
-		playClick()
-	elseif (source == VIP30) then
-		guiSetAlpha(VIP30,0.5)
-		playClick()
-	elseif (source == ColorName) then
-		guiSetAlpha(ColorName,0.5)
-		playClick()
-	elseif (source == ClearFP) then
-		guiSetAlpha(ClearFP,0.5)
-		playClick()
-	elseif (source == Money) then
-		guiSetAlpha(Money,0.5)
-		playClick()
-	end
+    if source == SpeakerMonth or source == SpeakerYear then
+        guiSetAlpha(source, 0.55)
+        playClick()
+    end
 end)
 addEventHandler("onClientMouseLeave", getRootElement(), function()
-	if (source == CarSlot) then
-		guiSetAlpha(CarSlot,1)
-	elseif (source == ChangeName) then
-		guiSetAlpha(ChangeName,1)
-	elseif (source == VIP7) then
-		guiSetAlpha(VIP7,1)
-	elseif (source == VIP30) then
-		guiSetAlpha(VIP30,1)
-	elseif (source == ColorName) then
-		guiSetAlpha(ColorName,1)
-	elseif (source == ClearFP) then
-		guiSetAlpha(ClearFP,1)
-	elseif (source == Money) then
-		guiSetAlpha(Money,1)
-	end
+    if source == SpeakerMonth or source == SpeakerYear then guiSetAlpha(source, 1) end
 end)
 
 -- Change Name 
@@ -365,19 +328,10 @@ end)
 ---------------------------------------------------------------------- Skills ----------------------------------------------------------------------
 
 addEventHandler("onClientGUIClick",getRootElement(),function()
-    if source == CarSlot then
-        triggerServerEvent("CarSlot", localPlayer, localPlayer)
-    elseif source == VIP7 then
-        triggerServerEvent("VIP7", localPlayer, localPlayer)
-    elseif source == VIP30 then
-        triggerServerEvent("VIP30", localPlayer, localPlayer)
-    elseif source == ColorName then
-        triggerServerEvent("ColorName", localPlayer, localPlayer)
-        exports["[4L]Cpicker2"]:openPicker(localPlayer, "#ffffff", "Change Color Name")
-    elseif source == ClearFP then
-        triggerServerEvent("ClearFP", localPlayer, localPlayer)
-    elseif source == Money then
-        triggerServerEvent("Money", localPlayer, localPlayer)
+    if source == SpeakerMonth then
+        triggerServerEvent("SpeakerMonth", localPlayer, localPlayer)
+    elseif source == SpeakerYear then
+        triggerServerEvent("SpeakerYear", localPlayer, localPlayer)
     elseif source == ClickNext then
         guiSetProperty(Status, "Visible", "False")
         guiSetProperty(Shop, "Visible", "True")
