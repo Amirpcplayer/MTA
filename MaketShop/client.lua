@@ -141,6 +141,7 @@ end
 
 local function closePanel()
     visible = false
+    triggerEvent("maket:panelState", localPlayer, false)
     clearPreview()
     restoreHud()
 end
@@ -167,6 +168,7 @@ addEventHandler("maket:open", resourceRoot, function(mode, data, ownedData)
     itemData = data or {}
     owned = ownedData or {}
     visible = true
+    triggerEvent("maket:panelState", localPlayer, true)
     selectedKey = nil
 
     if screenMode == "shop" then
