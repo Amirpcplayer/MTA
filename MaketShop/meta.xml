@@ -7,4 +7,5 @@
     <script src="server.lua" type="server" />
     <script src="client.lua" type="client" />
     <file src="positions.json" />
+    <file src="positions_v2.json" />
 </meta>
