@@ -73,8 +73,8 @@ addCommandHandler("id", function(player, _, search)
     local factionRank = tonumber(accSys:GetPlayerData(target, "pFactionRank")) or 0
     local level = accSys:GetPlayerData(target, "pLevel") or "?"
     local playerID = accSys:GetPlayerData(target, "pID") or "?"
-    local registered = accSys:GetPlayerData(target, "pRegistredDate") or "?"
-    local sexID = tonumber(accSys:GetPlayerData(target, "pSex"))
+    local registered = accSys:GetPlayerData(target, "pRegisterDate") or "?"
+    local sexID = tonumber(accSys:GetPlayerData(target, "pGender"))
     local sex = sexID == 1 and "Mard" or (sexID == 2 and "Zan" or "Namaloom")
     local faction = factionNames[factionID] or "Civilian"
     local rankText = factionRank >= 7 and " (Leader)" or (factionRank > 0 and (" (Rank " .. factionRank .. ")") or "")
