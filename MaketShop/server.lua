@@ -22,38 +22,43 @@ local items = {
     m4 = {
         name="M4", price=15000,
         parts={
-            { model=356, bone=3, scale=1.0, pos={0.02,-0.20,0.015}, rot={0,90,90} }
+            -- Same attachment transform as the Sniper from the reference resource.
+            { model=356, bone=5, scale=1.0, pos={0.02,-0.425,0}, rot={0,210,250} }
         }
     },
     ak47 = {
         name="AK47", price=17000,
         parts={
-            { model=355, bone=3, scale=1.0, pos={0.015,-0.20,0.005}, rot={0,90,90} }
+            -- Same attachment transform as the Sniper from the reference resource.
+            { model=355, bone=5, scale=1.0, pos={0.02,-0.425,0}, rot={0,210,250} }
         }
     },
     katana = {
         name="Katana", price=20000,
         parts={
-            { model=339, bone=3, scale=0.92, pos={0.115,-0.205,0.145}, rot={0,90,66} },
-            { model=339, bone=3, scale=0.92, pos={-0.115,-0.205,0.145}, rot={0,90,114} }
+            -- First Katana: reference position and rotation.
+            { model=339, bone=5, scale=0.92, pos={0.1,0.3,-0.2}, rot={0,50,270} },
+            -- Second Katana: mirrored across the player's center line.
+            { model=339, bone=5, scale=0.92, pos={-0.1,0.3,-0.2}, rot={0,-50,90} }
         }
     },
     sniper = {
         name="Sniper", price=30000,
         parts={
-            { model=358, bone=3, scale=1.0, pos={0.02,-0.20,0}, rot={0,90,90} }
+            { model=358, bone=5, scale=1.0, pos={0.02,-0.425,0}, rot={0,210,250} }
         }
     },
     money = {
         name="Money", price=10000,
         parts={
-            { model=1550, bone=2, scale=0.68, pos={0,-0.155,-0.105}, rot={0,0,0} }
+            { model=1550, bone=5, scale=0.68, pos={0.15,-0.25,0}, rot={-100,0,0} }
         }
     },
     deagle = {
         name="Deagle", price=5000,
         parts={
-            { model=348, bone=2, scale=0.9, pos={0.075,-0.105,-0.075}, rot={0,90,90} }
+            -- Bone 5, positioned at the usual waist/belt-side pistol location.
+            { model=348, bone=5, scale=0.9, pos={0.075,-0.105,-0.075}, rot={0,90,90} }
         }
     }
 }
