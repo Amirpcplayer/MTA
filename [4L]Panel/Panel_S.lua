@@ -480,6 +480,11 @@ addEventHandler("onPlayerSpawn",root,function()
                 accSys:SetPlayerData(p,"pSpawn",tonumber(selected) or 0)
             end
         end,1200,1)
+    else
+        -- Apply saved location after the spawn manager finishes its initial spawn.
+        setTimer(function()
+            if isElement(p) then f1ApplyLastLocation(p) end
+        end,1800,1)
     end
 end)
 
