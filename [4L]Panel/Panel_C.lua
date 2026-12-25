@@ -118,7 +118,6 @@ end
 local function drawSectionTitle(title, y, iconText)
     local centerX = panelX + panelW / 2
     local width = panelW * 0.22
-    dxDrawImage(panelX + panelW * 0.025, y + panelH * 0.022, panelW * 0.95, 2, "Imgs/UI/section_divider.png", 0, 0, 0, tocolor(255,255,255,220), true)
     dxDrawImage(centerX - width / 2, y, width, panelH * 0.052, "Imgs/UI/section_title.png", 0, 0, 0, tocolor(255,255,255,255), true)
     dxDrawText((iconText and iconText .. "   " or "") .. title, centerX - width / 2, y, centerX + width / 2, y + panelH * 0.052,
         colors.white, 1, fontBold, "center", "center", false, false, true)
@@ -177,6 +176,7 @@ local function drawF1()
     -- Main shell and header.
     dxDrawRectangle(0, 0, screenW, screenH, tocolor(0, 0, 0, 155), true)
     dxDrawImage(panelX, panelY, panelW, panelH, "Imgs/UI/f1_frame.png", 0, 0, 0, tocolor(255, 255, 255, 255), true)
+    dxDrawImage(panelX + panelW * 0.075, panelY + layout.header.h * 0.10, panelW * 0.27, layout.header.h * 0.80, "Imgs/UI/header_strip.png", 0, 0, 0, tocolor(255,255,255,255), true)
     dxDrawText("4L", panelX + panelW * 0.025, panelY, panelX + panelW * 0.075, panelY + layout.header.h,
         colors.purple, 1.55, fontBold, "center", "center", false, false, true)
     dxDrawText("ROLEPLAY", panelX + panelW * 0.085, panelY + layout.header.h * 0.10,
