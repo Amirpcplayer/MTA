@@ -14,8 +14,8 @@ local items = {
     ak47    = { name="AK47", price=17000, models={355}, bones={3}, scales={1.0}, offsets={{0.015,-0.20,0.005,0,90,90}} },
     katana  = { name="Katana", price=20000, models={339,339}, bones={3,3}, scales={0.92,0.92}, offsets={{0.115,-0.205,0.145,0,90,66},{-0.115,-0.205,0.145,0,90,114}} },
     sniper  = { name="Sniper", price=30000, models={358}, bones={3}, scales={1.0}, offsets={{0.02,-0.20,0,0,90,90}} },
-    money   = { name="Money", price=10000, models={1550}, bones={2}, scales={0.68}, offsets={{0,-0.155,-0.055,0,0,0}} },
-    deagle  = { name="Deagle", price=5000, models={348}, bones={2}, scales={0.9}, offsets={{0.13,-0.055,-0.035,0,90,0}} }
+    money   = { name="Money", price=10000, models={1550}, bones={2}, scales={0.68}, offsets={{0,-0.155,-0.105,0,0,0}} },
+    deagle  = { name="Deagle", price=5000, models={348}, bones={2}, scales={0.9}, offsets={{0.075,-0.105,-0.075,0,90,90}} }
 }
 local order = {"m4","ak47","katana","sniper","money","deagle"}
 local owned, attached, mode, nearNPC = {}, {}, {}, {}
