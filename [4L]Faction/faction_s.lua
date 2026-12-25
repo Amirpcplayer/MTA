@@ -4384,8 +4384,9 @@ end)
 -- =========================================================
 -- Department vehicle entry
 -- /in is a controlled forced-entry action for on-duty PD/FBI/NG.
--- Rules: only department fleet vehicles, same interior/dimension, within 3.5m,
--- one free seat, not already inside a vehicle, and no overlapping entry action.
+-- Rules: only department fleet vehicles, same interior/dimension, within 6m
+-- of the vehicle origin (near its center, not the door), one free seat,
+-- not already inside a vehicle, and no overlapping entry action.
 -- =========================================================
 local inProgress = {}
 
@@ -4435,13 +4436,13 @@ addCommandHandler("in", function(player)
             and isDepartmentVehicleAllowed(player, vehicle) then
             local vx, vy, vz = getElementPosition(vehicle)
             local distance = getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz)
-            if distance <= 3.5 and (not nearestDistance or distance < nearestDistance) then
+            if distance <= 6.0 and (not nearestDistance or distance < nearestDistance) then
                 nearest, nearestDistance = vehicle, distance
             end
         end
     end
     if not nearest then
-        sendPlayerMessage("#ff0000[Error]:#FFFFFF Mashine ghofl-shodeye faksion-e shoma dar fasele 3.5 metri peyda nashod.", player)
+        sendPlayerMessage("#ff0000[Error]:#FFFFFF Mashine ghofl-shodeye faksion-e shoma dar fasele 6 metri peyda nashod.", player)
         return
     end
     local seat = findFreeDepartmentSeat(nearest)
