@@ -1,6 +1,18 @@
 local screenW, screenH = guiGetScreenSize()
 
 local hdPanelOpen = false
+local closeButtonHovered = false
+
+local function updateCloseButtonHover(cursorX, cursorY)
+    if not hdPanelOpen or not cursorX or not cursorY then
+        closeButtonHovered = false
+        return
+    end
+
+    local p = getPanelLayout()
+    closeButtonHovered = cursorX >= p.closeX and cursorX <= p.closeX + p.closeW
+        and cursorY >= p.closeY and cursorY <= p.closeY + p.closeH
+end
 local hdStates = {
     road = false,
     water = false,
@@ -98,7 +110,16 @@ addCommandHandler("hd", function()
         readHDStates()
     end
     hdPanelOpen = not hdPanelOpen
+    closeButtonHovered = false
     showCursor(hdPanelOpen)
+end)
+
+addEventHandler("onClientCursorMove", root, function(_, _, absoluteX, absoluteY)
+    if hdPanelOpen then
+        updateCloseButtonHover(absoluteX, absoluteY)
+    else
+        closeButtonHovered = false
+    end
 end)
 
 addEventHandler("onClientRender", root, function()
@@ -115,17 +136,19 @@ addEventHandler("onClientRender", root, function()
         dxDrawImage(x, p.cardY, p.cardW, p.cardH, image)
     end
 
-    local closeImage = "Data/CloseButton.png"
+    -- Refresh from the current cursor position as a fallback, then draw the hover state.
     if isCursorShowing() then
         local cursorX, cursorY = getCursorPosition()
         if cursorX and cursorY then
-            cursorX, cursorY = cursorX * screenW, cursorY * screenH
-            if cursorX >= p.closeX and cursorX <= p.closeX + p.closeW
-                and cursorY >= p.closeY and cursorY <= p.closeY + p.closeH then
-                closeImage = "Data/CloseButton_0.png"
-            end
+            updateCloseButtonHover(cursorX * screenW, cursorY * screenH)
+        else
+            closeButtonHovered = false
         end
+    else
+        closeButtonHovered = false
     end
+
+    local closeImage = closeButtonHovered and "Data/CloseButton_0.png" or "Data/CloseButton.png"
     dxDrawImage(p.closeX, p.closeY, p.closeW, p.closeH, closeImage)
 end)
 
