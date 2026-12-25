@@ -105,10 +105,6 @@ addEventHandler("onClientRender",root,function()
             rowRects[#rowRects+1]={x=x+12,y=ry,w=w-24,h=rowH,key=key}
         end
     end
-    if screenMode=="shop" then
-        dxDrawText("ESC - Close",x+18,y+h-38,x+w-18,y+h-10,
-            tocolor(210,210,210),0.82,"default","right","center")
-    end
 end)
 
 addEventHandler("onClientClick",root,function(button,state,mx,my)
@@ -130,9 +126,4 @@ addEventHandler("onClientClick",root,function(button,state,mx,my)
     end
 end)
 
-bindKey("escape","down",function()
-    if visible then
-        closePanel()
-        cancelEvent()
-    end
-end)
+-- /bag is closed only with the X button; ESC is intentionally not bound here.
