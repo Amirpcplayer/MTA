@@ -42,6 +42,7 @@ local function createPreview(key)
         if object then
             setElementCollisionsEnabled(object, false)
             setElementDoubleSided(object, true)
+            if data.scales and data.scales[i] then setObjectScale(object, data.scales[i]) end
             setElementInterior(object, getElementInterior(localPlayer))
             setElementDimension(object, getElementDimension(localPlayer))
             local o = data.offsets[i]
