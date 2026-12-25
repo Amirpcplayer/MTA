@@ -4,8 +4,13 @@ local rows = {"m4","ak47","katana","sniper","money","deagle"}
 local names = {m4="M4",ak47="AK47",katana="Katana",sniper="Sniper",money="Money",deagle="Deagle"}
 local prices = {m4="15,000 Gold",ak47="17,000 Gold",katana="20,000 Gold",sniper="30,000 Gold",money="10,000 Gold",deagle="5,000 Gold"}
 local rowRects = {}
+local hiddenPlayers = {}
 
 local function restoreHud()
+    for player, alpha in pairs(hiddenPlayers) do
+        if isElement(player) then setElementAlpha(player, alpha) end
+    end
+    hiddenPlayers = {}
     showChat(true)
     for _, component in ipairs({"all","radar","ammo","weapon","health","armour","breath","clock","money","area_name","vehicle_name","radio","wanted"}) do
         setPlayerHudComponentVisible(component, true)
@@ -26,6 +31,13 @@ addEventHandler("maket:open",resourceRoot,function(mode,data,ownedData)
     itemData=data or {}
     owned=ownedData or {}
     visible=true
+    hiddenPlayers = {}
+    for _, player in ipairs(getElementsByType("player", root, true)) do
+        if player ~= localPlayer then
+            hiddenPlayers[player] = getElementAlpha(player)
+            setElementAlpha(player, 0)
+        end
+    end
     setElementFrozen(localPlayer,true)
     local x,y,z=getElementPosition(localPlayer)
     setCameraMatrix(x+3.2,y-3.8,z+1.35,x,y,z+0.9)
