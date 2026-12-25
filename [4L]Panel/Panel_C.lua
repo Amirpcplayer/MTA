@@ -70,7 +70,7 @@ local function avatarPath()
  return p
 end
 local function header()
- image("logo",875,78,170,35)
+ -- The supplied reference has no extra bird/Rockstar logo in this position.
  image("exit",1612,94,187,84)
 end
 local function profile()
@@ -81,13 +81,13 @@ local function profile()
  image("wallet",850,193,592,161)
  text("ID",378,216,40,22,C.muted,.75,font.small,"center")
  text(ui.refCode,378,235,40,26,C.white,.9,font.bold,"center")
- text(getPlayerName(localPlayer),474,214,260,36,C.white,1.15,font.bold)
- text("RSID: "..tostring(ui.refCode).."   Level: "..tostring(ui.level).."   Tier: "..tostring(ui.stats[7] or "-").."   Timeplay: "..tostring(ui.stats.playtime or "-"),362,266,575,26,C.muted,.78,font.reg)
- text(tostring(ui.stats.faction or "Police Dep").."   FP: "..tostring(ui.stats.fp or 0).."   FW: "..tostring(ui.stats.fw or "0/5"),362,296,575,25,C.muted,.78,font.reg)
+ text(tostring(ui.stats[1] or getPlayerName(localPlayer)),474,214,260,36,C.white,1.15,font.bold)
+ text("Level: "..tostring(ui.level).."   Membership: "..tostring(ui.stats[7] or "No").."   Play Time: "..tostring(ui.stats.playtime or "0"),362,266,575,26,C.muted,.78,font.reg)
+ text(tostring(ui.stats.factionName or "Civilian").."   Rank: "..tostring(ui.stats.factionRank or "-").."   FP: "..tostring(ui.stats.fp or 0).."   FW: "..tostring(ui.stats.fw or 0),362,296,575,25,C.muted,.78,font.reg)
  image("walletIcon",840,215,116,106)
  text(getPlayerName(localPlayer).."'s Wallet",985,218,360,34,C.white,1.05,font.reg)
  text("Gold: "..tostring(ui.stats[6] or 0).." g   Cash: "..tostring(ui.stats[2] or "$0"),985,264,430,24,C.muted,.78,font.reg)
- text("Bank: "..tostring(ui.stats[3] or "$0").."   BCash: "..tostring(ui.stats.bcash or "0 B$"),985,294,430,24,C.muted,.78,font.reg)
+ text("Bank: "..tostring(ui.stats[3] or "$0"),985,294,430,24,C.muted,.78,font.reg)
  image("membership",1498,193,234,74)
  image("memberIcon",1504,196,68,68)
  text(tostring(ui.stats[7] or "No").." Saat",1572,228,150,25,C.white,.9,font.bold,"center")
@@ -97,13 +97,10 @@ local function profile()
 end
 local function donorPanel()
  image("donor",170,379,318,509)
- local names={"AmirAli","ST","X5_YaKuZa","Vornathor","ItsPori","Casino","AliWaeli"}
- local amounts={"81,011,108","28,000,000","22,050,000","21,500,000","21,058,332","20,900,000","18,552,953"}
+ -- Empty donor board: keep the supplied trophy artwork, never invent donor names or amounts.
  for i=1,7 do
   local yy=448+(i-1)*53
   path("Files/donate/"..i..".png",220,yy,27,34)
-  text(names[i],255,yy-2,205,23,C.white,.76,font.reg)
-  text("مبلغ "..amounts[i].." تومان",255,yy+20,205,22,C.white,.68,font.small)
  end
 end
 local function rightNav()
@@ -121,39 +118,37 @@ end
 local function home()
  image("licenses",522,379,437,190)
  image("licensesIcon",555,414,80,95)
- text("Vehicle: 39 h   Bike: 64 h",655,444,280,25,C.muted,.85,font.reg,"center")
- text("Boat: 0 h   Plane: 0 h",655,472,280,25,C.muted,.85,font.reg,"center")
- text("Gun: 29 h   Material: 29 h",655,500,280,25,C.muted,.85,font.reg,"center")
+ text("License records: "..tostring(ui.stats.licenseSummary or "Not available"),655,444,280,25,C.muted,.78,font.reg,"center")
  image("robp",522,588,437,112)
  image("robpIcon",560,597,66,80)
- text("Bank: 40    Biz: 10",650,630,275,24,C.muted,.82,font.reg,"center")
- text("House: 40   Shooti: 20",650,657,275,24,C.muted,.82,font.reg,"center")
+ text("Respect: "..tostring(ui.stats[8] or 0),650,630,275,24,C.muted,.82,font.reg,"center")
+ text("Phone: "..tostring(ui.stats.phone or "-"),650,657,275,24,C.muted,.82,font.reg,"center")
  image("gameplay",985,379,447,321)
  image("gameA",1010,439,60,62)
  image("gameB",1010,553,60,62)
  image("gameC",1010,625,60,62)
- text("Register Date: "..tostring(ui.stats.register or "2022/10/25").." | 19:34",1080,442,335,24,C.muted,.76,font.reg)
- text("Last Login: "..tostring(ui.stats.lastlogin or "2026/12/25").." | 19:13",1080,472,335,24,C.muted,.76,font.reg)
- text("Date of Birth: "..tostring(ui.stats.birth or "1385/2/19"),1080,502,335,24,C.muted,.76,font.reg)
- text("Respect: "..tostring(ui.stats[8] or 0).."     Warn: "..tostring(ui.stats[10] or 0),1080,542,335,24,C.muted,.76,font.reg)
- text("Vehicle Slots: "..tostring(ui.stats[11] or 0).."     Toy Slots: 6",1080,572,335,24,C.muted,.76,font.reg)
- text("Ta'ahol: Mojarad",1080,602,335,24,C.muted,.76,font.reg)
- text("Character SimCart: 888-4695",1080,642,335,24,C.muted,.76,font.reg)
- text("Real Phone: 0922****189",1080,672,335,24,C.muted,.76,font.reg)
+ text("Register Date: "..tostring(ui.stats.register or "-"),1080,442,335,24,C.muted,.76,font.reg)
+ text("Last Login: "..tostring(ui.stats.lastlogin or "-"),1080,472,335,24,C.muted,.76,font.reg)
+ text("Age: "..tostring(ui.stats.age or "-"),1080,502,335,24,C.muted,.76,font.reg)
+ text("Respect: "..tostring(ui.stats[8] or 0).."     Warns: "..tostring(ui.stats.warns or 0),1080,542,335,24,C.muted,.76,font.reg)
+ text("Vehicle Slots: "..tostring(ui.stats.carSlots or 0),1080,572,335,24,C.muted,.76,font.reg)
+ text("Phone: "..tostring(ui.stats.phone or "-"),1080,602,335,24,C.muted,.76,font.reg)
+ text("Play Time: "..tostring(ui.stats.playtime or "-"),1080,642,335,24,C.muted,.76,font.reg)
+ text("Faction: "..tostring(ui.stats.factionName or "Civilian"),1080,672,335,24,C.muted,.76,font.reg)
 end
 local function statsPage()
  image("licenses",522,379,437,190); image("licensesIcon",555,414,80,95)
- text("Vehicle: 39 h     Bike: 64 h",650,444,280,25,C.muted,.82,font.reg,"center")
- text("Boat: 0 h     Plane: 0 h",650,474,280,25,C.muted,.82,font.reg,"center")
- text("Gun: 29 h     Material: 29 h",650,504,280,25,C.muted,.82,font.reg,"center")
+ text("Respect: "..tostring(ui.stats[8] or 0),650,444,280,25,C.muted,.82,font.reg,"center")
+ text("Phone: "..tostring(ui.stats.phone or "-"),650,474,280,25,C.muted,.82,font.reg,"center")
+ text("Faction: "..tostring(ui.stats.factionName or "Civilian"),650,504,280,25,C.muted,.82,font.reg,"center")
  image("robp",522,588,437,112); image("robpIcon",560,597,66,80)
- text("Bank: 40    Biz: 10",650,630,275,24,C.muted,.82,font.reg,"center")
- text("House: 40   Shooti: 20",650,657,275,24,C.muted,.82,font.reg,"center")
+ text("Faction Punish: "..tostring(ui.stats.fp or 0),650,630,275,24,C.muted,.82,font.reg,"center")
+ text("Faction Warn: "..tostring(ui.stats.fw or 0),650,657,275,24,C.muted,.82,font.reg,"center")
  image("gameplay",985,379,447,321)
  text("Register Date: "..tostring(ui.stats.register or "-"),1090,442,320,24,C.muted,.8,font.reg)
  text("Last Login: "..tostring(ui.stats.lastlogin or "-"),1090,472,320,24,C.muted,.8,font.reg)
- text("Respect: "..tostring(ui.stats[8] or 0).."   Warn: "..tostring(ui.stats[10] or 0),1090,520,320,24,C.muted,.8,font.reg)
- text("Vehicle Slots: "..tostring(ui.stats[11] or 0),1090,550,320,24,C.muted,.8,font.reg)
+ text("Age: "..tostring(ui.stats.age or "-"),1090,520,320,24,C.muted,.8,font.reg)
+ text("Warns: "..tostring(ui.stats.warns or 0),1090,550,320,24,C.muted,.8,font.reg)
 end
 local shopItems={
  {"RockStar MemberShip","2,750 g","RockStarMemberShip"},{"No Wanted","1,149 g","ClearWanted"},
@@ -175,20 +170,20 @@ local function shopPage()
  end
 end
 local spawnItems={
- {"Civilian","spawn_Civilian.png"},{"House","spawn_House.png"},{"Fac / Fam","spawn_FactionFamily.png"},
- {"Last Location","spawn_LastLocation.png"},{"Journey","spawn_Journey.png"},{"Penthouse","spawn_Penthouse.png"},{"Eskele","spawn_Eskele.png"}
+ {"Civilian","spawn_Civilian.png"},{"Faction / Family","spawn_FactionFamily.png"},
+ {"House","spawn_House.png"},{"Last Location","spawn_LastLocation.png"}
 }
 local function settingsPage()
  image("info",522,379,326,321)
- text("ROCKSTAR",548,405,270,30,C.white,1,font.bold,"center")
- text("INFORMATION",548,433,270,24,C.white,.8,font.reg,"center")
- text("IP: "..tostring(ui.stats.ip or "5.211.54.122").."   Serial Lock: ✓",545,480,280,24,C.muted,.78,font.reg,"center")
- text("RS Version: 3.6.54   FOV: 70",545,512,280,24,C.muted,.78,font.reg,"center")
- text("GPU: "..tostring(ui.stats.gpu or "Radeon RX 580 Series"),545,544,280,24,C.muted,.78,font.reg,"center")
- text("VRAM: 4095 MB (Free: 3110 MB)",545,576,280,24,C.muted,.78,font.reg,"center")
- text("Spawn: "..tostring(ui.stats.spawnName or "Faction/Family"),545,628,280,24,C.muted,.78,font.reg,"center")
+ local dxs=dxGetStatus() or {}
+ local ver=getVersion() or {}
+ text("MTA: "..tostring(ver.sortable or ver.number or "Unknown"),545,458,280,24,C.muted,.78,font.reg,"center")
+ text("OS: "..tostring(ver.os or "Unknown"),545,490,280,24,C.muted,.78,font.reg,"center")
+ text("GPU: "..tostring(dxs.VideoCardName or "Unknown"),545,522,280,24,C.muted,.72,font.reg,"center")
+ text("VRAM: "..tostring(dxs.VideoCardRAM or "Unknown").." MB",545,554,280,24,C.muted,.78,font.reg,"center")
+ text("Free VRAM: "..tostring(dxs.VideoMemoryFreeForMTA or "Unknown").." MB",545,586,280,24,C.muted,.78,font.reg,"center")
+ text("Resolution: "..sw.." x "..sh,545,618,280,24,C.muted,.78,font.reg,"center")
  image("spawn",880,379,552,321)
- text("SPAWN LOCATION",900,393,500,30,C.white,.94,font.bold,"center")
  for i,v in ipairs(spawnItems) do
   local col=(i-1)%4; local row=math.floor((i-1)/4)
   local x=925+col*125; local y=455+row*116
@@ -211,6 +206,7 @@ local function levelRender()
  dxDrawImage(0,0,sw,sh,tex.bg or "Files/shared/bg.png",0,0,0,C.transparent,true)
  local x,y,w,h=680,170,560,740
  image("levelBG",x,y,w,h)
+ image("levelBack",x+14,y+64,w-28,h-82)
  text("♜",x+20,y+10,36,36,C.white,1,font.bold,"center")
  text("Level Rewards",x+64,y+10,330,36,C.white,1.05,font.bold)
  button("×",x+w-50,y+15,30,30,false)
@@ -231,7 +227,7 @@ local function levelRender()
   local yy=y+190+(i-1)*55-ui.scroll
   if yy>=y+210 and yy<y+680 then
    rect(x+37,yy+8,3,45,C.purple)
-   rounded(x+58,yy,w-90,46,tocolor(27,28,43,250))
+   image("levelBox",x+58,yy,w-90,46)
    rounded(x+15,yy+3,36,36,C.purple)
    text(r.level,x+15,yy+3,36,36,C.white,.83,font.bold,"center")
    image("money",x+76,yy+7,28,28)
@@ -243,15 +239,11 @@ local function levelRender()
  end
 end
 local function referralRender()
- rect(0,0,1920,1080,tocolor(39,42,57,255))
- -- low-contrast geometric facets matching the reference background
- for i=0,7 do
-  local a=i*240
-  dxDrawRectangle(X(a),0,X(240),sh,tocolor(48+(i%2)*5,50+(i%2)*5,67+(i%2)*6,110),true)
- end
+ dxDrawImage(0,0,sw,sh,tex.bg or "Files/shared/bg.png",0,0,0,C.transparent,true)
+ image("levelBack",190,120,1620,870)
  text("Close  X",1645,32,170,60,C.white,1.45,font.bold,"right")
- rounded(210,245,485,740,tocolor(17,19,33,248))
- rounded(730,132,1008,853,tocolor(17,19,33,248))
+ image("levelBox",210,245,485,740)
+ image("levelBox",730,132,1008,853)
  text("REFERRAL LIST",260,220,385,65,C.white,1.5,font.bold,"center")
  text("Code Maaref Shoma",420,304,230,38,C.white,.9,font.bold,"center")
  text(tostring(ui.refCode),420,344,230,52,C.muted,1.4,font.bold,"center")
@@ -260,7 +252,7 @@ local function referralRender()
  for i,p in ipairs(ui.referrals) do
   local yy=493+(i-1)*70
   if yy<940 then
-   rounded(250,yy,300,58,tocolor(31,33,49,255)); rounded(565,yy,78,58,tocolor(31,33,49,255))
+   image("levelBox",250,yy,300,58); image("levelBox",565,yy,78,58)
    text(p.name,260,yy,280,58,C.white,.84,font.bold,"center")
    text(p.level,565,yy,78,58,C.white,.95,font.bold,"center")
   end
@@ -273,10 +265,10 @@ local function referralRender()
  for i,r in ipairs(rewards) do
   local yy=336+(i-1)*158-ui.scroll
   if yy>300 and yy<900 then
-   rounded(815,yy,145,128,tocolor(29,31,47,255)); path(icons[i],835,yy+15,105,95)
-   rounded(985,yy,495,74,tocolor(31,33,49,255)); text(r[1],990,yy,485,74,C.white,.94,font.bold,"center")
-   rounded(985,yy+82,220,46,tocolor(31,33,49,255)); text(r[2],985,yy+82,220,46,C.white,.85,font.bold,"center")
-   rounded(1220,yy+82,255,46,tocolor(20,54,34,255)); text(r[3],1220,yy+82,255,46,C.white,.85,font.bold,"center")
+   image("levelBox",815,yy,145,128); path(icons[i],835,yy+15,105,95)
+   image("levelBox",985,yy,495,74); text(r[1],990,yy,485,74,C.white,.94,font.bold,"center")
+   image("levelBox",985,yy+82,220,46); text(r[2],985,yy+82,220,46,C.white,.85,font.bold,"center")
+   image("levelBox",1220,yy+82,255,46); text(r[3],1220,yy+82,255,46,C.white,.85,font.bold,"center")
    button(i<=#ui.referrals and "CLAIMED" or "LOCKED",1500,yy+40,145,52,i<=#ui.referrals)
   end
  end
@@ -307,7 +299,7 @@ end
 addEvent("SendDataToClientForStats",true)
 addEventHandler("SendDataToClientForStats",localPlayer,function(player,statsData)
  local d=statsData and statsData[player]; if not d then return end
- for i=1,11 do ui.stats[i]=d[i] end
+ ui.stats=d
  ui.refCode=tonumber(d[4]) or 0; ui.level=tonumber(d[5]) or 1
 end)
 addEvent("F1:receiveRewards",true)
@@ -315,7 +307,7 @@ addEventHandler("F1:receiveRewards",root,function(level,rows) ui.level=tonumber(
 addEvent("F1:receiveReferrals",true)
 addEventHandler("F1:receiveReferrals",root,function(rows) ui.referrals=rows or {} end)
 addEvent("F1SetSpawn",true)
-addEventHandler("F1SetSpawn",root,function(v) ui.spawn=tonumber(v) or 1 end)
+addEventHandler("F1SetSpawn",root,function(v) ui.spawn=(tonumber(v) or 0)+1 end)
 local function setPage(p)
  ui.page=p; ui.scroll=0
  if p=="levels" then triggerServerEvent("F1:requestRewards",localPlayer)
@@ -353,8 +345,8 @@ addEventHandler("onClientClick",root,function(b,s,cx,cy)
    local col=(i-1)%4; local row=math.floor((i-1)/4); local x=925+col*125; local y=455+row*116
    if mx>=x and mx<=x+105 and my>=y and my<=y+82 then
     ui.spawn=i
-    local ev=({"Civilian","House","Faction","LastLocation","Journey","Penthouse","Eskele"})[i]
-    triggerServerEvent(ev,localPlayer,localPlayer); return
+    local ev=({"Civilian","Faction","House","LastLocation"})[i]
+    triggerServerEvent(ev,localPlayer); return
    end
   end
  end
