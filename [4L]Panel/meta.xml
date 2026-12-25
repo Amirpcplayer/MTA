@@ -4,6 +4,7 @@
     <script src="Panel_C.lua" type="client" cache="false" />
 	<!-- Imgs -->
     <file src="Imgs/ChangeName.png" type="client" />
+    <dependency resource="ID" />
     <file src="Imgs/Civilian.png" type="client" />
     <file src="Imgs/ClearFP.png" type="client" />
     <file src="Imgs/ClickNext.png" type="client" />
