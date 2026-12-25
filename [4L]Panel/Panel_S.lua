@@ -356,3 +356,82 @@ addEventHandler("SpeakerYear",getRootElement(),function(thePlayer)
 		outputChatBox("#ff0000(Error): Shoma 5000 Gold Nadarid!",thePlayer,255,255,255,true)
 	end
 end)
+-- F1 reward and referral database (referral code = accounts.pID).
+local F1RewardConfig = {
+ {level=5,money=25000,gold=100},{level=10,money=50000,gold=150},
+ {level=15,money=75000,gold=200},{level=20,money=100000,gold=250},
+ {level=25,money=150000,gold=300},{level=30,money=200000,gold=350},
+ {level=35,money=250000,gold=400},{level=40,money=300000,gold=500},
+ {level=45,money=400000,gold=600},{level=50,money=500000,gold=750},
+ {level=55,money=650000,gold=900},{level=60,money=800000,gold=1000}
+}
+local function f1db() return accSys:getMySQLC() end
+local function f1id(p) return tonumber(accSys:GetPlayerData(p,"pID")) or 0 end
+addEventHandler("onResourceStart",resourceRoot,function()
+ dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_level_reward_claims (player_id INT NOT NULL,reward_level INT NOT NULL,claimed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(player_id,reward_level)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
+ dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_referrals (referred_id INT NOT NULL,referrer_id INT NOT NULL,created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(referred_id),KEY(referrer_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
+end)
+local function f1SendRewards(p)
+ if not isElement(p) then return end
+ local id=f1id(p); local level=tonumber(accSys:GetPlayerData(p,"pLevel")) or 1
+ dbQuery(function(qh,player,current)
+  if not isElement(player) then dbFree(qh); return end
+  local found=dbPoll(qh,0) or {}; local claimed={}
+  for _,r in ipairs(found) do claimed[tonumber(r.reward_level)]=true end
+  local rows={}
+  for _,r in ipairs(F1RewardConfig) do rows[#rows+1]={level=r.level,money=r.money,gold=r.gold,claimed=claimed[r.level] or false} end
+  triggerClientEvent(player,"F1:receiveRewards",resourceRoot,current,rows); dbFree(qh)
+ end,{p,level},f1db(),"SELECT reward_level FROM f1_level_reward_claims WHERE player_id=?",id)
+end
+addEvent("F1:requestRewards",true)
+addEventHandler("F1:requestRewards",root,function() if client and isElement(client) then f1SendRewards(client) end end)
+addEvent("F1:claimReward",true)
+addEventHandler("F1:claimReward",root,function(wanted)
+ local p=client; if not isElement(p) then return end
+ local reward; for _,r in ipairs(F1RewardConfig) do if r.level==tonumber(wanted) then reward=r break end end
+ if not reward then return end
+ local id=f1id(p); local level=tonumber(accSys:GetPlayerData(p,"pLevel")) or 1
+ if level<reward.level then return end
+ dbQuery(function(qh,player,r,pid)
+  if not isElement(player) then dbFree(qh); return end
+  local rows=dbPoll(qh,0) or {}
+  if #rows>0 then exports["[4L]Notification"]:addNotification(player,"In reward ghablan daryaft shode ast.","error")
+  else
+   local ok=dbExec(f1db(),"INSERT IGNORE INTO f1_level_reward_claims (player_id,reward_level) VALUES (?,?)",pid,r.level)
+   if ok then
+    accSys:SetPlayerData(player,"pMoney",(tonumber(accSys:GetPlayerData(player,"pMoney")) or 0)+r.money)
+    accSys:SetPlayerData(player,"pGold",(tonumber(accSys:GetPlayerData(player,"pGold")) or 0)+r.gold)
+    exports["[4L]Notification"]:addNotification(player,"Level reward received: $"..r.money.." + "..r.gold.." Gold","success")
+   end
+  end
+  f1SendRewards(player); dbFree(qh)
+ end,{p,reward,id},f1db(),"SELECT reward_level FROM f1_level_reward_claims WHERE player_id=? AND reward_level=?",id,reward.level)
+end)
+addEvent("F1:requestReferrals",true)
+addEventHandler("F1:requestReferrals",root,function()
+ local p=client; if not isElement(p) then return end
+ dbQuery(function(qh,player)
+  if not isElement(player) then dbFree(qh); return end
+  local rows=dbPoll(qh,0) or {}; local out={}
+  for _,r in ipairs(rows) do out[#out+1]={id=tonumber(r.pID),name=tostring(r.pName or "Unknown"),level=tonumber(r.pLevel) or 1} end
+  triggerClientEvent(player,"F1:receiveReferrals",resourceRoot,out); dbFree(qh)
+ end,{p},f1db(),"SELECT a.pID,a.pName,a.pLevel FROM f1_referrals f INNER JOIN accounts a ON a.pID=f.referred_id WHERE f.referrer_id=? ORDER BY f.created_at DESC",f1id(p))
+end)
+addCommandHandler("ref",function(p,_,idText)
+ if not isElement(p) or getElementData(p,"loggedIn")~=true then return end
+ local ref=tonumber(idText); local own=f1id(p)
+ if not ref or ref<1 or ref==own then exports["[4L]Notification"]:addNotification(p,"Usage: /ref [Player ID] - self referral is not allowed","error"); return end
+ dbQuery(function(qh,player,refID,ownID)
+  if not isElement(player) then dbFree(qh); return end
+  local exists=dbPoll(qh,0) or {}
+  if #exists==0 then exports["[4L]Notification"]:addNotification(player,"Referral ID not found.","error"); dbFree(qh); return end
+  dbQuery(function(ch,p2,rid,oid)
+   if not isElement(p2) then dbFree(ch); return end
+   local linked=dbPoll(ch,0) or {}
+   if #linked>0 then exports["[4L]Notification"]:addNotification(p2,"You have already linked a referral ID.","error")
+   else dbExec(f1db(),"INSERT IGNORE INTO f1_referrals (referred_id,referrer_id) VALUES (?,?)",oid,rid); exports["[4L]Notification"]:addNotification(p2,"Referral linked successfully.","success") end
+   dbFree(ch)
+  end,{player,refID,ownID},f1db(),"SELECT referred_id FROM f1_referrals WHERE referred_id=?",ownID)
+  dbFree(qh)
+ end,{p,ref,own},f1db(),"SELECT pID FROM accounts WHERE pID=? LIMIT 1",ref)
+end)

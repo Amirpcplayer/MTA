@@ -1,69 +1,23 @@
 <meta>
-	<!-- Scripts -->
-    <script src="Panel_S.lua" type="server" cache="false" />
-    <script src="Panel_C.lua" type="client" cache="false" />
-	<!-- Imgs -->
-    <file src="Imgs/ChangeName.png" type="client" />
-    <include resource="ID" />
-    <file src="Imgs/Civilian.png" type="client" />
-    <file src="Imgs/ClearFP.png" type="client" />
-    <file src="Imgs/ClickNext.png" type="client" />
-    <file src="Imgs/ClickBack.png" type="client" />
-    <file src="Imgs/CName.png" type="client" />
-    <file src="Imgs/ColorName.png" type="client" />
-    <file src="Imgs/F1-Settings.png" type="client" />
-    <file src="Imgs/F1-Shop.png" type="client" />
-    <file src="Imgs/F1-VIPShop.png" type="client" />
-    <file src="Imgs/F1-Status.png" type="client" />
-    <file src="Imgs/F1-Skills.png" type="client" />
-    <file src="Imgs/Faction.png" type="client" />
-    <file src="Imgs/House.png" type="client" />
-    <file src="Imgs/Money.png" type="client" />
-    <file src="Imgs/CarSlot.png" type="client" />
-    <file src="Imgs/VIP-7.png" type="client" />
-    <file src="Imgs/VIP-30.png" type="client" />
-    <file src="Imgs/Sniper.png" type="client" />
-    <file src="Imgs/Katana.png" type="client" />
-    <file src="Imgs/MoneyMaket.png" type="client" />
-    <file src="Imgs/Minigun.png" type="client" />
-    <file src="Imgs/SpeakerMonth.png" type="client" />
-    <file src="Imgs/SpeakerYear.png" type="client" />
-    <file src="Imgs/bg.png" type="client" />
-    <!-- Custom F1 PNG UI frames -->
-    <file src="Imgs/UI/f1_frame.png" type="client" />
-    <file src="Imgs/UI/stat_card.png" type="client" />
-    <file src="Imgs/UI/stat_card_active.png" type="client" />
-    <file src="Imgs/UI/header_strip.png" type="client" />
-    <file src="Imgs/UI/section_title.png" type="client" />
-    <file src="Imgs/UI/shop_card.png" type="client" />
-    <file src="Imgs/UI/shop_card_active.png" type="client" />
-    <file src="Imgs/UI/spawn_card.png" type="client" />
-    <file src="Imgs/UI/detail_strip.png" type="client" />
-    <file src="Imgs/UI/avatar_frame.png" type="client" />
-    <file src="Imgs/UI/close_button.png" type="client" />
-    <file src="Imgs/UI/section_divider.png" type="client" />
-    <file src="Imgs/Clear30FP.png" type="client" />
-    <file src="Imgs/ColorrName.png" type="client" />
-    <file src="Imgs/Speaker_1Month.png" type="client" />
-    <file src="Imgs/VehicleSlot.png" type="client" />
-    <file src="Imgs/avatar_overlay.png" type="client" />
-    <file src="Imgs/spawn_Civilian.png" type="client" />
-    <file src="Imgs/spawn_FactionFamily.png" type="client" />
-    <file src="Imgs/spawn_House.png" type="client" />
-    <file src="Imgs/spawnactive.png" type="client" />
-	    <file src="Imgs/Speaker_Lifetime.png" type="client" />
-	<!-- Sounds -->
-    <file src="Sounds/Click.mp3" type="client" />
-	<!-- Files -->
-    <file src="Files/IranSans.ttf" type="client" />
-	<!-- Weapons -->
-    <file src="Weapons/Skills-24.png" />
-    <file src="Weapons/Skills-25.png" />
-    <file src="Weapons/Skills-26.png" />
-    <file src="Weapons/Skills-28.png" />
-    <file src="Weapons/Skills-29.png" />
-    <file src="Weapons/Skills-30.png" />
-    <file src="Weapons/Skills-31.png" />
-    <file src="Weapons/Skills-32.png" />
-    <file src="Weapons/Skills-33.png" />
+ <info author="4L" name="F1 Panel" version="2.0.0" type="script" />
+ <script src="Panel_S.lua" type="server" cache="false" />
+ <script src="Panel_C.lua" type="client" cache="false" />
+ <include resource="ID" />
+ <include resource="[4L]Accounts" />
+ <include resource="[4L]Notification" />
+ <include resource="[4L]Gold-System" />
+ <include resource="[4L]Cpicker2" />
+ <file src="Files/fonts/Font.otf" /><file src="Files/fonts/FontB.otf" /><file src="Files/fonts/FontF.ttf" />
+ <file src="Files/shared/bg.png" /><file src="Files/shared/sidebar.png" />
+ <file src="Files/shared/account.png" /><file src="Files/shared/wallet.png" />
+ <file src="Files/shared/avatar_bg.png" /><file src="Files/shared/avatar_overlay.png" />
+ <file src="Files/shared/shared_skyline.png" /><file src="Files/shared/exit.png" /><file src="Files/shared/exit_hover.png" />
+ <file src="Files/shared/sb_stats.png" /><file src="Files/shared/sb_shop.png" /><file src="Files/shared/sb_setting.png" />
+ <file src="Files/shared/sb_levelreward.png" /><file src="Files/shared/sb_refreward.png" />
+ <file src="Files/shared/reward_money.png" /><file src="Files/shared/reward_gold.png" />
+ <file src="Files/items/VehicleSlot.png" /><file src="Files/items/Clear30FP.png" /><file src="Files/items/ColorrName.png" />
+ <file src="Files/items/Speaker_1Month.png" /><file src="Files/items/Speaker_Lifetime.png" />
+ <file src="Files/setting/spawn_Civilian.png" /><file src="Files/setting/spawn_FactionFamily.png" /><file src="Files/setting/spawn_House.png" />
+ <file src="Files/setting/spawn_LastLocation.png" /><file src="Files/setting/spawn_Journey.png" /><file src="Files/setting/spawn_Penthouse.png" />
+ <file src="Files/LevelBack.png" /><file src="Files/LevelBG.png" /><file src="Files/LevelBox.png" />
 </meta>
