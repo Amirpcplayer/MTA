@@ -9,7 +9,7 @@ local factionNames = {
     [2] = "FBI",
     [3] = "NG",
     [4] = "Medic",
-    [5] = "ICA",
+    [5] = "Civilian",
     [6] = "Training",
     [7] = "Khabar Negari",
     [9] = "Mechanic"
@@ -77,7 +77,7 @@ addCommandHandler("id", function(player, _, search)
     local sexID = tonumber(accSys:GetPlayerData(target, "pGender"))
     local sex = sexID == 1 and "Mard" or (sexID == 2 and "Zan" or "Namaloom")
     local faction = factionNames[factionID] or "Civilian"
-    local rankText = factionRank >= 7 and " (Leader)" or (factionRank > 0 and (" (Rank " .. factionRank .. ")") or "")
+    local rankText = (factionID == 0 or factionID == 5) and "" or (factionRank >= 7 and " (Leader)" or (factionRank > 0 and (" (Rank " .. factionRank .. ")") or ""))
 
     triggerClientEvent(player, "showPlayerInfo", player,
         getPlayerName(target), level, registered, sex, playerID,
