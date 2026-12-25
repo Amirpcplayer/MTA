@@ -108,8 +108,8 @@ local function savePositions()
     if not encoded then return false end
     local f
     if fileExists(POSITION_FILE) then
-        f = fileOpen(POSITION_FILE)
-        if f then fileSetPos(f, 0); fileWrite(f, encoded); fileSetPos(f, #encoded); fileSetSize(f, #encoded) end
+        f = fileOpen(POSITION_FILE, false)
+        if f then fileSetPos(f, 0); fileWrite(f, encoded); fileSetSize(f, #encoded) end
     else
         f = fileCreate(POSITION_FILE)
         if f then fileWrite(f, encoded) end
@@ -294,7 +294,7 @@ addEventHandler("maket:posbag:adjust", resourceRoot, function(key, partIndex, fi
     }
     if axisFields[field] then
         local target = axisFields[field]
-        local limits = target[1] == "pos" and 2 or 15
+        local limits = target[1] == "pos" and 2 or 360
         part[target[1]][target[2]] = math.max(-limits,
             math.min(limits, (tonumber(part[target[1]][target[2]]) or 0) + delta))
     elseif field == "scale" then
@@ -589,5 +589,7 @@ end)
 
 addEventHandler("onPlayerQuit", root, function()
     destroyAttachments(source)
+    destroyPosPreview(source)
+    posEditors[source] = nil
     owned[source], mode[source], nearNPC[source], safePlayers[source] = nil, nil, nil, nil
 end)
