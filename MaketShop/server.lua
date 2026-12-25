@@ -10,12 +10,12 @@ local BOT = { x=207.1016, y=-127.6844, z=1003.5078, int=3, dim=0 }
 -- Every accessory is attached to the same back bone as the Sniper.
 -- Offsets are individually adjusted for each model so the props sit on the back.
 local items = {
-    m4      = { name="M4", price=15000, models={356}, bones={5}, offsets={{0.02,-0.425,0.015,0,210,250}} },
-    ak47    = { name="AK47", price=17000, models={355}, bones={5}, offsets={{0.015,-0.425,0.005,0,210,250}} },
-    katana  = { name="Katana", price=20000, models={339,339}, bones={5,5}, offsets={{0.105,-0.39,-0.015,0,210,250},{-0.105,-0.39,-0.015,0,210,250}} },
-    sniper  = { name="Sniper", price=30000, models={358}, bones={5}, offsets={{0.02,-0.425,0,0,210,250}} },
-    money   = { name="Money", price=10000, models={1550}, bones={5}, offsets={{0.02,-0.39,-0.025,0,210,250}} },
-    deagle  = { name="Deagle", price=5000, models={348,348}, bones={5,5}, offsets={{0.055,-0.39,0.015,0,210,250},{-0.055,-0.39,0.015,0,210,250}} }
+    m4      = { name="M4", price=15000, models={356}, bones={5}, scales={1.0}, offsets={{0.02,-0.425,0.015,0,210,250}} },
+    ak47    = { name="AK47", price=17000, models={355}, bones={5}, scales={1.0}, offsets={{0.015,-0.425,0.005,0,210,250}} },
+    katana  = { name="Katana", price=20000, models={339,339}, bones={5,5}, scales={0.92,0.92}, offsets={{0.045,-0.425,-0.015,0,210,238},{-0.045,-0.425,-0.015,0,150,302}} },
+    sniper  = { name="Sniper", price=30000, models={358}, bones={5}, scales={1.0}, offsets={{0.02,-0.425,0,0,210,250}} },
+    money   = { name="Money", price=10000, models={1550}, bones={5}, scales={0.62}, offsets={{0,-0.405,-0.005,0,0,90}} },
+    deagle  = { name="Deagle", price=5000, models={348,348}, bones={5,5}, scales={0.9,0.9}, offsets={{0.055,-0.39,0.015,0,210,250},{-0.055,-0.39,0.015,0,210,250}} }
 }
 local order = {"m4","ak47","katana","sniper","money","deagle"}
 local owned, attached, mode, nearNPC = {}, {}, {}, {}
@@ -66,6 +66,7 @@ local function applyItem(player, key)
         if object then
             setElementDoubleSided(object, true)
             setElementCollisionsEnabled(object, false)
+            if data.scales and data.scales[i] then setObjectScale(object, data.scales[i]) end
             setElementInterior(object, getElementInterior(player))
             setElementDimension(object, getElementDimension(player))
             local o = data.offsets[i]
@@ -139,12 +140,12 @@ local function closeShop(player)
 end
 
 -- NPC interaction zone. No shop marker/elevator is created here.
-local npc = createPed(0, BOT.x, BOT.y, BOT.z, 180)
+local npc = createPed(254, BOT.x, BOT.y, BOT.z, 180)
 setElementInterior(npc, BOT.int)
 setElementDimension(npc, BOT.dim)
 setElementFrozen(npc, true)
-setPedAnimation(npc, "GANGS", "prtial_gngtlkA", -1, true, false, false, false)
--- Optional guard-like stance found in GTA SA: COP_AMBIENT / Coplook_nod (hands crossed).
+setPedAnimation(npc, "COP_AMBIENT", "Coplook_loop", -1, true, false, false, false)
+-- COP_AMBIENT/Coplook_loop is the GTA SA crossed-arms standing guard pose.
 
 local npcZone = createColSphere(BOT.x, BOT.y, BOT.z, 2.4)
 setElementInterior(npcZone, BOT.int)
