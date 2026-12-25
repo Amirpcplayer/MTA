@@ -20,7 +20,8 @@ local function getPanelLayout()
     local panelW, panelH = 760 * scale, 340 * scale
     local panelX, panelY = (screenW - panelW) / 2, (screenH - panelH) / 2
     local margin, gap = 22 * scale, 8 * scale
-    local cardW = (panelW - margin * 2 - gap * 3) / 4
+    local slotW = (panelW - margin * 2 - gap * 3) / 4
+    local cardW = slotW * 0.88
     local cardY, cardH = panelY + 42 * scale, 205 * scale
 
     return {
@@ -109,7 +110,7 @@ addEventHandler("onClientRender", root, function()
     dxDrawImage(p.x, p.y, p.w, p.h, "Data/Background.png")
 
     for i, option in ipairs(hdOptions) do
-        local x = p.cardX + (i - 1) * (p.cardW + p.gap)
+        local x = p.cardX + (i - 1) * (((p.w - 44 * p.scale - 24 * p.gap) / 4) + p.gap) + (((p.w - 44 * p.scale - 24 * p.gap) / 4) - p.cardW) / 2
         local image = hdStates[option.key] and option.onImage or option.offImage
         dxDrawImage(x, p.cardY, p.cardW, p.cardH, image)
     end
