@@ -2,21 +2,27 @@
 
 1. Import `database/updates/004_maket_shop.sql` into the same MySQL database used by `[4L]Accounts`.
 2. Copy the complete `MaketShop` folder into the server's `resources` directory.
-3. Ensure `[4L]Accounts`, `[4L]Gold-System`, and `[4L]Attach` are running first. The resource metadata declares these dependencies.
-4. From the MTA server console, run: `start MaketShop`.
-5. Restart `[4L]Panel`, `ID`, `[4L]Cuff`, and `[4L]Faction` after updating their files.
+3. Ensure `[4L]Accounts`, `[4L]Gold-System`, `[4L]Attach`, `[4L]Notification`, and `[4L]Biz` are running.
+4. Start or restart `MaketShop`.
 
-## MaketShop locations
+## Entrance and exit
 
-- Outside elevator marker: `2085.1189, 2074.0269, 11.0547` (Interior 0, Dimension 0).
-- Inside elevator arrival: `206.4627, -137.7076, 1003.0938` (Interior 3, Dimension 0).
-- Inside exit marker: near `203.9627, -137.7076, 1003.0938` (Interior 3, Dimension 0).
-- Shop marker: `208.9, -137.7, 1003.1` (Interior 3, Dimension 0).
-- Use `/bag` to open the owned-accessories bag from anywhere after login.
+MaketShop does not create its own elevator or teleport markers. Entry and exit are registered in `[4L]Biz/Interior_S.lua` and use the Biz interior-marker system.
+
+- Outside entrance: `2085.1189, 2074.0269, 11.0547` (Interior 0, Dimension 0).
+- Inside arrival: `206.4627, -137.7076, 1003.0938` (Interior 3, Dimension 0).
+- Inside exit marker: `203.9627, -137.7076, 1003.0938` (Interior 3, Dimension 0).
+
+## NPC and shop
+
+- NPC: `207.1016, -127.6844, 1003.5078` (Interior 3, Dimension 0).
+- Approach the NPC and press `E` after the Notification prompt.
+- Select an accessory to preview it on your character, then press BUY.
+- Use `/bag` to open only accessories you have purchased; the X button closes the panel.
 
 ## Notes
 
-- Purchases are stored in `player_makets` using the account `pID`.
-- Multiple owned accessories can be equipped simultaneously; each item has its own ON/OFF state.
+- Purchases are stored in `player_makets` using account `pID`.
+- Multiple purchased accessories can be equipped simultaneously; each item has its own ON/OFF state.
 - If `/bag` reports a missing table, import SQL step 1 and verify the database configured in `[4L]Accounts`.
 - Test on a staging server before merging this branch into `main`.
