@@ -2,6 +2,7 @@
     <include resource="[4L]Accounts" />
     <include resource="[4L]Gold-System" />
     <include resource="[4L]Attach" />
+    <include resource="[4L]Notification" />
     <info author="Amirpcplayer" name="MaketShop" version="1.0.0" type="script" description="Persistent character accessory shop" />
     <script src="server.lua" type="server" />
     <script src="client.lua" type="client" />
