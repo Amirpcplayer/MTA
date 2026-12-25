@@ -1,6 +1,19 @@
 local screenW, screenH = guiGetScreenSize()
+local getPanelLayout
 
 local hdPanelOpen = false
+local closeButtonHovered = false
+
+local function updateCloseButtonHover(cursorX, cursorY)
+    if not hdPanelOpen or not cursorX or not cursorY then
+        closeButtonHovered = false
+        return
+    end
+
+    local p = getPanelLayout()
+    closeButtonHovered = cursorX >= p.closeX and cursorX <= p.closeX + p.closeW
+        and cursorY >= p.closeY and cursorY <= p.closeY + p.closeH
+end
 local hdStates = {
     road = false,
     water = false,
@@ -15,7 +28,7 @@ local hdOptions = {
     { key = "weapon", xml = "HD4", offImage = "Data/Weapon_0.png", onImage = "Data/Weapon_1.png" }
 }
 
-local function getPanelLayout()
+getPanelLayout = function()
     local scale = math.min(screenW / 900, screenH / 650, 1)
     local panelW, panelH = 700 * scale, 313 * scale
     local panelX, panelY = (screenW - panelW) / 2, (screenH - panelH) / 2
@@ -98,7 +111,16 @@ addCommandHandler("hd", function()
         readHDStates()
     end
     hdPanelOpen = not hdPanelOpen
+    closeButtonHovered = false
     showCursor(hdPanelOpen)
+end)
+
+addEventHandler("onClientCursorMove", root, function(_, _, absoluteX, absoluteY)
+    if hdPanelOpen then
+        updateCloseButtonHover(absoluteX, absoluteY)
+    else
+        closeButtonHovered = false
+    end
 end)
 
 addEventHandler("onClientRender", root, function()
@@ -115,7 +137,20 @@ addEventHandler("onClientRender", root, function()
         dxDrawImage(x, p.cardY, p.cardW, p.cardH, image)
     end
 
-    dxDrawImage(p.closeX, p.closeY, p.closeW, p.closeH, "Data/CloseButton.png")
+    -- Refresh from the current cursor position as a fallback, then draw the hover state.
+    if isCursorShowing() then
+        local cursorX, cursorY = getCursorPosition()
+        if cursorX and cursorY then
+            updateCloseButtonHover(cursorX * screenW, cursorY * screenH)
+        else
+            closeButtonHovered = false
+        end
+    else
+        closeButtonHovered = false
+    end
+
+    local closeImage = closeButtonHovered and "Data/CloseButton_0.png" or "Data/CloseButton.png"
+    dxDrawImage(p.closeX, p.closeY, p.closeW, p.closeH, closeImage)
 end)
 
 addEventHandler("onClientClick", root, function(button, state, absoluteX, absoluteY)
