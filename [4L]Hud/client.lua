@@ -1,6 +1,22 @@
 local screenW , screenH = guiGetScreenSize()
 local x, y = (screenW/1366) , (screenH/768)
 local font = dxCreateFont("Files/Font4.ttf")
+
+-- Maket Shop state is independent from server-synced element data.
+local maketShopPanelOpen = false
+addEvent("maket:panelState", true)
+addEventHandler("maket:panelState", root, function(state)
+    maketShopPanelOpen = state == true
+    if maketShopPanelOpen then
+        setPlayerHudComponentVisible("all", false)
+    end
+end)
+
+addEventHandler("onClientRender", root, function()
+    if maketShopPanelOpen then
+        setPlayerHudComponentVisible("all", false)
+    end
+end, true, "high+100")
 setPlayerHudComponentVisible("armour", false)
 setPlayerHudComponentVisible("wanted", false)
 setPlayerHudComponentVisible("weapon", false)
@@ -35,7 +51,7 @@ end
 
 -- function hud asli
 function hud()
-    if getElementData(localPlayer,"loggedIn") == true then
+    if not maketShopPanelOpen and getElementData(localPlayer,"loggedIn") == true then
 	if not getElementData(getLocalPlayer(),"disAll") then
         local color = math.sin(getTickCount()/1750)*255
         local money = getPlayerMoney(localPlayer)
