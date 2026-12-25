@@ -1,7 +1,7 @@
 sx, sy = guiGetScreenSize()
 
-local panelX, panelY = sx * 0.08, sy * 0.08
-local panelW, panelH = sx * 0.84, sy * 0.84
+local panelW, panelH = sx * 0.80, sy * 0.78
+local panelX, panelY = (sx - panelW) / 2, (sy - panelH) / 2
 Status = guiCreateStaticImage(panelX, panelY, panelW, panelH, "Imgs/bg.png", false)
 guiSetAlpha(Status, 1)
 
@@ -9,10 +9,10 @@ local function makeFont(size)
     return guiCreateFont("Files/IranSans.ttf", size) or "default"
 end
 
-local titleFont = makeFont(20)
-local statFont = makeFont(13)
-local detailFont = makeFont(11)
-local headingFont = makeFont(17)
+local titleFont = makeFont(16)
+local statFont = makeFont(11)
+local detailFont = makeFont(9)
+local headingFont = makeFont(14)
 
 local function createLabel(x, y, w, h, value, font, color, parent)
     local label = guiCreateLabel(x, y, w, h, value, true, parent or Status)
@@ -29,8 +29,8 @@ local function playClick()
 end
 
 -- Character portrait on the left; the ID resource supplies numbered skin portraits.
-local StatsAvatar = guiCreateStaticImage(0.055, 0.105, 0.155, 0.265, ":ID/Files/Avatars/0.png", true, Status)
-local StatsAvatarFrame = guiCreateStaticImage(0.055, 0.105, 0.155, 0.265, "Imgs/avatar_overlay.png", true, Status)
+local StatsAvatar = guiCreateStaticImage(0.055, 0.085, 0.125, 0.205, ":ID/Files/Avatars/0.png", true, Status)
+local StatsAvatarFrame = guiCreateStaticImage(0.055, 0.085, 0.125, 0.205, "Imgs/avatar_overlay.png", true, Status)
 guiSetAlpha(StatsAvatar, 1)
 guiSetAlpha(StatsAvatarFrame, 1)
 
@@ -40,12 +40,12 @@ local statFields = {
     {"Name", 1}, {"Money", 2}, {"Bank-Money", 3},
     {"Referral", 4}, {"Level", 5}, {"Gold", 6}
 }
-local statXs = {0.255, 0.495, 0.735}
-local statYs = {0.145, 0.265}
+local statXs = {0.225, 0.485, 0.745}
+local statYs = {0.105, 0.215}
 for index, item in ipairs(statFields) do
     local row = math.floor((index - 1) / 3) + 1
     local col = ((index - 1) % 3) + 1
-    statLabels[item[2]] = createLabel(statXs[col], statYs[row], 0.22, 0.075,
+    statLabels[item[2]] = createLabel(statXs[col], statYs[row], 0.22, 0.060,
         item[1] .. " : -", statFont, {235, 238, 248})
 end
 
@@ -57,18 +57,18 @@ local detailFields = {
 local detailXs = {0.045, 0.235, 0.425, 0.615, 0.805}
 local detailLabels = {}
 for index, item in ipairs(detailFields) do
-    detailLabels[item[2]] = createLabel(detailXs[index], 0.405, 0.17, 0.055,
+    detailLabels[item[2]] = createLabel(detailXs[index], 0.325, 0.17, 0.045,
         item[1] .. " : -", detailFont, {190, 202, 222})
 end
 
-local shopTitle = createLabel(0.35, 0.485, 0.30, 0.045, "SHOP", headingFont, {90, 190, 255})
+local shopTitle = createLabel(0.35, 0.395, 0.30, 0.040, "SHOP", headingFont, {90, 190, 255})
 guiLabelSetHorizontalAlign(shopTitle, "center", true)
 
 -- Five shop products in a single centered row.
-local productWidth = 0.14
+local productWidth = 0.105
 local productHeight = productWidth * panelW / ((115 / 79) * panelH)
-local productY = 0.535
-local productXs = {0.045, 0.235, 0.425, 0.615, 0.805}
+local productY = 0.445
+local productXs = {0.065, 0.255, 0.445, 0.635, 0.825}
 local products = {}
 products.CarSlot = guiCreateStaticImage(productXs[1], productY, productWidth, productHeight, "Imgs/VehicleSlot.png", true, Status)
 products.ClearFP = guiCreateStaticImage(productXs[2], productY, productWidth, productHeight, "Imgs/Clear30FP.png", true, Status)
@@ -76,14 +76,14 @@ products.ColorName = guiCreateStaticImage(productXs[3], productY, productWidth, 
 products.SpeakerMonth = guiCreateStaticImage(productXs[4], productY, productWidth, productHeight, "Imgs/Speaker_1Month.png", true, Status)
 products.SpeakerLife = guiCreateStaticImage(productXs[5], productY, productWidth, productHeight, "Imgs/Speaker_Lifetime.png", true, Status)
 
-local spawnTitle = createLabel(0.35, 0.685, 0.30, 0.045, "SPAWN", headingFont, {90, 190, 255})
+local spawnTitle = createLabel(0.35, 0.585, 0.30, 0.040, "SPAWN", headingFont, {90, 190, 255})
 guiLabelSetHorizontalAlign(spawnTitle, "center", true)
 
 -- Spawn choices sit beneath SHOP; the remaining lower area is intentionally clear.
-local spawnWidth = 0.15
+local spawnWidth = 0.115
 local spawnHeight = spawnWidth * panelW / ((97 / 79) * panelH)
-local spawnY = 0.735
-local spawnXs = {0.20, 0.425, 0.65}
+local spawnY = 0.635
+local spawnXs = {0.22, 0.445, 0.67}
 local Civilian = guiCreateStaticImage(spawnXs[1], spawnY, spawnWidth, spawnHeight, "Imgs/spawn_Civilian.png", true, Status)
 local Faction = guiCreateStaticImage(spawnXs[2], spawnY, spawnWidth, spawnHeight, "Imgs/spawn_FactionFamily.png", true, Status)
 local House = guiCreateStaticImage(spawnXs[3], spawnY, spawnWidth, spawnHeight, "Imgs/spawn_House.png", true, Status)
@@ -187,12 +187,10 @@ addEventHandler("onClientGUIClick", root, function()
         if closeF1 then closeF1() end
     elseif source == Faction then
         triggerServerEvent("Faction", localPlayer, localPlayer)
-        guiSetVisible(Status, false)
-        showCursor(false)
+        if closeF1 then closeF1() end
     elseif source == House then
         triggerServerEvent("House", localPlayer, localPlayer)
-        guiSetVisible(Status, false)
-        showCursor(false)
+        if closeF1 then closeF1() end
     end
 end)
 
