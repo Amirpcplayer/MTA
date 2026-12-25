@@ -143,9 +143,9 @@ addF1Header(Status, 1, "PLAYER OVERVIEW")
 -- SHOP: Money Pack, Change Name and VIP offers are removed.
 ShopMain = guiCreateStaticImage(sx*0.08, sy*0.08, sx*0.84, sy*0.84, "Imgs/bg.png", false)
 addF1Header(ShopMain, 2, "PLAYER STORE")
--- Product artwork is 150x100 (3:2); preserve the original PNG ratio.
+-- Product artwork is 115x79; preserve its measured PNG ratio.
 local shopCardW = 0.14
-local shopCardH = shopCardW * 1.5 * (sx*0.84) / (sy*0.84)
+local shopCardH = shopCardW * (sx*0.84) / ((115/79) * (sy*0.84))
 local shopCardY = 0.34
 CarSlot = guiCreateStaticImage(0.17, shopCardY, shopCardW, shopCardH, "Imgs/VehicleSlot.png", true, ShopMain)
 ColorName = guiCreateStaticImage(0.43, shopCardY, shopCardW, shopCardH, "Imgs/ColorrName.png", true, ShopMain)
@@ -161,9 +161,9 @@ addEventHandler("onColorPickerOK2",root,function(element,hex) triggerServerEvent
 
 Setting = guiCreateStaticImage(sx*0.08,sy*0.08,sx*0.84,sy*0.84,"Imgs/bg.png",false)
 addF1Header(Setting,3,"SPAWN SETTINGS")
--- Spawn artwork is 150x100; transparent active-check overlay shares its bounds.
+-- Spawn artwork and its transparent check overlay are 97x79; preserve that ratio.
 local spawnCardW=0.16
-local spawnCardH=spawnCardW*1.5*(sx*0.84)/(sy*0.84)
+local spawnCardH=spawnCardW*(sx*0.84)/((97/79)*(sy*0.84))
 local spawnCardY=0.32
 Civilian=guiCreateStaticImage(0.15,spawnCardY,spawnCardW,spawnCardH,"Imgs/spawn_Civilian.png",true,Setting)
 Faction=guiCreateStaticImage(0.42,spawnCardY,spawnCardW,spawnCardH,"Imgs/spawn_FactionFamily.png",true,Setting)
@@ -198,15 +198,15 @@ ClickBackSkills = guiCreateStaticImage(0.35, 0.82, 0.075, 0.055, "Imgs/ClickBack
 SkillsGun = {}
 LabelSkillsGun = {}
 
-SkillsGun[24] = guiCreateStaticImage(sx*0.04, sy*0.225, sx*0.175, sy*0.225, "Weapons/Skills-24.png", false, Skills)
-SkillsGun[25] = guiCreateStaticImage(sx*0.22, sy*0.225, sx*0.175, sy*0.225, "Weapons/Skills-25.png", false, Skills)
-SkillsGun[26] = guiCreateStaticImage(sx*0.40, sy*0.225, sx*0.175, sy*0.225, "Weapons/Skills-26.png", false, Skills)
-SkillsGun[28] = guiCreateStaticImage(sx*0.58, sy*0.225, sx*0.175, sy*0.225, "Weapons/Skills-28.png", false, Skills)
+SkillsGun[24] = guiCreateStaticImage(0.09, 0.245, 0.175, 0.175*(sx*0.84)/((880/600)*(sy*0.84)), "Weapons/Skills-24.png", true, Skills)
+SkillsGun[25] = guiCreateStaticImage(0.30, 0.245, 0.175, 0.175*(sx*0.84)/((880/600)*(sy*0.84)), "Weapons/Skills-25.png", true, Skills)
+SkillsGun[26] = guiCreateStaticImage(0.51, 0.245, 0.175, 0.175*(sx*0.84)/((880/600)*(sy*0.84)), "Weapons/Skills-26.png", true, Skills)
+SkillsGun[28] = guiCreateStaticImage(0.72, 0.245, 0.175, 0.175*(sx*0.84)/((880/600)*(sy*0.84)), "Weapons/Skills-28.png", true, Skills)
 
-SkillsGun[29] = guiCreateStaticImage(sx*0.04, sy*0.465, sx*0.175, sy*0.225, "Weapons/Skills-29.png", false, Skills)
-SkillsGun[30] = guiCreateStaticImage(sx*0.22, sy*0.465, sx*0.175, sy*0.225, "Weapons/Skills-30.png", false, Skills)
-SkillsGun[31] = guiCreateStaticImage(sx*0.40, sy*0.465, sx*0.175, sy*0.225, "Weapons/Skills-31.png", false, Skills)
-SkillsGun[33] = guiCreateStaticImage(sx*0.58, sy*0.465, sx*0.175, sy*0.225, "Weapons/Skills-33.png", false, Skills)
+SkillsGun[29] = guiCreateStaticImage(0.09, 0.505, 0.175, 0.175*(sx*0.84)/((880/600)*(sy*0.84)), "Weapons/Skills-29.png", true, Skills)
+SkillsGun[30] = guiCreateStaticImage(0.30, 0.505, 0.175, 0.175*(sx*0.84)/((880/600)*(sy*0.84)), "Weapons/Skills-30.png", true, Skills)
+SkillsGun[31] = guiCreateStaticImage(0.51, 0.505, 0.175, 0.175*(sx*0.84)/((880/600)*(sy*0.84)), "Weapons/Skills-31.png", true, Skills)
+SkillsGun[33] = guiCreateStaticImage(0.72, 0.505, 0.175, 0.175*(sx*0.84)/((880/600)*(sy*0.84)), "Weapons/Skills-33.png", true, Skills)
 
 LabelSkillsGun[24] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[24])
 LabelSkillsGun[25] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[25])
