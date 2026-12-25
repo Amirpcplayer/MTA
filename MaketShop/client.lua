@@ -335,3 +335,150 @@ addEventHandler("onClientClick", root, function(button, state, mx, my)
 end)
 
 -- The bag/shop window is closed only with its X button. ESC is not bound.
+
+
+-- Temporary admin editor for live accessory placement (/posbag).
+local posBagOpen = false
+local posBagItems, posBagOrder = {}, {}
+local posBagKey, posBagPart = "m4", 1
+local posBagRects = {}
+local posBagOldCursor = false
+
+local function closePosBag()
+    if not posBagOpen then return end
+    posBagOpen = false
+    triggerServerEvent("maket:posbag:close", resourceRoot)
+    showCursor(posBagOldCursor)
+    posBagRects = {}
+end
+
+addEvent("maket:posbag:open", true)
+addEventHandler("maket:posbag:open", resourceRoot, function(data, orderList)
+    posBagItems = data or {}
+    posBagOrder = orderList or {}
+    posBagKey = posBagOrder[1] or "m4"
+    posBagPart = 1
+    posBagOldCursor = isCursorShowing()
+    posBagOpen = true
+    showCursor(true)
+    triggerServerEvent("maket:posbag:select", resourceRoot, posBagKey)
+end)
+
+addEvent("maket:posbag:update", true)
+addEventHandler("maket:posbag:update", resourceRoot, function(data)
+    posBagItems = data or posBagItems
+end)
+
+addEvent("maket:posbag:saved", true)
+addEventHandler("maket:posbag:saved", resourceRoot, function(success)
+    if success then
+        outputChatBox("#55c8ff[Maket Editor] #ffffffSettings saved. They will be loaded after resource restart.", 255,255,255,true)
+    else
+        outputChatBox("#ff5555[Maket Editor] #ffffffSave failed.", 255,255,255,true)
+    end
+end)
+
+local function posBagButton(x, y, w, h, label, action, color)
+    dxDrawRectangle(x, y, w, h, color or tocolor(45, 70, 95, 245))
+    dxDrawText(label, x, y, x+w, y+h, tocolor(255,255,255), 0.85, "default-bold", "center", "center")
+    table.insert(posBagRects, {x=x,y=y,w=w,h=h,action=action})
+end
+
+local function drawPosBagEditor()
+    if not posBagOpen then return end
+    posBagRects = {}
+    local sw, sh = guiGetScreenSize()
+    local w, h = math.min(700, sw-30), math.min(570, sh-30)
+    local x, y = (sw-w)/2, (sh-h)/2
+    dxDrawRectangle(x, y, w, h, tocolor(10, 15, 23, 248))
+    dxDrawRectangle(x, y, w, 48, tocolor(28, 48, 68, 255))
+    dxDrawText("MAKET POSITION EDITOR  |  LIVE PREVIEW", x+18, y, x+w-18, y+48,
+        tocolor(255,255,255), 1.05, "default-bold", "left", "center")
+    posBagButton(x+w-42, y+8, 30, 30, "X", "close", tocolor(160,55,60,250))
+
+    local gap = 7
+    local itemW = (w-32-(#posBagOrder-1)*gap)/math.max(1,#posBagOrder)
+    for i, key in ipairs(posBagOrder) do
+        local ix = x+16+(i-1)*(itemW+gap)
+        posBagButton(ix, y+62, itemW, 34, string.upper(key),
+            {type="item",key=key},
+            key == posBagKey and tocolor(45,125,105,255) or tocolor(42,53,68,245))
+    end
+
+    local item = posBagItems[posBagKey]
+    local part = item and item.parts and item.parts[posBagPart]
+    if not part then
+        dxDrawText("No accessory part selected.", x+20, y+115, x+w-20, y+160,
+            tocolor(255,180,120), 1, "default", "center", "center")
+        return
+    end
+
+    dxDrawText((item.name or posBagKey).."   |   Part "..posBagPart.." / "..#item.parts,
+        x+20, y+108, x+w-20, y+142, tocolor(220,230,240), 1, "default-bold", "center", "center")
+    posBagButton(x+18, y+146, 95, 30, "< Part", "partPrev")
+    posBagButton(x+w-113, y+146, 95, 30, "Part >", "partNext")
+
+    local rows = {
+        {field="bone", label="Bone ID", value=tostring(part.bone or 1), step=1, delta=1},
+        {field="scale", label="Scale", value=string.format("%.2f",part.scale or 1), step=0.01, delta=0.01},
+        {field="posX", label="Position X (left/right)", value=string.format("%.3f",part.pos[1]), step=0.01, delta=0.01},
+        {field="posY", label="Position Y (front/back)", value=string.format("%.3f",part.pos[2]), step=0.01, delta=0.01},
+        {field="posZ", label="Position Z (up/down)", value=string.format("%.3f",part.pos[3]), step=0.01, delta=0.01},
+        {field="rotX", label="Rotation X", value=string.format("%.1f",part.rot[1]), step=1, delta=1},
+        {field="rotY", label="Rotation Y", value=string.format("%.1f",part.rot[2]), step=1, delta=1},
+        {field="rotZ", label="Rotation Z", value=string.format("%.1f",part.rot[3]), step=1, delta=1}
+    }
+    local startY = y+190
+    for i, row in ipairs(rows) do
+        local ry = startY+(i-1)*37
+        dxDrawRectangle(x+18, ry, w-36, 32, tocolor(25,34,46,235))
+        dxDrawText(row.label, x+30, ry, x+260, ry+32, tocolor(225,230,238), 0.88, "default", "left", "center")
+        dxDrawText(row.value, x+270, ry, x+w-105, ry+32, tocolor(255,210,120), 0.95, "default-bold", "center", "center")
+        posBagButton(x+w-91, ry+3, 32, 26, "-", {type="adjust",field=row.field,delta=-row.delta}, tocolor(135,65,65,245))
+        posBagButton(x+w-53, ry+3, 32, 26, "+", {type="adjust",field=row.field,delta=row.delta}, tocolor(55,125,85,245))
+    end
+
+    posBagButton(x+18, y+h-48, 120, 32, "SAVE", "save", tocolor(40,135,85,255))
+    dxDrawText("Changes update the preview immediately. SAVE stores them in MaketShop/positions.json.",
+        x+150, y+h-48, x+w-18, y+h-16, tocolor(165,180,195), 0.76, "default", "right", "center")
+end
+addEventHandler("onClientRender", root, drawPosBagEditor)
+
+addEventHandler("onClientClick", root, function(button, state, mx, my)
+    if not posBagOpen or button ~= "left" or state ~= "down" then return end
+    for _, rect in ipairs(posBagRects) do
+        if mx >= rect.x and mx <= rect.x+rect.w and my >= rect.y and my <= rect.y+rect.h then
+            local action = rect.action
+            if action == "close" then
+                closePosBag()
+            elseif action == "save" then
+                triggerServerEvent("maket:posbag:save", resourceRoot)
+            elseif action == "partPrev" or action == "partNext" then
+                local item = posBagItems[posBagKey]
+                local count = item and #item.parts or 1
+                posBagPart = action == "partPrev" and math.max(1,posBagPart-1) or math.min(count,posBagPart+1)
+            elseif type(action) == "table" and action.type == "item" then
+                posBagKey = action.key
+                posBagPart = 1
+                triggerServerEvent("maket:posbag:select", resourceRoot, posBagKey)
+            elseif type(action) == "table" and action.type == "adjust" then
+                triggerServerEvent("maket:posbag:adjust", resourceRoot,
+                    posBagKey, posBagPart, action.field, action.delta)
+            end
+            return
+        end
+    end
+end)
+
+addEventHandler("onClientKey", root, function(button, press)
+    if posBagOpen and press and button == "escape" then
+        cancelEvent()
+        closePosBag()
+    end
+end)
+
+addEventHandler("onClientResourceStop", resourceRoot, function()
+    if posBagOpen then
+        triggerServerEvent("maket:posbag:close", resourceRoot)
+    end
+end)
