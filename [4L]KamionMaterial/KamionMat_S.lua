@@ -105,7 +105,7 @@ function SpawnBedeKamion (thePlayer,cmd,times,scores)
 				destroyElement(TahvilVanGangBlip)
 			end,3200000,1)
 			function OftadToAb (thePlayer)
-				if Van and IsCreate2 == true then
+				if IsCreate2 == true and isElement(Van) and getElementType(Van) == "vehicle" then
 					if isElementInWater(Van) then
 						destroyElement(Van)
 						destroyElement(VanBlip)
