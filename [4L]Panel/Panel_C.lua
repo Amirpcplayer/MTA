@@ -81,13 +81,12 @@ local function profile()
  image("wallet",850,193,592,161)
  text("ID",378,216,40,22,C.muted,.75,font.small,"center")
  text(ui.refCode,378,235,40,26,C.white,.9,font.bold,"center")
- text("⚔",424,215,42,38,C.white,1.25,font.bold,"center")
  text(getPlayerName(localPlayer),474,214,260,36,C.white,1.15,font.bold)
  text("RSID: "..tostring(ui.refCode).."   Level: "..tostring(ui.level).."   Tier: "..tostring(ui.stats[7] or "-").."   Timeplay: "..tostring(ui.stats.playtime or "-"),362,266,575,26,C.muted,.78,font.reg)
  text(tostring(ui.stats.faction or "Police Dep").."   FP: "..tostring(ui.stats.fp or 0).."   FW: "..tostring(ui.stats.fw or "0/5"),362,296,575,25,C.muted,.78,font.reg)
  image("walletIcon",840,215,116,106)
  text(getPlayerName(localPlayer).."'s Wallet",985,218,360,34,C.white,1.05,font.reg)
- text("Gold: "..tostring(ui.stats[6] or 0).." g   RC: 0 c   Cash: "..tostring(ui.stats[2] or "$0"),985,264,430,24,C.muted,.78,font.reg)
+ text("Gold: "..tostring(ui.stats[6] or 0).." g   Cash: "..tostring(ui.stats[2] or "$0"),985,264,430,24,C.muted,.78,font.reg)
  text("Bank: "..tostring(ui.stats[3] or "$0").."   BCash: "..tostring(ui.stats.bcash or "0 B$"),985,294,430,24,C.muted,.78,font.reg)
  image("membership",1498,193,234,74)
  image("memberIcon",1504,196,68,68)
@@ -109,7 +108,6 @@ local function donorPanel()
   text(names[i],255,yy-2,205,23,C.white,.76,font.reg)
   text("مبلغ "..amounts[i].." تومان",255,yy+20,205,22,C.white,.68,font.small)
  end
- image("logo",258,835,118,25)
 end
 local function rightNav()
  image("bLeft",1480,379,122,321)
@@ -263,7 +261,6 @@ local function referralRender()
  rounded(210,245,485,740,tocolor(17,19,33,248))
  rounded(730,132,1008,853,tocolor(17,19,33,248))
  text("REFERRAL LIST",260,220,385,65,C.white,1.5,font.bold,"center")
- text("R★",260,300,150,110,C.white,2.1,font.bold,"center")
  text("Code Maaref Shoma",420,304,230,38,C.white,.9,font.bold,"center")
  text(tostring(ui.refCode),420,344,230,52,C.muted,1.4,font.bold,"center")
  text("Player Name",260,442,300,35,C.muted,.85,font.bold,"center")
@@ -334,7 +331,8 @@ local function setPage(p)
 end
 addEventHandler("onClientClick",root,function(b,s,cx,cy)
  if not ui.open or b~="left" or s~="down" then return end
- local mx,my=cx*1920,cy*1080
+ -- onClientClick supplies absolute screen pixels (not normalized cursor coordinates).
+ local mx,my=cx/sx,cy/sy
  if ui.page=="levels" then
   if mx>1160 and mx<1240 and my<240 then closePanel(); return end
   for i,r in ipairs(ui.rewards) do
