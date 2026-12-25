@@ -151,6 +151,9 @@ addEvent("maket:buy", true)
 addEventHandler("maket:buy", resourceRoot, function(key)
     local player = client
     if not validPlayer(player) or mode[player]~="shop" or not items[key] then return end
+    if getElementInterior(player) ~= SHOP.int or getElementDimension(player) ~= SHOP.dim then return end
+    local px,py,pz = getElementPosition(player)
+    if getDistanceBetweenPoints3D(px,py,pz,SHOP.x,SHOP.y,SHOP.z) > 5 then return end
     owned[player] = owned[player] or {}
     if owned[player][key] ~= nil then chat(player,"In maket ra ghablan kharidari kardeid.",255,190,60); return end
     local price = items[key].price
