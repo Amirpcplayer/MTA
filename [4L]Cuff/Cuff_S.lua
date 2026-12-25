@@ -26,6 +26,13 @@ end
 local function findTarget(player, value)
     if not value then return false end
     local byID = tonumber(value)
+    -- Allow /cuff <own numeric ID> for testing without another online player.
+    local ownVisibleID = tonumber(getElementData(player, "ID"))
+    local ownAccountID = tonumber(accSys:GetPlayerData(player, "pID"))
+    if byID and (byID == ownVisibleID or byID == ownAccountID) then
+        return player
+    end
+
     for _, target in ipairs(getElementsByType("player")) do
         if target ~= player then
             local visibleID = tonumber(getElementData(target, "ID"))
@@ -86,11 +93,12 @@ end
 
 local function doCuff(officer, target)
     if not canCuff(officer) then return end
-    if not isElement(target) or getElementType(target) ~= "player" or target == officer then
+    if not isElement(target) or getElementType(target) ~= "player" then
         msg(officer, "Player morede nazar peyda nashod.", 255, 90, 90)
         return
     end
-    if targetIsDuty(target) then
+    -- Duty immunity applies to other players; own-ID self-test is permitted.
+    if target ~= officer and targetIsDuty(target) then
         msg(officer, "In Fard Faction Duty Ast.", 255, 90, 90)
         return
     end
