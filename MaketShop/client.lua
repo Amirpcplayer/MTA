@@ -374,11 +374,8 @@ end)
 
 addEvent("maket:posbag:saved", true)
 addEventHandler("maket:posbag:saved", resourceRoot, function(success)
-    if success then
-        outputChatBox("#55c8ff[Maket Editor] #ffffffSettings saved. They will be loaded after resource restart.", 255,255,255,true)
-    else
-        outputChatBox("#ff5555[Maket Editor] #ffffffSave failed.", 255,255,255,true)
-    end
+    -- Server sends the Finglish success/failure message after the file operation.
+    -- Keep this event for UI acknowledgement without duplicating chat messages.
 end)
 
 local function posBagButton(x, y, w, h, label, action, color)
