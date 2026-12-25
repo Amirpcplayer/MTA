@@ -12,7 +12,7 @@ local BOT = { x=207.1016, y=-127.6844, z=1003.5078, int=3, dim=0 }
 -- =========================================================
 -- ACCESSORY ATTACH SETTINGS - edit values in this section only
 --
--- bone: 3 = upper back, 2 = pelvis/waist. Change only if needed.
+-- All requested accessories use Bone 5. Legacy saved Bone 3 values are ignored by using positions_v2.json.
 -- pos:  x = left/right, y = forward/back, z = up/down.
 -- rot:  rx/ry/rz = rotation in degrees.
 -- scale: object size.
@@ -64,7 +64,7 @@ local items = {
 }
 -- Position editor persistence. The server.lua defaults remain the source defaults;
 -- runtime edits are stored in positions.json and loaded by this resource.
-local POSITION_FILE = "positions.json"
+local POSITION_FILE = "positions_v2.json"
 
 local function loadSavedPositions()
     if not fileExists(POSITION_FILE) then return end
