@@ -296,79 +296,8 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 	end
 end)
 
----------------------------------------------------------------------- VIPShop ---------------------------------------------------------------------
+-- Legacy VIP maket shop removed; replacement is the dedicated Maket Shop resource.
 
-VIPShop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-VIPShop.png", false)
-
-ClickNextMaket = guiCreateStaticImage(sx*0.4, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, VIPShop)
-
-ClickBackMaket = guiCreateStaticImage(sx*0.3, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, VIPShop)
-
-
-addEventHandler("onClientMouseEnter", getRootElement(), function()
-	if (source == ClickNextMaket) then
-		guiSetAlpha(ClickNextMaket,0.5)
-		playClick()
-	elseif (source == ClickBackMaket) then
-		guiSetAlpha(ClickBackMaket,0.5)
-		playClick()
-	end
-end)
-addEventHandler("onClientMouseLeave", getRootElement(), function()
-	if (source == ClickNextMaket) then
-		guiSetAlpha(ClickNextMaket,1)
-	elseif (source == ClickBackMaket) then
-		guiSetAlpha(ClickBackMaket,1)
-	end
-end)
-
-Katana = guiCreateStaticImage(sx*0.16, sy*0.225, sx*0.15, sy*0.225, "Imgs/Katana.png", false, VIPShop)
-Sniper = guiCreateStaticImage(sx*0.32, sy*0.225, sx*0.15, sy*0.225, "Imgs/Sniper.png", false, VIPShop)
-Minigun = guiCreateStaticImage(sx*0.48, sy*0.225, sx*0.15, sy*0.225, "Imgs/Minigun.png", false, VIPShop)
-
-MoneyMaket = guiCreateStaticImage(sx*0.16, sy*0.465, sx*0.15, sy*0.225, "Imgs/MoneyMaket.png", false, VIPShop)
-SpeakerMonth = guiCreateStaticImage(sx*0.32, sy*0.465, sx*0.15, sy*0.225, "Imgs/SpeakerMonth.png", false, VIPShop)
-SpeakerYear = guiCreateStaticImage(sx*0.48, sy*0.465, sx*0.15, sy*0.225, "Imgs/SpeakerYear.png", false, VIPShop)
-
-
-addEventHandler("onClientMouseEnter", getRootElement(), function()
-	if (source == Katana) then
-		guiSetAlpha(Katana,0.5)
-		playClick()
-	elseif (source == Sniper) then
-		guiSetAlpha(Sniper,0.5)
-		playClick()
-	elseif (source == Minigun) then
-		guiSetAlpha(Minigun,0.5)
-		playClick()
-	elseif (source == MoneyMaket) then
-		guiSetAlpha(MoneyMaket,0.5)
-		playClick()
-	elseif (source == SpeakerMonth) then
-		guiSetAlpha(SpeakerMonth,0.5)
-		playClick()
-	elseif (source == SpeakerYear) then
-		guiSetAlpha(SpeakerYear,0.5)
-		playClick()
-	end
-end)
-addEventHandler("onClientMouseLeave", getRootElement(), function()
-	if (source == Katana) then
-		guiSetAlpha(Katana,1)
-	elseif (source == Sniper) then
-		guiSetAlpha(Sniper,1)
-	elseif (source == Minigun) then
-		guiSetAlpha(Minigun,1)
-	elseif (source == MoneyMaket) then
-		guiSetAlpha(MoneyMaket,1)
-	elseif (source == SpeakerMonth) then
-		guiSetAlpha(SpeakerMonth,1)
-	elseif (source == SpeakerYear) then
-		guiSetAlpha(SpeakerYear,1)
-	end
-end)
-
----------------------------------------------------------------------- VIPShop ----------------------------------------------------------------------
 ---------------------------------------------------------------------- Skills ----------------------------------------------------------------------
 
 Skills = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Skills.png", false)
@@ -462,53 +391,29 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
 		guiSetProperty(Setting,"Visible","False")
 		guiSetProperty(Shop,"Visible","True")
 	elseif source == ClickNext3 then
-		guiSetProperty(VIPShop,"Visible","True")
-		guiSetProperty(Setting,"Visible","False")
-	elseif source == ClickBackMaket then
-		guiSetProperty(Setting,"Visible","True")
-		guiSetProperty(VIPShop,"Visible","False")
-	elseif source == ClickNextMaket then
 		guiSetProperty(Skills,"Visible","True")
-		guiSetProperty(VIPShop,"Visible","False")
+		guiSetProperty(Setting,"Visible","False")
 	elseif source == ClickBackSkills then
-		guiSetProperty(VIPShop,"Visible","True")
+		guiSetProperty(Setting,"Visible","True")
+		guiSetProperty(Skills,"Visible","False")
+		guiSetProperty(Skills,"Visible","True")
+	elseif source == ClickBackSkills then
 		guiSetProperty(Skills,"Visible","False")
 	elseif source == House then
 		triggerServerEvent("House", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
 	elseif source == Faction then
 		triggerServerEvent("Faction", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
 	elseif source == Civilian then
 		triggerServerEvent("Civilian", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
 	--------------------------- Shop Maket ----------------------------
-	elseif source == Katana then
-		triggerServerEvent("Katana", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
-	elseif source == Sniper then
-		triggerServerEvent("Sniper", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
-	elseif source == Minigun then
-		triggerServerEvent("Minigun", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
-	elseif source == MoneyMaket then
-		triggerServerEvent("MoneyMaket", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
-	elseif source == SpeakerMonth then
-		triggerServerEvent("SpeakerMonth", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
-	elseif source == SpeakerYear then
-		triggerServerEvent("SpeakerYear", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
 	--------------------------- Shop Maket ----------------------------
 	end
@@ -517,7 +422,6 @@ end)
 guiSetProperty(Status,"Visible","False")
 guiSetProperty(Shop,"Visible","False")
 guiSetProperty(Setting,"Visible","False")
-guiSetProperty(VIPShop,"Visible","False")
 guiSetProperty(Skills,"Visible","False")
 spams = {}
 bindKey("F1","down",function()
@@ -527,7 +431,6 @@ bindKey("F1","down",function()
 	spams[getLocalPlayer()] = setTimer(function()
 	spams[getLocalPlayer()] = nil
 	end,2000,1,getLocalPlayer())
-	if guiGetProperty(Status,"Visible") == "False" and guiGetProperty(Shop,"Visible") == "False" and guiGetProperty(Setting,"Visible") == "False" and guiGetProperty(VIPShop,"Visible") == "False" and guiGetProperty(Skills,"Visible") == "False" then
 		guiSetProperty(Status,"Visible","True")
 		showCursor(true)
 		triggerServerEvent("requestDataFromServer",getLocalPlayer(),getLocalPlayer())
@@ -542,7 +445,6 @@ bindKey("F1","down",function()
 		guiSetProperty(Status,"Visible","False")
 		guiSetProperty(Shop,"Visible","False")
 		guiSetProperty(Setting,"Visible","False")
-		guiSetProperty(VIPShop,"Visible","False")
 		guiSetProperty(Skills,"Visible","False")
 		showCursor(false)
 		setElementData(getLocalPlayer(),"disAll",false)
