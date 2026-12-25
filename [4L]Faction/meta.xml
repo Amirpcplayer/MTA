@@ -53,22 +53,8 @@
 	
 	
 	
-	<script src="mafia/mafia_s.lua" type="server" cache="false"/>
-	<script src="mafia/mafia_c.lua" type="client" cache="false"/>
 
-	<file src="Files/bg.png"/>
-	<file src="Files/Font1.ttf"/>
-	<file src="Files/10.png"/>
-	<file src="Files/11.png"/>
-	<file src="Files/12.png"/>
-	<file src="Files/13.png"/>
-	<file src="Files/14.png"/>
-	<file src="Files/15.png"/>
 	
-	<file src="Files/warbg.png"/>
-	<file src="Files/vs.png"/>
-	<file src="Files/soon.png"/>
-	<file src="Files/bg2.png"/>
 	
 	<export function="acceptMaterial" type="server"/>
 	<export function="rejectMaterial" type="server"/>

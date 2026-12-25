@@ -2046,24 +2046,10 @@ function isVehicleOccupied(vehicle)
     return occupant and true, occupant
 end
 
-local MafiaVehiclePrefixes = {
-	"GroveMafia", "BallasMafia", "VagosMafia", "AztecasMafia"
-}
-
 addEventHandler ( "onVehicleStartEnter", getRootElement(),
 function ( player, seat, jacked ) 
 	if seat == 0 then
 		local vehicleElementID = tostring(getElementID(source) or "")
-		for _, mafiaPrefix in ipairs(MafiaVehiclePrefixes) do
-			if vehicleElementID:find(mafiaPrefix, 1, true) then
-				local mafiaID = tonumber(accSys:GetPlayerData(player,"pMafia")) or 0
-				if mafiaID <= 0 then
-					cancelEvent()
-					adminSys:OutPutChat("#fc3600Shoma Ozve Mafia Nistid va Nemitoonid Savare In Khodro Shavid!",player,230,0,0,true)
-				end
-				return
-			end
-		end
 		local vehModel = getElementModel(source)
 		if bikes[vehModel] then
 			if accSys:GetPlayerData(player,"pBikeLic") == 0 then
@@ -2137,15 +2123,6 @@ end)
 addEventHandler("onVehicleStartEnter", root, function(player, seat)
 	if seat == 0 then return end
 	local vehicleID = tostring(getElementID(source) or "")
-	for _, prefix in ipairs(MafiaVehiclePrefixes) do
-		if vehicleID:find(prefix,1,true) then
-			if (tonumber(accSys:GetPlayerData(player,"pMafia")) or 0) <= 0 then
-				cancelEvent()
-				adminSys:OutPutChat("#fc3600Shoma ozve Mafia nistid va nemitoonid savare in khodro shavid!",player,230,0,0,true)
-			end
-			return
-		end
-	end
 	for _, entry in ipairs(FactionCars) do
 		if vehicleID:find(entry[1],1,true) then
 			local factionID = tonumber(accSys:GetPlayerData(player,"pFaction")) or 0
