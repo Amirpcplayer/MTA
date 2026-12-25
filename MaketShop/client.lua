@@ -28,7 +28,7 @@ local inMaketSafeZone = false
 local safeControls = {
     "fire", "aim_weapon", "next_weapon", "previous_weapon",
     "vehicle_fire", "vehicle_secondary_fire",
-    "weapon_slot_1", "weapon_slot_2", "weapon_slot_3",
+    "weapon_slot_0", "weapon_slot_1", "weapon_slot_2", "weapon_slot_3",
     "weapon_slot_4", "weapon_slot_5", "weapon_slot_6",
     "weapon_slot_7", "weapon_slot_8", "weapon_slot_9"
 }
@@ -62,6 +62,14 @@ addEventHandler("maket:safezone", resourceRoot, applyMaketSafeZone)
 addEventHandler("onClientResourceStop", resourceRoot, function()
     if inMaketSafeZone then
         applyMaketSafeZone(false)
+    end
+end)
+
+-- Extra client-side enforcement: even if another script changes the weapon slot,
+-- force the player back to unarmed while inside the Maket Shop safe zone.
+addEventHandler("onClientPreRender", root, function()
+    if inMaketSafeZone and getPedWeaponSlot(localPlayer) ~= 0 then
+        setPedWeaponSlot(localPlayer, 0)
     end
 end)
 
