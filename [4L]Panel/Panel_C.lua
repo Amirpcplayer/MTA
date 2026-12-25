@@ -166,6 +166,10 @@ addEventHandler("onColorPickerOK2", root, function(element, hex)
     triggerServerEvent("setColorName", localPlayer, localPlayer, hex)
 end)
 
+local f1Open = false
+local f1SpamTimer
+local closeF1
+
 addEventHandler("onClientGUIClick", root, function()
     if source == products.CarSlot then
         triggerServerEvent("CarSlot", localPlayer, localPlayer)
@@ -180,8 +184,7 @@ addEventHandler("onClientGUIClick", root, function()
         triggerServerEvent("SpeakerYear", localPlayer, localPlayer)
     elseif source == Civilian then
         triggerServerEvent("Civilian", localPlayer, localPlayer)
-        guiSetVisible(Status, false)
-        showCursor(false)
+        if closeF1 then closeF1() end
     elseif source == Faction then
         triggerServerEvent("Faction", localPlayer, localPlayer)
         guiSetVisible(Status, false)
@@ -193,10 +196,7 @@ addEventHandler("onClientGUIClick", root, function()
     end
 end)
 
-local f1Open = false
-local f1SpamTimer
-
-local function closeF1()
+closeF1 = function()
     f1Open = false
     guiSetVisible(Status, false)
     showCursor(false)
