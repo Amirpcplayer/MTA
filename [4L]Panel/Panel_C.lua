@@ -2,7 +2,7 @@ sx, sy = guiGetScreenSize()
 Status = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Status.png", false)
 guiSetAlpha(Status,1)
 
-ClickNext = guiCreateStaticImage(sx*0.36, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Status)
+ClickNext = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Status)
 
 function playClick()
 	local ClickSound = playSound("Sounds/Click.mp3",false)
@@ -107,14 +107,37 @@ end)
 
 -- Main SHOP page and VIP SHOP are separate pages.
 ShopMain = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Shop.png", false)
-ShopMainNext = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, ShopMain)
-ShopMainBack = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
+-- Main SHOP items restored (Car Slot, Change Name, VIP, Color Name, Clear FP, Money).
+CarSlot = guiCreateStaticImage(sx*0.08, sy*0.225, sx*0.15, sy*0.225, "Imgs/CarSlot.png", false, ShopMain)
+ChangeName = guiCreateStaticImage(sx*0.24, sy*0.225, sx*0.15, sy*0.225, "Imgs/ChangeName.png", false, ShopMain)
+VIP7 = guiCreateStaticImage(sx*0.40, sy*0.225, sx*0.15, sy*0.225, "Imgs/VIP-7.png", false, ShopMain)
+VIP30 = guiCreateStaticImage(sx*0.56, sy*0.225, sx*0.15, sy*0.225, "Imgs/VIP-30.png", false, ShopMain)
+ColorName = guiCreateStaticImage(sx*0.16, sy*0.465, sx*0.15, sy*0.225, "Imgs/ColorName.png", false, ShopMain)
+ClearFP = guiCreateStaticImage(sx*0.32, sy*0.465, sx*0.15, sy*0.225, "Imgs/ClearFP.png", false, ShopMain)
+Money = guiCreateStaticImage(sx*0.48, sy*0.465, sx*0.15, sy*0.225, "Imgs/Money.png", false, ShopMain)
+
+addEventHandler("onClientMouseEnter", root, function()
+    if source == CarSlot or source == ChangeName or source == VIP7 or source == VIP30
+        or source == ColorName or source == ClearFP or source == Money then
+        guiSetAlpha(source, 0.5)
+        playClick()
+    end
+end)
+addEventHandler("onClientMouseLeave", root, function()
+    if source == CarSlot or source == ChangeName or source == VIP7 or source == VIP30
+        or source == ColorName or source == ClearFP or source == Money then
+        guiSetAlpha(source, 1)
+    end
+end)
+
+ShopMainNext = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, ShopMain)
+ShopMainBack = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
 
 Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-VIPShop.png", false)
 
-ClickNext2 = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
+ClickNext2 = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
 
-ClickBack = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Shop)
+ClickBack = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Shop)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
 	if (source == ClickNext2) then
@@ -188,6 +211,7 @@ addEventHandler("onClientGUIClick",root,function()
         guiSetProperty( ChangeNameBG, "Visible", "False" )
 		showCursor(false)
 	elseif source == ChangeName then 
+        guiSetProperty( ShopMain, "Visible", "False" )
         guiSetProperty( Shop, "Visible", "False" )
         guiSetProperty( ChangeNameBG, "Visible", "True" )
     elseif source == ChangeNameButton then
@@ -240,9 +264,9 @@ Civilian = guiCreateStaticImage(sx*0.16, sy*0.3, sx*0.15, sy*0.225, "Imgs/Civili
 Faction = guiCreateStaticImage(sx*0.32, sy*0.3, sx*0.15, sy*0.225, "Imgs/Faction.png", false, Setting)
 House = guiCreateStaticImage(sx*0.48, sy*0.3, sx*0.15, sy*0.225, "Imgs/House.png", false, Setting)
 
-ClickNext3 = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Setting)
+ClickNext3 = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Setting)
 
-ClickBack2 = guiCreateStaticImage(sx*0.41, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Setting)
+ClickBack2 = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Setting)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
 	if (source == Civilian) then
@@ -282,7 +306,7 @@ end)
 
 Skills = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Skills.png", false)
 
-ClickBackSkills = guiCreateStaticImage(sx*0.36, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
+ClickBackSkills = guiCreateStaticImage(sx*0.31, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
 
 SkillsGun = {}
 LabelSkillsGun = {}
@@ -345,7 +369,20 @@ end)
 ---------------------------------------------------------------------- Skills ----------------------------------------------------------------------
 
 addEventHandler("onClientGUIClick",getRootElement(),function()
-    if source == SpeakerMonth then
+    if source == CarSlot then
+        triggerServerEvent("CarSlot", localPlayer, localPlayer)
+    elseif source == VIP7 then
+        triggerServerEvent("VIP7", localPlayer, localPlayer)
+    elseif source == VIP30 then
+        triggerServerEvent("VIP30", localPlayer, localPlayer)
+    elseif source == ColorName then
+        triggerServerEvent("ColorName", localPlayer, localPlayer)
+        exports["[4L]Cpicker2"]:openPicker(localPlayer, "#ffffff", "Change Color Name")
+    elseif source == ClearFP then
+        triggerServerEvent("ClearFP", localPlayer, localPlayer)
+    elseif source == Money then
+        triggerServerEvent("Money", localPlayer, localPlayer)
+    elseif source == SpeakerMonth then
         triggerServerEvent("SpeakerMonth", localPlayer, localPlayer)
     elseif source == SpeakerYear then
         triggerServerEvent("SpeakerYear", localPlayer, localPlayer)
