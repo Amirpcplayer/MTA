@@ -28,6 +28,16 @@
     <file src="Imgs/Minigun.png" type="client" />
     <file src="Imgs/SpeakerMonth.png" type="client" />
     <file src="Imgs/SpeakerYear.png" type="client" />
+    <file src="Imgs/bg.png" type="client" />
+    <file src="Imgs/Clear30FP.png" type="client" />
+    <file src="Imgs/ColorrName.png" type="client" />
+    <file src="Imgs/Speaker_1Month.png" type="client" />
+    <file src="Imgs/VehicleSlot.png" type="client" />
+    <file src="Imgs/avatar_overlay.png" type="client" />
+    <file src="Imgs/spawn_Civilian.png" type="client" />
+    <file src="Imgs/spawn_FactionFamily.png" type="client" />
+    <file src="Imgs/spawn_House.png" type="client" />
+    <file src="Imgs/spawnactive.png" type="client" />
 	<!-- Sounds -->
     <file src="Sounds/Click.mp3" type="client" />
 	<!-- Files -->
