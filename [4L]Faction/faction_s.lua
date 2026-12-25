@@ -4592,3 +4592,31 @@ local function createICAFleet()
     end
 end
 addEventHandler("onResourceStart",resourceRoot,function() createICAFleet() end)
+
+
+-- Enforce on-duty access for every faction fleet and every seat.
+-- Keep the existing cross-department sharing rules for PD/FBI/NG.
+addEventHandler("onVehicleStartEnter", root, function(player)
+    if not isElement(player) or getElementType(player) ~= "player" then return end
+    local vehicleID = tostring(getElementID(source) or "")
+    for _, entry in ipairs(FactionCars) do
+        if vehicleID:find(entry[1], 1, true) then
+            local playerFaction = tonumber(accSys:GetPlayerData(player, "pFaction")) or 0
+            local requiredFaction = tonumber(entry[2]) or 0
+            local member = playerFaction == requiredFaction
+            if requiredFaction == 1 then
+                member = playerFaction == 1 or playerFaction == 2 or playerFaction == 3
+            elseif requiredFaction == 2 then
+                member = playerFaction == 2 or playerFaction == 3
+            end
+            if not member then
+                cancelEvent()
+                adminSys:OutPutChat("#fc3600Shoma ozv in faction nistid!", player, 230, 0, 0, true)
+            elseif not getPlayerDutyStatus(player) then
+                cancelEvent()
+                adminSys:OutPutChat("#fc3600Baraye savar shodan bayad On Duty bashid!", player, 230, 0, 0, true)
+            end
+            return
+        end
+    end
+end)
