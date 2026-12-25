@@ -105,6 +105,11 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 	end
 end)
 
+-- Main SHOP page and VIP SHOP are separate pages.
+ShopMain = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Shop.png", false)
+ShopMainNext = guiCreateStaticImage(sx*0.4, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, ShopMain)
+ShopMainBack = guiCreateStaticImage(sx*0.3, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
+
 Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-VIPShop.png", false)
 
 ClickNext2 = guiCreateStaticImage(sx*0.4, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
@@ -128,9 +133,21 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 	end
 end)
 
+addEventHandler("onClientMouseEnter", getRootElement(), function()
+    if source == ShopMainNext or source == ShopMainBack then
+        guiSetAlpha(source, 0.5)
+        playClick()
+    end
+end)
+addEventHandler("onClientMouseLeave", getRootElement(), function()
+    if source == ShopMainNext or source == ShopMainBack then
+        guiSetAlpha(source, 1)
+    end
+end)
+
 -- VIP Shop: only Speaker packages are available for purchase.
-SpeakerMonth = guiCreateStaticImage(sx*0.27, sy*0.28, sx*0.18, sy*0.28, "Imgs/SpeakerMonth.png", false, Shop)
-SpeakerYear = guiCreateStaticImage(sx*0.55, sy*0.28, sx*0.18, sy*0.28, "Imgs/SpeakerYear.png", false, Shop)
+SpeakerMonth = guiCreateStaticImage(sx*0.31, sy*0.28, sx*0.18, sy*0.28, "Imgs/SpeakerMonth.png", false, Shop)
+SpeakerYear = guiCreateStaticImage(sx*0.51, sy*0.28, sx*0.18, sy*0.28, "Imgs/SpeakerYear.png", false, Shop)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
     if source == SpeakerMonth or source == SpeakerYear then
@@ -333,24 +350,29 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
     elseif source == SpeakerYear then
         triggerServerEvent("SpeakerYear", localPlayer, localPlayer)
     elseif source == ClickNext then
-        -- Page order: Status -> Settings -> VIP Shop -> Skills.
         guiSetProperty(Status, "Visible", "False")
-        guiSetProperty(Setting, "Visible", "True")
+        guiSetProperty(ShopMain, "Visible", "True")
+    elseif source == ShopMainNext then
+        guiSetProperty(ShopMain, "Visible", "False")
+        guiSetProperty(Shop, "Visible", "True")
+    elseif source == ShopMainBack then
+        guiSetProperty(ShopMain, "Visible", "False")
+        guiSetProperty(Status, "Visible", "True")
     elseif source == ClickNext2 then
         guiSetProperty(Shop, "Visible", "False")
-        guiSetProperty(Skills, "Visible", "True")
+        guiSetProperty(Setting, "Visible", "True")
     elseif source == ClickBack then
         guiSetProperty(Shop, "Visible", "False")
-        guiSetProperty(Setting, "Visible", "True")
+        guiSetProperty(ShopMain, "Visible", "True")
     elseif source == ClickBack2 then
         guiSetProperty(Setting, "Visible", "False")
-        guiSetProperty(Status, "Visible", "True")
+        guiSetProperty(Shop, "Visible", "True")
     elseif source == ClickNext3 then
         guiSetProperty(Setting, "Visible", "False")
-        guiSetProperty(Shop, "Visible", "True")
+        guiSetProperty(Skills, "Visible", "True")
     elseif source == ClickBackSkills then
         guiSetProperty(Skills, "Visible", "False")
-        guiSetProperty(Shop, "Visible", "True")
+        guiSetProperty(Setting, "Visible", "True")
     elseif source == House then
         triggerServerEvent("House", localPlayer, localPlayer)
         guiSetProperty(Setting, "Visible", "False")
@@ -367,6 +389,7 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
 end)
 
 guiSetProperty(Status,"Visible","False")
+guiSetProperty(ShopMain,"Visible","False")
 guiSetProperty(Shop,"Visible","False")
 guiSetProperty(Setting,"Visible","False")
 guiSetProperty(Skills,"Visible","False")
@@ -376,6 +399,8 @@ local f1SpamTimer
 local function closeF1()
     f1Open = false
     guiSetProperty(Status, "Visible", "False")
+    guiSetProperty(ShopMain, "Visible", "False")
+    guiSetProperty(ShopMain, "Visible", "False")
     guiSetProperty(Shop, "Visible", "False")
     guiSetProperty(Setting, "Visible", "False")
     guiSetProperty(Skills, "Visible", "False")
