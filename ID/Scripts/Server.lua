@@ -1,96 +1,83 @@
 local accSys = exports["[4L]Accounts"]
-local miscSys = exports["[4L]Core"]
 
-local Factions = {
-	[0] = {name = "Civilian"},
-	[1] = {name = "Edare Police"},
-	[2] = {name = "Civilian"},
-	[3] = {name = "Gard Meli"},
-	[4] = {name = "Pezeshk"},
-	[5] = {name = "Civilian"},
-	[6] = {name = "BlackHat Hackers"},
-	[7] = {name = "Khabar Negar"},
-	[8] = {name = "Shahrdar"},
-	[9] = {name = "Sherkat Khadamat Khodro"},
-	[10] = {name = "FaMouS"},
-	[11] = {name = "Azeroth"},
-	[12] = {name = "Fury"},
-	[13] = {name = "Avengers"},
-	[14] = {name = "DarkSaints"},
-	[15] = {name = "Yakuza"}
+-- /id uses the live account fields maintained by the Accounts resource.
+-- The old script queried obsolete pMember/pRank fields and used getPlayerAcc,
+-- which did not match this gamemode's current pFaction/pFactionRank schema.
+local factionNames = {
+    [0] = "Civilian",
+    [1] = "PD",
+    [2] = "FBI",
+    [3] = "NG",
+    [4] = "Medic",
+    [5] = "ICA",
+    [6] = "Training",
+    [7] = "Khabar Negari",
+    [9] = "Mechanic"
 }
 
-addCommandHandler("id",
-    function(player, command, playerName)
-        if not playerName or playerName == "" then
-            outputChatBox("Usage: /id [player name]", player, 255, 180, 0)
-            return
-        end
+local function cleanName(name)
+    return tostring(name or ""):gsub("#%x%x%x%x%x%x", "")
+end
 
-        -- Search online players directly; do not depend on Core:findPlayer.
-        local searchText = string.lower(tostring(playerName)):gsub("#%x%x%x%x%x%x", "")
-        local find, matches = nil, {}
+local function send(player, message, r, g, b)
+    outputChatBox("#55c8ff[ID] #ffffff" .. message, player, r or 255, g or 255, b or 255, true)
+end
 
-        for _, onlinePlayer in ipairs(getElementsByType("player")) do
-            local cleanName = getPlayerName(onlinePlayer):gsub("#%x%x%x%x%x%x", "")
-            local lowerName = string.lower(cleanName)
-
-            if lowerName == searchText then
-                find = onlinePlayer
-                matches = { onlinePlayer }
-                break
-            elseif string.find(lowerName, searchText, 1, true) then
-                table.insert(matches, onlinePlayer)
-            end
-        end
-
-        if not find and #matches == 1 then
-            find = matches[1]
-        elseif not find and #matches > 1 then
-            outputChatBox("More than one player matches. Enter a longer name.", player, 255, 180, 0)
-            for _, matchedPlayer in ipairs(matches) do
-                outputChatBox("- " .. getPlayerName(matchedPlayer), player, 255, 255, 255)
-            end
-            return
-        end
-
-        if not isElement(find) then
-            outputChatBox("Player not found. Check the player's online name.", player, 255, 80, 80)
-            return
-        end
-
-        local account = accSys:getPlayerAcc(find)
-        if not isElement(account) then
-            outputChatBox("Player account data is not available.", player, 255, 80, 80)
-            return
-        end
-
-        local skinID = getElementModel(find)
-        local memberID = tonumber(getElementData(account, "pMember")) or 0
-        local factionInfo = Factions[memberID] or Factions[0]
-        local factionRank = tonumber(getElementData(account, "pRank")) or 0
-        local rank = ""
-        if factionRank == 7 then
-            rank = " (Leader)"
-        elseif factionRank == 6 then
-            rank = " (Sub Leader)"
-        elseif factionRank > 0 then
-            rank = " (Rank " .. factionRank .. ")"
-        end
-
-        local pLevel = getElementData(account, "pLevel")
-        local pID = getElementData(account, "pID")
-        local targetName = getPlayerName(find)
-        local pReg = getElementData(account, "pRegistredDate")
-        local pSex = tonumber(getElementData(account, "pSex"))
-        if pSex == 1 then
-            pSex = "Male"
-        elseif pSex == 2 then
-            pSex = "Female"
-        else
-            pSex = "Unknown"
-        end
-
-        triggerClientEvent(player, "showPlayerInfo", player, targetName, pLevel, pReg, pSex, pID, factionInfo.name .. rank, skinID)
+addCommandHandler("id", function(player, _, search)
+    if not search or search == "" then
+        send(player, "Estefade: /id <ID ya esm player>", 255, 190, 60)
+        return
     end
-)
+
+    local query = string.lower(cleanName(search))
+    local matches, exact = {}, nil
+
+    for _, target in ipairs(getElementsByType("player")) do
+        local targetName = cleanName(getPlayerName(target))
+        local targetID = tonumber(accSys:GetPlayerData(target, "pID"))
+        local isID = tostring(targetID or "") == query
+        local lowerName = string.lower(targetName)
+
+        if isID or lowerName == query then
+            exact = target
+            break
+        elseif lowerName:find(query, 1, true) then
+            matches[#matches + 1] = target
+        end
+    end
+
+    local target = exact
+    if not target and #matches == 1 then
+        target = matches[1]
+    elseif not target and #matches > 1 then
+        send(player, "Chand player ba in esm peyda shod. Lotfan esm daghigh-tar vared konid:", 255, 190, 60)
+        for _, matched in ipairs(matches) do
+            send(player, cleanName(getPlayerName(matched)) .. " (ID: " .. tostring(accSys:GetPlayerData(matched, "pID") or "?") .. ")")
+        end
+        return
+    end
+
+    if not isElement(target) then
+        send(player, "Player peyda nashod. ID ya esm ra check konid.", 255, 90, 90)
+        return
+    end
+
+    if getElementData(target, "loggedIn") ~= true then
+        send(player, "Etelaate account-e in player dar dastres nist.", 255, 90, 90)
+        return
+    end
+
+    local factionID = tonumber(accSys:GetPlayerData(target, "pFaction")) or 0
+    local factionRank = tonumber(accSys:GetPlayerData(target, "pFactionRank")) or 0
+    local level = accSys:GetPlayerData(target, "pLevel") or "?"
+    local playerID = accSys:GetPlayerData(target, "pID") or "?"
+    local registered = accSys:GetPlayerData(target, "pRegistredDate") or "?"
+    local sexID = tonumber(accSys:GetPlayerData(target, "pSex"))
+    local sex = sexID == 1 and "Mard" or (sexID == 2 and "Zan" or "Namaloom")
+    local faction = factionNames[factionID] or "Civilian"
+    local rankText = factionRank >= 7 and " (Leader)" or (factionRank > 0 and (" (Rank " .. factionRank .. ")") or "")
+
+    triggerClientEvent(player, "showPlayerInfo", player,
+        getPlayerName(target), level, registered, sex, playerID,
+        faction .. rankText, getElementModel(target))
+end)
