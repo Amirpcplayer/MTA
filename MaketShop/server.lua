@@ -208,6 +208,7 @@ end
 
 -- Temporary in-game accessory position editor (/posbag).
 local posEditors, posPreview = {}, {}
+local posEditorSelected = {}
 
 local function getAdminRank(player)
     -- Use the same exported account API used by the Staff resource.
@@ -291,6 +292,7 @@ local function openPosBag(player)
 
     posEditors[player] = true
     local firstKey = order[1]
+    posEditorSelected[player] = firstKey
     createPosPreview(player, firstKey)
     local sent = triggerClientEvent(player, "maket:posbag:open", resourceRoot, getEditorData(), order)
     outputDebugString("[MaketShop/posbag] open event sent="..tostring(sent), 3)
@@ -302,6 +304,7 @@ addEvent("maket:posbag:select", true)
 addEventHandler("maket:posbag:select", resourceRoot, function(key)
     local player = client
     if not posEditors[player] or not canUsePosBag(player) or not items[key] then return end
+    posEditorSelected[player] = key
     createPosPreview(player, key)
 end)
 
@@ -339,18 +342,32 @@ addEventHandler("maket:posbag:save", resourceRoot, function()
     local player = client
     if not posEditors[player] or not canUsePosBag(player) then return end
     local ok = savePositions()
-    triggerClientEvent(player, "maket:posbag:saved", resourceRoot, ok)
     if ok then
-        chat(player, "Position hame maket-ha dar positions.json save shod.", 100, 255, 120)
+        -- Rebuild active accessories immediately so the saved offsets are visible
+        -- without reopening /bag or restarting the resource.
+        for _, target in ipairs(getElementsByType("player")) do
+            if owned[target] then
+                for _, key in ipairs(order) do
+                    if owned[target][key] then
+                        applyItem(target, key)
+                    end
+                end
+            end
+        end
+        -- Refresh this editor's live preview using the current selected item.
+        createPosPreview(player, posEditorSelected[player] or order[1])
+        chat(player, "Movagha'an save shod! Jaye maket-ha hamin alan update shod.", 100, 255, 120)
     else
-        chat(player, "Save anjam nashod. Dastresi file resource ra check konid.", 255, 90, 90)
+        chat(player, "Save nashod! Dastresi file positions.json ra check konid.", 255, 90, 90)
     end
+    triggerClientEvent(player, "maket:posbag:saved", resourceRoot, ok)
 end)
 
 addEvent("maket:posbag:close", true)
 addEventHandler("maket:posbag:close", resourceRoot, function()
     local player = client
     posEditors[player] = nil
+    posEditorSelected[player] = nil
     destroyPosPreview(player)
 end)
 
@@ -616,5 +633,6 @@ addEventHandler("onPlayerQuit", root, function()
     destroyAttachments(source)
     destroyPosPreview(source)
     posEditors[source] = nil
+    posEditorSelected[source] = nil
     owned[source], mode[source], nearNPC[source], safePlayers[source] = nil, nil, nil, nil
 end)
