@@ -12,11 +12,11 @@ end
 Labels = {}
 local StatsFont = guiCreateFont("Files/IranSans.ttf", 15)
 Labels[1] = guiCreateLabel(0.12, 0.232, 0.26, 0.04, "Nickname:", true, Status)
-Labels[2] = guiCreateLabel(0.12, 0.32, 0.27, 0.04, "Email:", true, Status)
+Labels[2] = guiCreateLabel(0.12, 0.32, 0.27, 0.04, "Fac/Fam:", true, Status)
 Labels[3] = guiCreateLabel(0.12, 0.41, 0.26, 0.04, "Referral ID:", true, Status)
 Labels[4] = guiCreateLabel(0.12, 0.50, 0.26, 0.04, "Level:", true, Status)
-Labels[5] = guiCreateLabel(0.12, 0.59, 0.26, 0.04, "VIP Account:", true, Status)
-Labels[6] = guiCreateLabel(0.12, 0.675, 0.26, 0.04, "Age:", true, Status)
+Labels[5] = guiCreateLabel(0.12, 0.59, 0.26, 0.04, "Member Ship:", true, Status)
+Labels[6] = guiCreateLabel(0.12, 0.675, 0.26, 0.04, "Spawn:", true, Status)
 Labels[7] = guiCreateLabel(0.12, 0.765, 0.26, 0.04, "Money:", true, Status)
 Labels[8] = guiCreateLabel(0.6, 0.232, 0.26, 0.04, "Respects:", true, Status)
 Labels[9] = guiCreateLabel(0.6, 0.32, 0.26, 0.04, "Play Time:", true, Status)
@@ -28,11 +28,11 @@ Labels[14] = guiCreateLabel(0.6, 0.765, 0.26, 0.04, "Car Slot:", true, Status)
 
 DefText = {}
 DefText[1] = "Nickname:"
-DefText[2] = "Email:"
+DefText[2] = "Fac/Fam:"
 DefText[3] = "Referral ID:"
 DefText[4] = "Level:"
-DefText[5] = "VIP Account:"
-DefText[6] = "Age:"
+DefText[5] = "Member Ship:"
+DefText[6] = "Spawn:"
 DefText[7] = "Money:"
 DefText[8] = "Respects:"
 DefText[9] = "Play Time:"
@@ -135,7 +135,7 @@ VIP30 = guiCreateStaticImage(sx*0.56, sy*0.225, sx*0.15, sy*0.225, "Imgs/VIP-30.
 
 ColorName = guiCreateStaticImage(sx*0.16, sy*0.465, sx*0.15, sy*0.225, "Imgs/ColorName.png", false, Shop)
 ClearFP = guiCreateStaticImage(sx*0.32, sy*0.465, sx*0.15, sy*0.225, "Imgs/ClearFP.png", false, Shop)
-Money = guiCreateStaticImage(sx*0.48, sy*0.465, sx*0.15, sy*0.225, "Imgs/Money.png", false, Shop)
+-- MoneyPack card removed from the Shop panel.
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
 	if (source == CarSlot) then
@@ -156,10 +156,7 @@ addEventHandler("onClientMouseEnter", getRootElement(), function()
 	elseif (source == ClearFP) then
 		guiSetAlpha(ClearFP,0.5)
 		playClick()
-	elseif (source == Money) then
-		guiSetAlpha(Money,0.5)
-		playClick()
-	end
+		end
 end)
 addEventHandler("onClientMouseLeave", getRootElement(), function()
 	if (source == CarSlot) then
@@ -174,9 +171,7 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 		guiSetAlpha(ColorName,1)
 	elseif (source == ClearFP) then
 		guiSetAlpha(ClearFP,1)
-	elseif (source == Money) then
-		guiSetAlpha(Money,1)
-	end
+		end
 end)
 
 -- Change Name 
@@ -300,51 +295,30 @@ end)
 
 VIPShop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-VIPShop.png", false)
 
-ClickNextMaket = guiCreateStaticImage(sx*0.4, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, VIPShop)
+-- Skills page removed; VIP Shop is now the final panel page.
 
 ClickBackMaket = guiCreateStaticImage(sx*0.3, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, VIPShop)
 
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
-	if (source == ClickNextMaket) then
-		guiSetAlpha(ClickNextMaket,0.5)
-		playClick()
-	elseif (source == ClickBackMaket) then
+	if (source == ClickBackMaket) then
 		guiSetAlpha(ClickBackMaket,0.5)
 		playClick()
 	end
 end)
 addEventHandler("onClientMouseLeave", getRootElement(), function()
-	if (source == ClickNextMaket) then
-		guiSetAlpha(ClickNextMaket,1)
-	elseif (source == ClickBackMaket) then
+	if (source == ClickBackMaket) then
 		guiSetAlpha(ClickBackMaket,1)
 	end
 end)
 
-Katana = guiCreateStaticImage(sx*0.16, sy*0.225, sx*0.15, sy*0.225, "Imgs/Katana.png", false, VIPShop)
-Sniper = guiCreateStaticImage(sx*0.32, sy*0.225, sx*0.15, sy*0.225, "Imgs/Sniper.png", false, VIPShop)
-Minigun = guiCreateStaticImage(sx*0.48, sy*0.225, sx*0.15, sy*0.225, "Imgs/Minigun.png", false, VIPShop)
-
-MoneyMaket = guiCreateStaticImage(sx*0.16, sy*0.465, sx*0.15, sy*0.225, "Imgs/MoneyMaket.png", false, VIPShop)
+-- Katana, Sniper, Minigun and Money VIP cards removed from the panel.
 SpeakerMonth = guiCreateStaticImage(sx*0.32, sy*0.465, sx*0.15, sy*0.225, "Imgs/SpeakerMonth.png", false, VIPShop)
 SpeakerYear = guiCreateStaticImage(sx*0.48, sy*0.465, sx*0.15, sy*0.225, "Imgs/SpeakerYear.png", false, VIPShop)
 
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
-	if (source == Katana) then
-		guiSetAlpha(Katana,0.5)
-		playClick()
-	elseif (source == Sniper) then
-		guiSetAlpha(Sniper,0.5)
-		playClick()
-	elseif (source == Minigun) then
-		guiSetAlpha(Minigun,0.5)
-		playClick()
-	elseif (source == MoneyMaket) then
-		guiSetAlpha(MoneyMaket,0.5)
-		playClick()
-	elseif (source == SpeakerMonth) then
+	if (source == SpeakerMonth) then
 		guiSetAlpha(SpeakerMonth,0.5)
 		playClick()
 	elseif (source == SpeakerYear) then
@@ -353,15 +327,7 @@ addEventHandler("onClientMouseEnter", getRootElement(), function()
 	end
 end)
 addEventHandler("onClientMouseLeave", getRootElement(), function()
-	if (source == Katana) then
-		guiSetAlpha(Katana,1)
-	elseif (source == Sniper) then
-		guiSetAlpha(Sniper,1)
-	elseif (source == Minigun) then
-		guiSetAlpha(Minigun,1)
-	elseif (source == MoneyMaket) then
-		guiSetAlpha(MoneyMaket,1)
-	elseif (source == SpeakerMonth) then
+	if (source == SpeakerMonth) then
 		guiSetAlpha(SpeakerMonth,1)
 	elseif (source == SpeakerYear) then
 		guiSetAlpha(SpeakerYear,1)
@@ -369,72 +335,6 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 end)
 
 ---------------------------------------------------------------------- VIPShop ----------------------------------------------------------------------
----------------------------------------------------------------------- Skills ----------------------------------------------------------------------
-
-Skills = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Skills.png", false)
-
-ClickBackSkills = guiCreateStaticImage(sx*0.3575, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
-
-SkillsGun = {}
-LabelSkillsGun = {}
-
-SkillsGun[24] = guiCreateStaticImage(sx*0.04, sy*0.225, sx*0.175, sy*0.225, "Weapons/Skills-24.png", false, Skills)
-SkillsGun[25] = guiCreateStaticImage(sx*0.22, sy*0.225, sx*0.175, sy*0.225, "Weapons/Skills-25.png", false, Skills)
-SkillsGun[26] = guiCreateStaticImage(sx*0.40, sy*0.225, sx*0.175, sy*0.225, "Weapons/Skills-26.png", false, Skills)
-SkillsGun[28] = guiCreateStaticImage(sx*0.58, sy*0.225, sx*0.175, sy*0.225, "Weapons/Skills-28.png", false, Skills)
-
-SkillsGun[29] = guiCreateStaticImage(sx*0.04, sy*0.465, sx*0.175, sy*0.225, "Weapons/Skills-29.png", false, Skills)
-SkillsGun[30] = guiCreateStaticImage(sx*0.22, sy*0.465, sx*0.175, sy*0.225, "Weapons/Skills-30.png", false, Skills)
-SkillsGun[31] = guiCreateStaticImage(sx*0.40, sy*0.465, sx*0.175, sy*0.225, "Weapons/Skills-31.png", false, Skills)
-SkillsGun[33] = guiCreateStaticImage(sx*0.58, sy*0.465, sx*0.175, sy*0.225, "Weapons/Skills-33.png", false, Skills)
-
-LabelSkillsGun[24] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[24])
-LabelSkillsGun[25] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[25])
-LabelSkillsGun[26] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[26])
-LabelSkillsGun[28] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[28])
-
-LabelSkillsGun[29] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[29])
-LabelSkillsGun[30] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[30])
-LabelSkillsGun[31] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[31])
-LabelSkillsGun[33] = guiCreateLabel(0.325, 0.635, 0.35, 0.2, "", true,SkillsGun[33])
-
-for i=24,26 do
-	guiSetFont(LabelSkillsGun[i],guiCreateFont("Files/IranSans.ttf",13))
-	guiLabelSetVerticalAlign(LabelSkillsGun[i], "center")
-	guiLabelSetHorizontalAlign(LabelSkillsGun[i],"center")
-end
-for i=28,31 do
-	guiSetFont(LabelSkillsGun[i],guiCreateFont("Files/IranSans.ttf",13))
-	guiLabelSetVerticalAlign(LabelSkillsGun[i], "center")
-	guiLabelSetHorizontalAlign(LabelSkillsGun[i],"center")
-end
-guiSetFont(LabelSkillsGun[33],guiCreateFont("Files/IranSans.ttf",13))
-guiLabelSetVerticalAlign(LabelSkillsGun[33], "center")
-guiLabelSetHorizontalAlign(LabelSkillsGun[33],"center")
-
-addEvent("LoadSkillGuns",true)
-addEventHandler("LoadSkillGuns",getLocalPlayer(),function(p,s,x)
-	if x == 32 then
-		guiSetText(LabelSkillsGun[28],""..s.."/1000")
-	else
-		guiSetText(LabelSkillsGun[x],""..s.."/1000")
-	end
-end)
-
-addEventHandler("onClientMouseEnter", getRootElement(), function()
-	if (source == ClickBackSkills) then
-		guiSetAlpha(ClickBackSkills,0.5)
-		playClick()
-	end
-end)
-addEventHandler("onClientMouseLeave", getRootElement(), function()
-	if (source == ClickBackSkills) then
-		guiSetAlpha(ClickBackSkills,1)
-	end
-end)
-
----------------------------------------------------------------------- Skills ----------------------------------------------------------------------
-
 addEventHandler("onClientGUIClick",getRootElement(),function()
 	if source == CarSlot then
 		triggerServerEvent("CarSlot", getLocalPlayer(),getLocalPlayer())
@@ -447,9 +347,7 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
 		exports["[4L]Cpicker2"]:openPicker(getLocalPlayer(), "#ffffff", "Change Color Name")
 	elseif source == ClearFP then
 		triggerServerEvent("ClearFP", getLocalPlayer(),getLocalPlayer())
-	elseif source == Money then
-		triggerServerEvent("Money", getLocalPlayer(),getLocalPlayer())
-	elseif source == ClickNext then
+		elseif source == ClickNext then
 		guiSetProperty(Status,"Visible","False")
 		guiSetProperty(Shop,"Visible","True")
 	elseif source == ClickNext2 then
@@ -467,13 +365,7 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
 	elseif source == ClickBackMaket then
 		guiSetProperty(Setting,"Visible","True")
 		guiSetProperty(VIPShop,"Visible","False")
-	elseif source == ClickNextMaket then
-		guiSetProperty(Skills,"Visible","True")
-		guiSetProperty(VIPShop,"Visible","False")
-	elseif source == ClickBackSkills then
-		guiSetProperty(VIPShop,"Visible","True")
-		guiSetProperty(Skills,"Visible","False")
-	elseif source == House then
+		elseif source == House then
 		triggerServerEvent("House", getLocalPlayer(),getLocalPlayer())
 		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
@@ -486,23 +378,7 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
 		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
 	--------------------------- Shop Maket ----------------------------
-	elseif source == Katana then
-		triggerServerEvent("Katana", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
-		showCursor(false)
-	elseif source == Sniper then
-		triggerServerEvent("Sniper", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
-		showCursor(false)
-	elseif source == Minigun then
-		triggerServerEvent("Minigun", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
-		showCursor(false)
-	elseif source == MoneyMaket then
-		triggerServerEvent("MoneyMaket", getLocalPlayer(),getLocalPlayer())
-		guiSetProperty(VIPShop,"Visible","False")
-		showCursor(false)
-	elseif source == SpeakerMonth then
+					elseif source == SpeakerMonth then
 		triggerServerEvent("SpeakerMonth", getLocalPlayer(),getLocalPlayer())
 		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
@@ -518,7 +394,6 @@ guiSetProperty(Status,"Visible","False")
 guiSetProperty(Shop,"Visible","False")
 guiSetProperty(Setting,"Visible","False")
 guiSetProperty(VIPShop,"Visible","False")
-guiSetProperty(Skills,"Visible","False")
 spams = {}
 bindKey("F1","down",function()
 	if spams[getLocalPlayer()] then return 
@@ -527,7 +402,7 @@ bindKey("F1","down",function()
 	spams[getLocalPlayer()] = setTimer(function()
 	spams[getLocalPlayer()] = nil
 	end,2000,1,getLocalPlayer())
-	if guiGetProperty(Status,"Visible") == "False" and guiGetProperty(Shop,"Visible") == "False" and guiGetProperty(Setting,"Visible") == "False" and guiGetProperty(VIPShop,"Visible") == "False" and guiGetProperty(Skills,"Visible") == "False" then
+	if guiGetProperty(Status,"Visible") == "False" and guiGetProperty(Shop,"Visible") == "False" and guiGetProperty(Setting,"Visible") == "False" and guiGetProperty(VIPShop,"Visible") == "False" then
 		guiSetProperty(Status,"Visible","True")
 		showCursor(true)
 		triggerServerEvent("requestDataFromServer",getLocalPlayer(),getLocalPlayer())
