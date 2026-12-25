@@ -106,7 +106,7 @@ local outsideMarker = createMarker(OUT.x,OUT.y,OUT.z-1,"cylinder",1.5,40,170,255
 setElementInterior(outsideMarker,OUT.int)
 setElementDimension(outsideMarker,OUT.dim)
 
-local exitMarker = createMarker(INSIDE.x,INSIDE.y,INSIDE.z-1,"cylinder",1.2,255,180,30,120)
+local exitMarker = createMarker(INSIDE.x-2.5,INSIDE.y,INSIDE.z-1,"cylinder",1.2,255,180,30,120)
 setElementInterior(exitMarker,INSIDE.int)
 setElementDimension(exitMarker,INSIDE.dim)
 
@@ -114,7 +114,7 @@ local shopMarker = createMarker(SHOP.x,SHOP.y,SHOP.z-1,"cylinder",1.25,40,220,14
 setElementInterior(shopMarker,SHOP.int)
 setElementDimension(shopMarker,SHOP.dim)
 
-local bot = createPed( shopMarker and 0 or 0, BOT.x,BOT.y,BOT.z, 180 )
+local bot = createPed(0, BOT.x,BOT.y,BOT.z, 180 )
 setElementInterior(bot,BOT.int)
 setElementDimension(bot,BOT.dim)
 setElementFrozen(bot,true)
