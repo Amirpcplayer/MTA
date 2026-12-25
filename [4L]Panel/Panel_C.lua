@@ -295,7 +295,7 @@ end)
 
 VIPShop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-VIPShop.png", false)
 
--- Skills page removed; VIP Shop is now the final panel page.
+-- VIP Shop is now the final panel page.
 
 ClickBackMaket = guiCreateStaticImage(sx*0.3, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, VIPShop)
 
@@ -347,7 +347,7 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
 		exports["[4L]Cpicker2"]:openPicker(getLocalPlayer(), "#ffffff", "Change Color Name")
 	elseif source == ClearFP then
 		triggerServerEvent("ClearFP", getLocalPlayer(),getLocalPlayer())
-		elseif source == ClickNext then
+	elseif source == ClickNext then
 		guiSetProperty(Status,"Visible","False")
 		guiSetProperty(Shop,"Visible","True")
 	elseif source == ClickNext2 then
@@ -365,7 +365,7 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
 	elseif source == ClickBackMaket then
 		guiSetProperty(Setting,"Visible","True")
 		guiSetProperty(VIPShop,"Visible","False")
-		elseif source == House then
+	elseif source == House then
 		triggerServerEvent("House", getLocalPlayer(),getLocalPlayer())
 		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
@@ -378,7 +378,7 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
 		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
 	--------------------------- Shop Maket ----------------------------
-					elseif source == SpeakerMonth then
+	elseif source == SpeakerMonth then
 		triggerServerEvent("SpeakerMonth", getLocalPlayer(),getLocalPlayer())
 		guiSetProperty(VIPShop,"Visible","False")
 		showCursor(false)
@@ -418,7 +418,6 @@ bindKey("F1","down",function()
 		guiSetProperty(Shop,"Visible","False")
 		guiSetProperty(Setting,"Visible","False")
 		guiSetProperty(VIPShop,"Visible","False")
-		guiSetProperty(Skills,"Visible","False")
 		showCursor(false)
 		setElementData(getLocalPlayer(),"disAll",false)
 		showChat(not getElementData(getLocalPlayer(),"disAll"))
