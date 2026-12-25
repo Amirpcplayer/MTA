@@ -2,12 +2,17 @@ local visible, screenMode, itemData, owned = false, "shop", {}, {}
 
 local function formatGold(value)
     local formatted = tostring(math.floor(tonumber(value) or 0))
-    while true do
-        local nextValue, count = formatted:gsub("^(-?%d+)(%d%d%d)", "%1,%2")
-        formatted = nextValue
-        if count == 0 then break end
+    local sign = ""
+    if formatted:sub(1, 1) == "-" then
+        sign = "-"
+        formatted = formatted:sub(2)
     end
-    return formatted
+    local grouped = ""
+    while #formatted > 3 do
+        grouped = "," .. formatted:sub(-3) .. grouped
+        formatted = formatted:sub(1, -4)
+    end
+    return sign .. formatted .. grouped
 end
 local sx, sy = guiGetScreenSize()
 local rows = {"m4","ak47","katana","sniper","money","deagle"}
