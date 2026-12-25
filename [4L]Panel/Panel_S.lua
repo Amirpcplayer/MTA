@@ -27,7 +27,7 @@ addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
 		end
 	end
 	
-	StatsData[thePlayer][1] = accSys:GetPlayerData(thePlayer,"pName")
+	StatsData[thePlayer][1] = "FP"
 	-- Show current faction and/or mafia membership in the Fac/Fam field.
 	local factionNames = {
 		[1] = "PD",
