@@ -225,16 +225,11 @@ addEventHandler("onColShapeLeave", safeZone, function(element)
     end
 end)
 
--- Permanent NPC god mode: block damage events and all physical damage sources.
-setPedDamageProof(npc, true)
-setElementHealth(npc, 1000000)
+-- Permanent NPC god mode: cancel every damage event before health is reduced.
+-- Do not call setPedDamageProof/setElementProofs here: these functions are
+-- unavailable in some server builds and would stop this resource from loading.
 addEventHandler("onPedDamage", npc, function()
     cancelEvent()
-    setElementHealth(npc, 1000000)
-end)
-addEventHandler("onPedWasted", npc, function()
-    cancelEvent()
-    setElementHealth(npc, 1000000)
 end)
 
 -- Safe-zone damage protection for players.
