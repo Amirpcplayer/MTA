@@ -1,4 +1,7 @@
 <meta>
+    <include resource="[4L]Accounts" />
+    <include resource="[4L]Core" />
+    <include resource="[4L]Faction" />
 	<info name="Cuff" author="Thunderking" version="1.0.0" type="script" />
 	
 	<!-- Scripts -->
