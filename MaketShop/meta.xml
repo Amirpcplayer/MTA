@@ -6,4 +6,5 @@
     <info author="Amirpcplayer" name="MaketShop" version="1.0.0" type="script" description="Persistent character accessory shop" />
     <script src="server.lua" type="server" />
     <script src="client.lua" type="client" />
+    <file src="positions.json" />
 </meta>
