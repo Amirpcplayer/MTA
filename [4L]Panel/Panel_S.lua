@@ -34,7 +34,7 @@ addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
 		[2] = "FBI",
 		[3] = "NG",
 		[4] = "Medic",
-		[5] = "Civilian",
+		[5] = "ICA",
 		[6] = "Training",
 		[7] = "News",
 		[9] = "Mechanic"
