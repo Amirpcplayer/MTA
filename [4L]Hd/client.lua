@@ -115,7 +115,18 @@ addEventHandler("onClientRender", root, function()
         dxDrawImage(x, p.cardY, p.cardW, p.cardH, image)
     end
 
-    dxDrawImage(p.closeX, p.closeY, p.closeW, p.closeH, "Data/CloseButton.png")
+    local closeImage = "Data/CloseButton.png"
+    if isCursorShowing() then
+        local cursorX, cursorY = getCursorPosition()
+        if cursorX and cursorY then
+            cursorX, cursorY = cursorX * screenW, cursorY * screenH
+            if cursorX >= p.closeX and cursorX <= p.closeX + p.closeW
+                and cursorY >= p.closeY and cursorY <= p.closeY + p.closeH then
+                closeImage = "Data/CloseButton_0.png"
+            end
+        end
+    end
+    dxDrawImage(p.closeX, p.closeY, p.closeW, p.closeH, closeImage)
 end)
 
 addEventHandler("onClientClick", root, function(button, state, absoluteX, absoluteY)
