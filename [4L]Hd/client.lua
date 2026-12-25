@@ -17,12 +17,12 @@ local hdOptions = {
 
 local function getPanelLayout()
     local scale = math.min(screenW / 900, screenH / 650, 1)
-    local panelW, panelH = 650 * scale, 313 * scale
+    local panelW, panelH = 700 * scale, 313 * scale
     local panelX, panelY = (screenW - panelW) / 2, (screenH - panelH) / 2
     local margin, gap = 20 * scale, 7 * scale
     local slotW = (panelW - margin * 2 - gap * 3) / 4
     local cardW = slotW
-    local cardY, cardH = panelY + 39 * scale, 189 * scale
+    local cardY, cardH = panelY + 39 * scale, 175 * scale
 
     return {
         scale = scale,
