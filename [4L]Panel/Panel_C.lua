@@ -2,7 +2,7 @@ sx, sy = guiGetScreenSize()
 Status = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Status.png", false)
 guiSetAlpha(Status,1)
 
-ClickNext = guiCreateStaticImage(sx*0.3575, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Status)
+ClickNext = guiCreateStaticImage(sx*0.2575, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Status)
 
 function playClick()
 	local ClickSound = playSound("Sounds/Click.mp3",false)
@@ -107,14 +107,14 @@ end)
 
 -- Main SHOP page and VIP SHOP are separate pages.
 ShopMain = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Shop.png", false)
-ShopMainNext = guiCreateStaticImage(sx*0.4, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, ShopMain)
-ShopMainBack = guiCreateStaticImage(sx*0.3, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
+ShopMainNext = guiCreateStaticImage(sx*0.3, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, ShopMain)
+ShopMainBack = guiCreateStaticImage(sx*0.2, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
 
 Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-VIPShop.png", false)
 
-ClickNext2 = guiCreateStaticImage(sx*0.4, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
+ClickNext2 = guiCreateStaticImage(sx*0.3, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
 
-ClickBack = guiCreateStaticImage(sx*0.3, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Shop)
+ClickBack = guiCreateStaticImage(sx*0.2, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Shop)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
 	if (source == ClickNext2) then
@@ -146,8 +146,8 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 end)
 
 -- VIP Shop: only Speaker packages are available for purchase.
-SpeakerMonth = guiCreateStaticImage(sx*0.31, sy*0.28, sx*0.18, sy*0.28, "Imgs/SpeakerMonth.png", false, Shop)
-SpeakerYear = guiCreateStaticImage(sx*0.51, sy*0.28, sx*0.18, sy*0.28, "Imgs/SpeakerYear.png", false, Shop)
+SpeakerMonth = guiCreateStaticImage(sx*0.21, sy*0.23, sx*0.19, sy*0.28, "Imgs/SpeakerMonth.png", false, Shop)
+SpeakerYear = guiCreateStaticImage(sx*0.41, sy*0.23, sx*0.19, sy*0.28, "Imgs/SpeakerYear.png", false, Shop)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
     if source == SpeakerMonth or source == SpeakerYear then
@@ -240,9 +240,9 @@ Civilian = guiCreateStaticImage(sx*0.16, sy*0.3, sx*0.15, sy*0.225, "Imgs/Civili
 Faction = guiCreateStaticImage(sx*0.32, sy*0.3, sx*0.15, sy*0.225, "Imgs/Faction.png", false, Setting)
 House = guiCreateStaticImage(sx*0.48, sy*0.3, sx*0.15, sy*0.225, "Imgs/House.png", false, Setting)
 
-ClickNext3 = guiCreateStaticImage(sx*0.4, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Setting)
+ClickNext3 = guiCreateStaticImage(sx*0.3, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Setting)
 
-ClickBack2 = guiCreateStaticImage(sx*0.3, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Setting)
+ClickBack2 = guiCreateStaticImage(sx*0.2, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Setting)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
 	if (source == Civilian) then
@@ -282,7 +282,7 @@ end)
 
 Skills = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Skills.png", false)
 
-ClickBackSkills = guiCreateStaticImage(sx*0.3575, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
+ClickBackSkills = guiCreateStaticImage(sx*0.2575, sy*0.725, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
 
 SkillsGun = {}
 LabelSkillsGun = {}
