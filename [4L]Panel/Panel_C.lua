@@ -27,8 +27,10 @@ Labels[11] = guiCreateLabel(0.6, 0.50, 0.26, 0.04, "Warns:", true, Status)
 Labels[12] = guiCreateLabel(0.6, 0.59, 0.26, 0.04, "Gold:", true, Status)
 Labels[13] = guiCreateLabel(0.6, 0.675, 0.26, 0.04, "Bank Money:", true, Status)
 Labels[14] = guiCreateLabel(0.6, 0.765, 0.26, 0.04, "Car Slot:", true, Status)
-StatsAvatar = guiCreateStaticImage(0.445, 0.19, 0.105, 0.19, "Imgs/avatar_overlay.png", true, Status)
+StatsAvatar = guiCreateStaticImage(0.445, 0.19, 0.105, 0.19, ":ID/Files/Avatars/0.png", true, Status)
+StatsAvatarFrame = guiCreateStaticImage(0.445, 0.19, 0.105, 0.19, "Imgs/avatar_overlay.png", true, Status)
 guiSetAlpha(StatsAvatar, 1)
+guiSetAlpha(StatsAvatarFrame, 1)
 
 DefText = {}
 DefText[1] = "Nickname:"
@@ -115,8 +117,32 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 	end
 end)
 
+-- Shared page header for the refreshed F1 theme.
+local function addF1Header(page, activePage, pageTitle)
+    local title = guiCreateLabel(0.04, 0.045, 0.92, 0.055, pageTitle, true, page)
+    guiSetFont(title, "default-bold-small")
+    guiLabelSetColor(title, 245, 247, 255)
+    guiLabelSetHorizontalAlign(title, "center", false)
+    local tabs = {"STATS", "SHOP", "VIP SHOP", "SETTINGS", "SKILLS"}
+    for index, tabName in ipairs(tabs) do
+        local x = 0.205 + (index - 1) * 0.12
+        local tab = guiCreateLabel(x, 0.115, 0.115, 0.035, tabName, true, page)
+        guiSetFont(tab, "default-bold-small")
+        guiLabelSetHorizontalAlign(tab, "center", true)
+        guiLabelSetVerticalAlign(tab, "center")
+        if index == activePage then
+            guiLabelSetColor(tab, 80, 190, 255)
+        else
+            guiLabelSetColor(tab, 125, 132, 150)
+        end
+    end
+end
+
+addF1Header(Status, 1, "PLAYER OVERVIEW")
+
 -- Main SHOP page and VIP SHOP are separate pages.
 ShopMain = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
+addF1Header(ShopMain, 2, "PREMIUM STORE")
 -- Main SHOP items restored (Car Slot, Change Name, VIP, Color Name, Clear FP, Money).
 CarSlot = guiCreateStaticImage(sx*0.08, sy*0.225, sx*0.15, sy*0.225, "Imgs/VehicleSlot.png", false, ShopMain)
 ChangeName = guiCreateStaticImage(sx*0.24, sy*0.225, sx*0.15, sy*0.225, "Imgs/ChangeName.png", false, ShopMain)
@@ -144,6 +170,7 @@ ShopMainNext = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Im
 ShopMainBack = guiCreateStaticImage(sx*0.31, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
 
 Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
+addF1Header(Shop, 3, "VIP STORE")
 
 ClickNext2 = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
 
@@ -269,6 +296,7 @@ triggerServerEvent("setColorName", getLocalPlayer(), getLocalPlayer(), hex)
 end)
 
 Setting = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
+addF1Header(Setting, 4, "SPAWN SETTINGS")
 
 Civilian = guiCreateStaticImage(sx*0.16, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawn_Civilian.png", false, Setting)
 Faction = guiCreateStaticImage(sx*0.32, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawn_FactionFamily.png", false, Setting)
@@ -333,6 +361,7 @@ end)
 ---------------------------------------------------------------------- Skills ----------------------------------------------------------------------
 
 Skills = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
+addF1Header(Skills, 5, "WEAPON SKILLS")
 
 ClickBackSkills = guiCreateStaticImage(sx*0.31, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
 
