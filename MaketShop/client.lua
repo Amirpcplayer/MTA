@@ -123,13 +123,12 @@ local function restoreHud()
     end
     hiddenPlayers = {}
     showChat(true)
-    -- Reset GTA HUD visibility first, then restore each component's exact prior state.
-    setPlayerHudComponentVisible("all", true)
+    -- Restore only the components that were visible before opening the shop.
+    -- Never enable the whole GTA HUD here: the custom [4L]Hud intentionally
+    -- keeps native components hidden, and enabling "all" makes them reappear.
     if savedHud then
         for component, wasVisible in pairs(savedHud) do
-            if component ~= "all" then
-                setPlayerHudComponentVisible(component, wasVisible)
-            end
+            setPlayerHudComponentVisible(component, wasVisible)
         end
     end
     savedHud = nil
