@@ -187,6 +187,148 @@ local function applyItem(player, key)
     setElementData(player, "maket:active:"..key, true, true)
 end
 
+-- Temporary in-game accessory position editor (/posbag).
+local posEditors, posPreview = {}, {}
+
+local function getAdminRank(player)
+    local keys = {"pAdmin", "pAdminLevel", "Admin", "adminLevel", "adminRank"}
+    local rank = 0
+    for _, key in ipairs(keys) do
+        local value = getElementData(player, key)
+        if tonumber(value) then rank = math.max(rank, tonumber(value)) end
+        local ok, accountValue = pcall(function()
+            return accSys:GetPlayerData(player, key)
+        end)
+        if ok and tonumber(accountValue) then
+            rank = math.max(rank, tonumber(accountValue))
+        end
+    end
+    return rank
+end
+
+local function canUsePosBag(player)
+    return getAdminRank(player) >= 12
+        or hasObjectPermissionTo(player, "command.posbag", false)
+end
+
+local function destroyPosPreview(player)
+    for _, object in ipairs(posPreview[player] or {}) do
+        if isElement(object) then destroyElement(object) end
+    end
+    posPreview[player] = nil
+end
+
+local function createPosPreview(player, key)
+    destroyPosPreview(player)
+    local data = items[key]
+    if not data then return end
+    posPreview[player] = {}
+    for _, part in ipairs(data.parts or {}) do
+        local object = createObject(part.model, 0, 0, 0)
+        if object then
+            setElementCollisionsEnabled(object, false)
+            setElementDoubleSided(object, true)
+            setObjectScale(object, part.scale or 1)
+            setElementInterior(object, getElementInterior(player))
+            setElementDimension(object, getElementDimension(player))
+            local p, r = part.pos, part.rot
+            local ok = attachSys:attachElementToBone(
+                object, player, part.bone,
+                p[1], p[2], p[3], r[1], r[2], r[3]
+            )
+            if ok then
+                table.insert(posPreview[player], object)
+            else
+                destroyElement(object)
+            end
+        end
+    end
+end
+
+local function getEditorData()
+    local result = {}
+    for key, data in pairs(items) do
+        result[key] = {name = data.name, parts = {}}
+        for index, part in ipairs(data.parts or {}) do
+            result[key].parts[index] = {
+                bone = part.bone, scale = part.scale,
+                pos = {part.pos[1], part.pos[2], part.pos[3]},
+                rot = {part.rot[1], part.rot[2], part.rot[3]}
+            }
+        end
+    end
+    return result
+end
+
+local function openPosBag(player)
+    if not validPlayer(player) or not canUsePosBag(player) then
+        chat(player, "Shoma dastresi estefade az in panel ra nadarid.", 255, 90, 90)
+        return
+    end
+    posEditors[player] = true
+    local firstKey = order[1]
+    createPosPreview(player, firstKey)
+    triggerClientEvent(player, "maket:posbag:open", resourceRoot, getEditorData(), order)
+    chat(player, "Panel edit maket baz shod. Baraye sabt nahaei Save ra bezanid.", 100, 255, 120)
+end
+addCommandHandler("posbag", openPosBag)
+
+addEvent("maket:posbag:select", true)
+addEventHandler("maket:posbag:select", resourceRoot, function(key)
+    local player = client
+    if not posEditors[player] or not canUsePosBag(player) or not items[key] then return end
+    createPosPreview(player, key)
+end)
+
+addEvent("maket:posbag:adjust", true)
+addEventHandler("maket:posbag:adjust", resourceRoot, function(key, partIndex, field, delta)
+    local player = client
+    if not posEditors[player] or not canUsePosBag(player) or not items[key] then return end
+    partIndex, delta = tonumber(partIndex), tonumber(delta)
+    local part = partIndex and items[key].parts[partIndex]
+    if not part or not delta or math.abs(delta) > 10 then return end
+
+    local axisFields = {
+        posX = {"pos", 1}, posY = {"pos", 2}, posZ = {"pos", 3},
+        rotX = {"rot", 1}, rotY = {"rot", 2}, rotZ = {"rot", 3}
+    }
+    if axisFields[field] then
+        local target = axisFields[field]
+        local limits = target[1] == "pos" and 2 or 15
+        part[target[1]][target[2]] = math.max(-limits,
+            math.min(limits, (tonumber(part[target[1]][target[2]]) or 0) + delta))
+    elseif field == "scale" then
+        part.scale = math.max(0.1, math.min(3, (tonumber(part.scale) or 1) + delta))
+    elseif field == "bone" then
+        part.bone = math.max(1, math.min(100, math.floor((tonumber(part.bone) or 1) + delta)))
+    else
+        return
+    end
+
+    createPosPreview(player, key)
+    triggerClientEvent(player, "maket:posbag:update", resourceRoot, getEditorData())
+end)
+
+addEvent("maket:posbag:save", true)
+addEventHandler("maket:posbag:save", resourceRoot, function()
+    local player = client
+    if not posEditors[player] or not canUsePosBag(player) then return end
+    local ok = savePositions()
+    triggerClientEvent(player, "maket:posbag:saved", resourceRoot, ok)
+    if ok then
+        chat(player, "Position hame maket-ha dar positions.json save shod.", 100, 255, 120)
+    else
+        chat(player, "Save anjam nashod. Dastresi file resource ra check konid.", 255, 90, 90)
+    end
+end)
+
+addEvent("maket:posbag:close", true)
+addEventHandler("maket:posbag:close", resourceRoot, function()
+    local player = client
+    posEditors[player] = nil
+    destroyPosPreview(player)
+end)
+
 local function disableItem(player, key)
     destroyAttachments(player, key)
     setElementData(player, "maket:active:"..key, false, true)
