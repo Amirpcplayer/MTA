@@ -1,4 +1,5 @@
 local screenW, screenH = guiGetScreenSize()
+local getPanelLayout
 
 local hdPanelOpen = false
 local closeButtonHovered = false
@@ -27,7 +28,7 @@ local hdOptions = {
     { key = "weapon", xml = "HD4", offImage = "Data/Weapon_0.png", onImage = "Data/Weapon_1.png" }
 }
 
-local function getPanelLayout()
+getPanelLayout = function()
     local scale = math.min(screenW / 900, screenH / 650, 1)
     local panelW, panelH = 700 * scale, 313 * scale
     local panelX, panelY = (screenW - panelW) / 2, (screenH - panelH) / 2
