@@ -4382,70 +4382,105 @@ addEventHandler("onPlayerQuit",root,function()
 end)
 
 -- =========================================================
--- Department forced vehicle entry
--- /in lets on-duty PD/FBI/NG enter the nearest locked vehicle.
--- It does not teleport through buildings or use an elevator.
+-- Department vehicle entry
+-- /in is a controlled forced-entry action for on-duty PD/FBI/NG.
+-- Rules: only department fleet vehicles, same interior/dimension, within 3.5m,
+-- one free seat, not already inside a vehicle, and no overlapping entry action.
 -- =========================================================
-local function getFreeVehicleSeat(vehicle)
-	local maxPassengers = getVehicleMaxPassengers(vehicle) or 0
-	for seat=0,maxPassengers do
-		if not getVehicleOccupant(vehicle,seat) then
-			return seat
-		end
-	end
-	return false
+local inProgress = {}
+
+local function isDepartmentVehicleAllowed(player, vehicle)
+    local faction = tonumber(accSys:GetPlayerData(player, "pFaction")) or 0
+    local vehicleID = tostring(getElementID(vehicle) or "")
+    for _, entry in ipairs(FactionCars or {}) do
+        if vehicleID ~= "" and vehicleID:find(tostring(entry[1]), 1, true) then
+            local required = tonumber(entry[2]) or 0
+            if required == 1 then return faction == 1 or faction == 2 or faction == 3 end
+            if required == 2 then return faction == 2 or faction == 3 end
+            return faction == required
+        end
+    end
+    return false
 end
 
-addCommandHandler("in",function(player)
-	local factionID = tonumber(accSys:GetPlayerData(player,"pFaction")) or 0
-	if factionID < 1 or factionID > 3 or dutyStatus[player] ~= true then
-		sendPlayerMessage("#ff0000[Error]:#FFFFFF Faghat police, FBI va NG dar Duty mitavanand az /in estefade konand.",player)
-		return
-	end
-	if isPedInVehicle(player) then
-		sendPlayerMessage("#ffcc00[Department]:#FFFFFF Shoma alan dakhele mashin hastid.",player)
-		return
-	end
+local function findFreeDepartmentSeat(vehicle)
+    if not getVehicleOccupant(vehicle, 0) then return 0 end
+    for seat = 1, getVehicleMaxPassengers(vehicle) or 0 do
+        if not getVehicleOccupant(vehicle, seat) then return seat end
+    end
+    return false
+end
 
-	local px,py,pz = getElementPosition(player)
-	local nearest,nearestDistance = nil,5
-	for _,vehicle in ipairs(getElementsByType("vehicle")) do
-		if getElementInterior(vehicle) == getElementInterior(player)
-			and getElementDimension(vehicle) == getElementDimension(player)
-			and isVehicleLocked(vehicle) then
-			local vx,vy,vz = getElementPosition(vehicle)
-			local distance = getDistanceBetweenPoints3D(px,py,pz,vx,vy,vz)
-			if distance <= nearestDistance then
-				nearest,nearestDistance = vehicle,distance
-			end
-		end
-	end
+addCommandHandler("in", function(player)
+    local faction = tonumber(accSys:GetPlayerData(player, "pFaction")) or 0
+    if not (faction == 1 or faction == 2 or faction == 3) or getPlayerDutyStatus(player) ~= true then
+        sendPlayerMessage("#ff0000[Error]:#FFFFFF Faghat PD, FBI va NG dar halate On Duty mitavanand az /in estefade konand.", player)
+        return
+    end
+    if isPedInVehicle(player) then
+        sendPlayerMessage("#ffcc00[Department]:#FFFFFF Shoma alan dakhele mashin hastid.", player)
+        return
+    end
+    if inProgress[player] then
+        sendPlayerMessage("#ffcc00[Department]:#FFFFFF Dar hale vorood be mashin hastid.", player)
+        return
+    end
 
-	if not nearest then
-		sendPlayerMessage("#ff0000[Error]:#FFFFFF Mashine ghofl shodei dar nazdiki shoma peyda nashod.",player)
-		return
-	end
-	local seat = getFreeVehicleSeat(nearest)
-	if seat == false then
-		sendPlayerMessage("#ff0000[Error]:#FFFFFF Hame sandali haye mashin por ast.",player)
-		return
-	end
+    local px, py, pz = getElementPosition(player)
+    local nearest, nearestDistance
+    for _, vehicle in ipairs(getElementsByType("vehicle")) do
+        if getElementInterior(vehicle) == getElementInterior(player)
+            and getElementDimension(vehicle) == getElementDimension(player)
+            and isVehicleLocked(vehicle)
+            and isDepartmentVehicleAllowed(player, vehicle) then
+            local vx, vy, vz = getElementPosition(vehicle)
+            local distance = getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz)
+            if distance <= 3.5 and (not nearestDistance or distance < nearestDistance) then
+                nearest, nearestDistance = vehicle, distance
+            end
+        end
+    end
+    if not nearest then
+        sendPlayerMessage("#ff0000[Error]:#FFFFFF Mashine ghofl-shodeye faksion-e shoma dar fasele 3.5 metri peyda nashod.", player)
+        return
+    end
+    local seat = findFreeDepartmentSeat(nearest)
+    if seat == false then
+        sendPlayerMessage("#ff0000[Error]:#FFFFFF Hame sandali-haye mashin por ast.", player)
+        return
+    end
 
-	setVehicleLocked(nearest,false)
-	local entered = warpPedIntoVehicle(player,nearest,seat)
-	if entered then
-		setTimer(function(vehicle)
-			if isElement(vehicle) then
-				setVehicleLocked(vehicle,true)
-			end
-		end,1000,1,nearest)
-		sendPlayerMessage("#00ff00[Department]:#FFFFFF Shoma vared mashine ghofl shode shodid.",player)
-	else
-		setVehicleLocked(nearest,true)
-		sendPlayerMessage("#ff0000[Error]:#FFFFFF Vorood be mashin momken nashod.",player)
-	end
-end,false,false)
+    inProgress[player] = true
+    local leftSide = (seat == 0 or seat % 2 == 1)
+    local openAnim = leftSide and "CAR_open_LHS" or "CAR_open_RHS"
+    local enterAnim = leftSide and "CAR_getin_LHS" or "CAR_getin_RHS"
+    setPedAnimation(player, "PED", openAnim, 550, false, false, false, false)
+    setTimer(function(p, vehicle, targetSeat, animation)
+        if not isElement(p) then return end
+        if not isElement(vehicle) or isPedInVehicle(p)
+            or getElementInterior(p) ~= getElementInterior(vehicle)
+            or getElementDimension(p) ~= getElementDimension(vehicle) then
+            inProgress[p] = nil
+            setPedAnimation(p, false)
+            return
+        end
+        setPedAnimation(p, "PED", animation, 850, false, false, false, false)
+        setTimer(function(pp, vv, ss)
+            if isElement(pp) and isElement(vv) and not isPedInVehicle(pp)
+                and not getVehicleOccupant(vv, ss) then
+                warpPedIntoVehicle(pp, vv, ss)
+            end
+            if isElement(pp) then
+                inProgress[pp] = nil
+                setPedAnimation(pp, false)
+            end
+        end, 650, 1, p, vehicle, targetSeat)
+    end, 500, 1, player, nearest, seat, enterAnim)
+end, false, false)
 
+addEventHandler("onPlayerQuit", root, function()
+    inProgress[source] = nil
+end)
 
 -- =========================================================
 -- ICA HQ elevator and controlled fleet (server authoritative)
