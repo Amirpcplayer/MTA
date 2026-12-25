@@ -105,7 +105,7 @@ addEventHandler("onClientMouseLeave", getRootElement(), function()
 	end
 end)
 
-Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-Shop.png", false)
+Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/F1-VIPShop.png", false)
 
 ClickNext2 = guiCreateStaticImage(sx*0.4, sy*0.775, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
 
@@ -333,23 +333,24 @@ addEventHandler("onClientGUIClick",getRootElement(),function()
     elseif source == SpeakerYear then
         triggerServerEvent("SpeakerYear", localPlayer, localPlayer)
     elseif source == ClickNext then
+        -- Page order: Status -> Settings -> VIP Shop -> Skills.
         guiSetProperty(Status, "Visible", "False")
-        guiSetProperty(Shop, "Visible", "True")
+        guiSetProperty(Setting, "Visible", "True")
     elseif source == ClickNext2 then
         guiSetProperty(Shop, "Visible", "False")
-        guiSetProperty(Setting, "Visible", "True")
+        guiSetProperty(Skills, "Visible", "True")
     elseif source == ClickBack then
-        guiSetProperty(Status, "Visible", "True")
         guiSetProperty(Shop, "Visible", "False")
+        guiSetProperty(Setting, "Visible", "True")
     elseif source == ClickBack2 then
         guiSetProperty(Setting, "Visible", "False")
-        guiSetProperty(Shop, "Visible", "True")
+        guiSetProperty(Status, "Visible", "True")
     elseif source == ClickNext3 then
         guiSetProperty(Setting, "Visible", "False")
-        guiSetProperty(Skills, "Visible", "True")
+        guiSetProperty(Shop, "Visible", "True")
     elseif source == ClickBackSkills then
         guiSetProperty(Skills, "Visible", "False")
-        guiSetProperty(Setting, "Visible", "True")
+        guiSetProperty(Shop, "Visible", "True")
     elseif source == House then
         triggerServerEvent("House", localPlayer, localPlayer)
         guiSetProperty(Setting, "Visible", "False")
