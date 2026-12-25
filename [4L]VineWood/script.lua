@@ -1,8 +1,0 @@
-﻿txd = engineLoadTXD ( "4Life.txd" )
-engineImportTXD ( txd, 13831 )
-col = engineLoadCOL ( "4Life.col" )
-engineReplaceCOL ( col, 13831 )
-dff = engineLoadDFF ( "4Life.dff", 0 )
-engineReplaceModel ( dff, 13831,true )
-engineSetModelLODDistance(13831, 300)
-setOcclusionsEnabled( false )

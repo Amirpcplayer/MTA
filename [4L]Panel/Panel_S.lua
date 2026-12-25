@@ -1,6 +1,4 @@
 local accSys = exports["[4L]Accounts"]
--- Forward declarations: spawn handlers above the reward section use these helpers.
-local f1db, f1id, f1SaveLastLocation, f1ApplyLastLocation
 
 addEvent("[Stats]buyLevel",true)
 addEventHandler("[Stats]buyLevel",root,function(player)
@@ -20,64 +18,55 @@ end
 
 StatsData = {}
 allowedGuns = {}
-allowedGuns[24] = true
-allowedGuns[25] = true
-allowedGuns[26] = true
-allowedGuns[29] = true
-allowedGuns[30] = true
-allowedGuns[31] = true
-allowedGuns[32] = true
-allowedGuns[33] = true
-
-addEvent("requestDataFromServer", true)
-addEventHandler("requestDataFromServer", root, function()
-    local thePlayer = client
-    if not isElement(thePlayer) then return end
-
-    StatsData[thePlayer] = {}
-    local data = StatsData[thePlayer]
-    local function getData(key)
-        local value = accSys:GetPlayerData(thePlayer, key)
-        return value == nil and 0 or value
-    end
-
-    data[1] = getData("pName")
-    data[2] = "$" .. convertNumber(getData("pMoney"))
-    data[3] = "$" .. convertNumber(getData("pBank"))
-    data[4] = getData("pID")
-    data[5] = getData("pLevel")
-    data[6] = getData("pGold")
-
-    local membership = tonumber(getData("pEpic")) or 0
-    data[7] = membership > 0 and (membership .. " Days") or "No"
-    data[8] = getData("pRespect")
-    data[9] = getData("pNumber")
-    data[10] = tostring(getData("pWarns")) .. "/3"
-    data[11] = getData("pCarSlot")
-    local factionNames = {
-        [0]="Civilian", [1]="PD", [2]="FBI", [3]="NG", [4]="Medic",
-        [5]="ICA", [6]="Training", [7]="Khabar Negari", [9]="Mechanic"
-    }
-    local factionID = tonumber(getData("pFaction")) or 0
-    data.factionID = factionID
-    data.factionName = factionNames[factionID] or (factionID == 0 and "Civilian" or ("Faction "..factionID))
-    data.factionRank = factionID == 0 and "-" or tostring(getData("pFactionRank"))
-    data.fp = tonumber(getData("pFactionPunish")) or 0
-    data.fw = tonumber(getData("pFactionWarn")) or 0
-    data.playtime = getData("pPlayTime")
-    data.register = getData("pRegisterDate")
-    data.lastlogin = getData("pLastLogin")
-    data.age = getData("pAge")
-    data.phone = getData("pNumber")
-    data.warns = getData("pWarns")
-    data.carSlots = getData("pCarSlot")
-
-    triggerClientEvent(thePlayer, "SendDataToClientForStats", thePlayer, thePlayer, StatsData)
-    triggerClientEvent(thePlayer, "F1SetSpawn", thePlayer, tonumber(getData("pSpawn")) or 0)
-
-    for weaponID in pairs(allowedGuns) do
-        triggerClientEvent(thePlayer, "LoadSkillGuns", thePlayer, thePlayer, getData("pSkill" .. weaponID), weaponID)
-    end
+allowedGuns[24] = 1
+allowedGuns[25] = 1
+allowedGuns[26] = 1
+allowedGuns[29] = 1
+allowedGuns[30] = 1
+allowedGuns[31] = 1
+allowedGuns[32] = 1
+allowedGuns[33] = 1
+addEvent("requestDataFromServer",true)
+addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
+	StatsData[thePlayer] = {}
+	for i=1,14 do
+		if StatsData[thePlayer][i] then
+			StatsData[thePlayer][i] = nil
+		end
+	end
+	
+	StatsData[thePlayer][1] = accSys:GetPlayerData(thePlayer,"pName")
+	StatsData[thePlayer][2] = accSys:GetPlayerData(thePlayer,"pEmail")
+	StatsData[thePlayer][3] = accSys:GetPlayerData(thePlayer,"pID")
+	StatsData[thePlayer][4] = accSys:GetPlayerData(thePlayer,"pLevel")
+	
+	if accSys:GetPlayerData(thePlayer,"pEpic") == 0 then
+		StatsData[thePlayer][5] = "No"
+	else
+		StatsData[thePlayer][5] = accSys:GetPlayerData(thePlayer,"pEpic").." Days"
+	end
+	StatsData[thePlayer][6] = accSys:GetPlayerData(thePlayer,"pAge").." Years"
+	StatsData[thePlayer][7] = "$"..convertNumber(accSys:GetPlayerData(thePlayer,"pMoney"))
+	local NexLev = tonumber(accSys:GetPlayerData(thePlayer,"pLevel")) + 1
+	
+	if NexLev >= 20 then
+		StatsData[thePlayer][8] = ""..accSys:GetPlayerData(thePlayer,"pRespect").."/"..tonumber(NexLev) * tonumber(3)..""
+	else
+		StatsData[thePlayer][8] = ""..accSys:GetPlayerData(thePlayer,"pRespect").."/"..tonumber(NexLev) * tonumber(2)..""
+	end
+	StatsData[thePlayer][9] = accSys:GetPlayerData(thePlayer,"pPlayTime").." Hours"
+	StatsData[thePlayer][10] = accSys:GetPlayerData(thePlayer,"pNumber")
+	StatsData[thePlayer][11] = accSys:GetPlayerData(thePlayer,"pWarns").."/3"
+	StatsData[thePlayer][12] = accSys:GetPlayerData(thePlayer,"pGold")
+	StatsData[thePlayer][13] = accSys:GetPlayerData(thePlayer,"pBank")	
+	StatsData[thePlayer][14] = accSys:GetPlayerData(thePlayer,"pCarSlot")	
+	
+	triggerClientEvent("SendDataToClientForStats",thePlayer,thePlayer,StatsData)
+	for i=20,50 do
+		if allowedGuns[i] then
+			triggerClientEvent("LoadSkillGuns",thePlayer,thePlayer,accSys:GetPlayerData(thePlayer,"pSkill"..i..""),i)
+		end
+	end
 end)
 
 addEvent("CarSlot",true)
@@ -313,10 +302,8 @@ addEvent("ClearFP",true)
 addEventHandler("ClearFP",getRootElement(),function(thePlayer)
 	if accSys:GetPlayerData(thePlayer,"pGold") >= 400 then
 		accSys:SetPlayerData(thePlayer,"pGold",tonumber(accSys:GetPlayerData(thePlayer,"pGold"))-400)
-        local currentFP = tonumber(accSys:GetPlayerData(thePlayer,"pFactionPunish")) or 0
-        local clearedFP = math.min(30, math.max(0, currentFP))
-        accSys:SetPlayerData(thePlayer,"pFactionPunish", math.max(0, currentFP - 30))
-        exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Movafaghiat "..clearedFP.." FP Khod Ra Pak Kardid","success")
+		exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Movafaghiat 60 FP Khod Ra Pak Kardid","success")
+		accSys:SetPlayerData(thePlayer,"pFactionPunish",tonumber(accSys:GetPlayerData(thePlayer,"pFactionPunish"))-60)
 	else
 		exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Gold Kafi Nadarid!","error")
 	end
@@ -334,55 +321,133 @@ addEventHandler("Money",getRootElement(),function(thePlayer)
 end)
 
 addEvent("House",true)
-addEventHandler("House",root,function()
-    local thePlayer = client
-    if not isElement(thePlayer) then return end
-    accSys:SetPlayerData(thePlayer,"pSpawn",2)
-    triggerClientEvent(thePlayer,"F1SetSpawn",thePlayer,2)
-    exports["[4L]Notification"]:addNotification(thePlayer,"Spawn shoma be House set shod.","success")
+addEventHandler("House",getRootElement(),function(thePlayer)
+	accSys:SetPlayerData(thePlayer,"pSpawn",2)
+	exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Spawn Khod Ra Be House Kardid","success")
 end)
 addEvent("Civilian",true)
-addEventHandler("Civilian",root,function()
-    local thePlayer = client
-    if not isElement(thePlayer) then return end
-    accSys:SetPlayerData(thePlayer,"pSpawn",0)
-    triggerClientEvent(thePlayer,"F1SetSpawn",thePlayer,0)
-    exports["[4L]Notification"]:addNotification(thePlayer,"Spawn shoma be Civilian set shod.","success")
+addEventHandler("Civilian",getRootElement(),function(thePlayer)
+	accSys:SetPlayerData(thePlayer,"pSpawn",0)
+	exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Spawn Khod Ra Be Civilian Kardid","success")
 end)
 addEvent("Faction",true)
-addEventHandler("Faction",root,function()
-    local thePlayer = client
-    if not isElement(thePlayer) then return end
-    accSys:SetPlayerData(thePlayer,"pSpawn",1)
-    triggerClientEvent(thePlayer,"F1SetSpawn",thePlayer,1)
-    exports["[4L]Notification"]:addNotification(thePlayer,"Spawn shoma be Faction set shod.","success")
+addEventHandler("Faction",getRootElement(),function(thePlayer)
+	accSys:SetPlayerData(thePlayer,"pSpawn",1)
+	exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Spawn Khod Ra Be Faction Kardid","success")
 end)
 
--- Last Location is persisted per account. Death temporarily uses Civilian spawn.
-addEvent("LastLocation",true)
-addEventHandler("LastLocation",root,function()
-    local p = client
-    if not isElement(p) then return end
-    f1SaveLastLocation(p)
-    local id = f1id(p)
-    if id < 1 then return end
-    dbQuery(function(qh,player)
-        if not isElement(player) then dbFree(qh); return end
-        local rows = dbPoll(qh,0) or {}
-        if #rows == 0 then
-            accSys:SetPlayerData(player,"pSpawn",0)
-            triggerClientEvent(player,"F1SetSpawn",player,0)
-            exports["[4L]Notification"]:addNotification(player,"Hanooz Last Locationi baraye hesab shoma sabt نشده؛ Civilian entekhab shod.","error")
-        else
-            accSys:SetPlayerData(player,"pSpawn",3)
-            triggerClientEvent(player,"F1SetSpawn",player,3)
-            exports["[4L]Notification"]:addNotification(player,"Last Location baraye spawn baadi entekhab shod.","success")
-        end
-        dbFree(qh)
-    end,{p},f1db(),"SELECT player_id FROM f1_last_locations WHERE player_id=? LIMIT 1",id)
+local Makets = {}
+local KharidMaket = {}
+
+addCommandHandler("maket",function(thePlayer)
+	local Maketesh = tonumber(accSys:GetPlayerData(thePlayer,"pMaket"))
+	if Maketesh >= 1 then
+		if Makets[thePlayer] ~= nil then
+			destroyElement(Makets[thePlayer])
+			Makets[thePlayer] = nil
+		else
+			if Maketesh == 1 then -- Katana
+				Makets[thePlayer] = createObject(339,0,0,5)
+				setElementDoubleSided(Makets[thePlayer],true)
+				exports["[4L]Attach"]:attachElementToBone(Makets[thePlayer],thePlayer,5,0.1,0.3,-0.2,0,50,270)
+			elseif Maketesh == 2 then -- Sniper
+				Makets[thePlayer] = createObject(358,0,0,5)
+				setElementDoubleSided(Makets[thePlayer],true)
+				exports["[4L]Attach"]:attachElementToBone(Makets[thePlayer],thePlayer,5,0.02,-0.425,0,0,210,250)
+			elseif Maketesh == 3 then -- Minigun
+				Makets[thePlayer] = createObject(362,0,0,5)
+				setElementDoubleSided(Makets[thePlayer],true)
+				exports["[4L]Attach"]:attachElementToBone(Makets[thePlayer],thePlayer,5,0.5,-0.45,-0.2,55,315,180)
+			elseif Maketesh == 4 then -- Money
+				Makets[thePlayer] = createObject(1550,0,0,5)
+				setElementDoubleSided(Makets[thePlayer],true)
+				exports["[4L]Attach"]:attachElementToBone(Makets[thePlayer],thePlayer,5,0.15,-0.25,0,-100,0,0)
+			end
+		end
+	else
+		outputChatBox("#ff0000(Error): Shoma Maket Nadarid!",thePlayer,255,255,255,true)
+	end
 end)
 
--- Legacy /maket command and old VIP maket purchase handlers removed.
+addEvent("Katana",true)
+addEventHandler("Katana",getRootElement(),function(thePlayer)
+	if getPlayerMoney(thePlayer) >= 10000000 then
+		destroyElement(Makets[thePlayer])
+		Makets[thePlayer] = createObject(339,0,0,5)
+		setElementDoubleSided(Makets[thePlayer],true)
+		exports["[4L]Attach"]:attachElementToBone(Makets[thePlayer],thePlayer,5,0.1,0.3,-0.2,0,50,270)
+		KharidMaket[thePlayer] = 1
+		takePlayerMoney(thePlayer,10000000)
+		outputChatBox("#00ff00(Macket): #ffffffShoma Maket #00ff00[Katana] #ffffffKharidid",thePlayer,255,255,255,true)
+	else
+		outputChatBox("#ff0000(Error): Shoma 10,000,000 Pool Nadarid!",thePlayer,255,255,255,true)
+	end
+end)
+
+addEvent("Sniper",true)
+addEventHandler("Sniper",getRootElement(),function(thePlayer)
+	if getPlayerMoney(thePlayer) >= 20000000 then
+		destroyElement(Makets[thePlayer])
+		Makets[thePlayer] = createObject(358,0,0,5)
+		setElementDoubleSided(Makets[thePlayer],true)
+		exports["[4L]Attach"]:attachElementToBone(Makets[thePlayer],thePlayer,5,0.02,-0.425,0,0,210,250)
+		KharidMaket[thePlayer] = 2
+		takePlayerMoney(thePlayer,20000000)
+		outputChatBox("#00ff00(Macket): #ffffffShoma Maket #00ff00[Sniper] #ffffffKharidid",thePlayer,255,255,255,true)
+	else
+		outputChatBox("#ff0000(Error): Shoma 20,000,000 Pool Nadarid!",thePlayer,255,255,255,true)
+	end
+end)
+
+addEvent("Minigun",true)
+addEventHandler("Minigun",getRootElement(),function(thePlayer)
+	if getPlayerMoney(thePlayer) >= 50000000 then
+		destroyElement(Makets[thePlayer])
+		Makets[thePlayer] = createObject(362,0,0,5)
+		setElementDoubleSided(Makets[thePlayer],true)
+		exports["[4L]Attach"]:attachElementToBone(Makets[thePlayer],thePlayer,5,0.5,-0.45,-0.2,55,315,180)
+		KharidMaket[thePlayer] = 3
+		takePlayerMoney(thePlayer,50000000)
+		outputChatBox("#00ff00(Macket): #ffffffShoma Maket #00ff00[Minigun] #ffffffKharidid",thePlayer,255,255,255,true)
+	else
+		outputChatBox("#ff0000(Error): Shoma 50,000,000 Pool Nadarid!",thePlayer,255,255,255,true)
+	end
+end)
+
+addEvent("MoneyMaket",true)
+addEventHandler("MoneyMaket",getRootElement(),function(thePlayer)
+	if getPlayerMoney(thePlayer) >= 90000000 then
+		if Makets[thePlayer] ~= nil then
+			destroyElement(Makets[thePlayer])
+		end
+		Makets[thePlayer] = createObject(1550,0,0,5)
+		setElementDoubleSided(Makets[thePlayer],true)
+		exports["[4L]Attach"]:attachElementToBone(Makets[thePlayer],thePlayer,5,0.15,-0.25,0,-100,0,0)
+		KharidMaket[thePlayer] = 4
+		takePlayerMoney(thePlayer,90000000)
+		outputChatBox("#00ff00(Macket): #ffffffShoma Maket #00ff00[Money] #ffffffKharidid",thePlayer,255,255,255,true)
+	else
+		outputChatBox("#ff0000(Error): Shoma 90,000,000 Pool Nadarid!",thePlayer,255,255,255,true)
+	end
+end)
+
+addEventHandler("onPlayerQuit",getRootElement(),function()
+	if Makets[source] ~= nil then
+		destroyElement(Makets[source])
+	end
+	if KharidMaket[source] ~= nil then
+		accSys:SetPlayerData(source,"pMaket",KharidMaket[source])
+	end
+end)
+
+addEventHandler("onPlayerLoggedIn",getRootElement(),function()
+	setPlayerBlurLevel(source,0)
+end)
+addEventHandler("onResourceStart",getRootElement(),function()
+	for i,allpl in ipairs(getElementsByType("player")) do
+		setPlayerBlurLevel(allpl,0)
+	end
+end)
 
 addEvent("SpeakerMonth",true)
 addEventHandler("SpeakerMonth",getRootElement(),function(thePlayer)
@@ -404,153 +469,4 @@ addEventHandler("SpeakerYear",getRootElement(),function(thePlayer)
 	else
 		outputChatBox("#ff0000(Error): Shoma 5000 Gold Nadarid!",thePlayer,255,255,255,true)
 	end
-end)
--- F1 reward and referral database (referral code = accounts.pID).
-local F1RewardConfig = {
- {level=15,money=300000,gold=350},
- {level=20,money=350000,gold=400},
- {level=25,money=1000000,gold=1000},
- {level=30,money=1200000,gold=1200},
- {level=35,money=1500000,gold=1500},
- {level=40,money=2000000,gold=2000},
- {level=45,money=2500000,gold=2500},
- {level=50,money=3000000,gold=3000},
- {level=55,money=3200000,gold=3500}
-}
-f1db = function() return accSys:getMySQLC() end
-f1id = function(p) return tonumber(accSys:GetPlayerData(p,"pID")) or 0 end
-addEventHandler("onResourceStart",resourceRoot,function()
- dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_level_reward_claims (player_id INT NOT NULL,reward_level INT NOT NULL,claimed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(player_id,reward_level)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
- dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_referrals (referred_id INT NOT NULL,referrer_id INT NOT NULL,created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(referred_id),KEY(referrer_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
- dbExec(f1db(),"CREATE TABLE IF NOT EXISTS f1_last_locations (player_id INT NOT NULL PRIMARY KEY,x DOUBLE NOT NULL,y DOUBLE NOT NULL,z DOUBLE NOT NULL,interior INT NOT NULL DEFAULT 0,dimension INT NOT NULL DEFAULT 0,rotation FLOAT NOT NULL DEFAULT 0,updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
-end)
-
-f1SaveLastLocation = function(p)
-    if not isElement(p) or getElementData(p,"loggedIn") ~= true then return end
-    local id = f1id(p)
-    if id < 1 or isPedDead(p) then return end
-    local x,y,z = getElementPosition(p)
-    local _,_,rz = getElementRotation(p)
-    dbExec(f1db(),"INSERT INTO f1_last_locations (player_id,x,y,z,interior,dimension,rotation) VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE x=VALUES(x),y=VALUES(y),z=VALUES(z),interior=VALUES(interior),dimension=VALUES(dimension),rotation=VALUES(rotation)",id,x,y,z,getElementInterior(p),getElementDimension(p),rz)
-end
-
-f1ApplyLastLocation = function(p)
-    if not isElement(p) or getElementData(p,"loggedIn") ~= true or isPedDead(p) then return end
-    local id = f1id(p)
-    if id < 1 then return end
-    dbQuery(function(qh,player)
-        if not isElement(player) then dbFree(qh); return end
-        local rows = dbPoll(qh,0) or {}
-        local row = rows[1]
-        if row and tonumber(accSys:GetPlayerData(player,"pSpawn")) == 3 then
-            setElementInterior(player,tonumber(row.interior) or 0)
-            setElementDimension(player,tonumber(row.dimension) or 0)
-            setElementPosition(player,tonumber(row.x),tonumber(row.y),tonumber(row.z))
-            setPedRotation(player,tonumber(row.rotation) or 0)
-        end
-        dbFree(qh)
-    end,{p},f1db(),"SELECT x,y,z,interior,dimension,rotation FROM f1_last_locations WHERE player_id=? LIMIT 1",id)
-end
-
-addEventHandler("onPlayerQuit",root,function() f1SaveLastLocation(source) end)
-addEventHandler("onElementDataChange",root,function(key,oldValue)
-    if getElementType(source) ~= "player" or key ~= "loggedIn" then return end
-    if getElementData(source,"loggedIn") ~= true then return end
-    local p = source
-    setTimer(function() f1ApplyLastLocation(p) end,1800,1)
-end)
-addEventHandler("onResourceStart",resourceRoot,function()
-    for _,p in ipairs(getElementsByType("player")) do
-        if getElementData(p,"loggedIn") == true then
-            setTimer(function() f1ApplyLastLocation(p) end,1800,1)
-        end
-    end
-end)
-addEventHandler("onPlayerWasted",root,function()
-    local p = source
-    local selected = tonumber(accSys:GetPlayerData(p,"pSpawn")) or 0
-    setElementData(p,"f1SavedSpawnChoice",selected,false)
-    accSys:SetPlayerData(p,"pSpawn",0)
-end)
-addEventHandler("onPlayerSpawn",root,function()
-    local p = source
-    local selected = getElementData(p,"f1SavedSpawnChoice")
-    if selected ~= false and selected ~= nil then
-        setElementData(p,"f1SavedSpawnChoice",false,false)
-        setTimer(function()
-            if isElement(p) and getElementData(p,"loggedIn") == true then
-                accSys:SetPlayerData(p,"pSpawn",tonumber(selected) or 0)
-            end
-        end,1200,1)
-    else
-        -- Apply saved location after the spawn manager finishes its initial spawn.
-        setTimer(function()
-            if isElement(p) then f1ApplyLastLocation(p) end
-        end,1800,1)
-    end
-end)
-
-local function f1SendRewards(p)
- if not isElement(p) then return end
- local id=f1id(p); local level=tonumber(accSys:GetPlayerData(p,"pLevel")) or 1
- dbQuery(function(qh,player,current)
-  if not isElement(player) then dbFree(qh); return end
-  local found=dbPoll(qh,0) or {}; local claimed={}
-  for _,r in ipairs(found) do claimed[tonumber(r.reward_level)]=true end
-  local rows={}
-  for _,r in ipairs(F1RewardConfig) do rows[#rows+1]={level=r.level,money=r.money,gold=r.gold,claimed=claimed[r.level] or false} end
-  triggerClientEvent(player,"F1:receiveRewards",resourceRoot,current,rows); dbFree(qh)
- end,{p,level},f1db(),"SELECT reward_level FROM f1_level_reward_claims WHERE player_id=?",id)
-end
-addEvent("F1:requestRewards",true)
-addEventHandler("F1:requestRewards",root,function() if client and isElement(client) then f1SendRewards(client) end end)
-addEvent("F1:claimReward",true)
-addEventHandler("F1:claimReward",root,function(wanted)
- local p=client; if not isElement(p) then return end
- local reward; for _,r in ipairs(F1RewardConfig) do if r.level==tonumber(wanted) then reward=r break end end
- if not reward then return end
- local id=f1id(p); local level=tonumber(accSys:GetPlayerData(p,"pLevel")) or 1
- if level<reward.level then return end
- dbQuery(function(qh,player,r,pid)
-  if not isElement(player) then dbFree(qh); return end
-  local rows=dbPoll(qh,0) or {}
-  if #rows>0 then exports["[4L]Notification"]:addNotification(player,"In reward ghablan daryaft shode ast.","error")
-  else
-   local ok=dbExec(f1db(),"INSERT IGNORE INTO f1_level_reward_claims (player_id,reward_level) VALUES (?,?)",pid,r.level)
-   if ok then
-    accSys:SetPlayerData(player,"pMoney",(tonumber(accSys:GetPlayerData(player,"pMoney")) or 0)+r.money)
-    accSys:SetPlayerData(player,"pGold",(tonumber(accSys:GetPlayerData(player,"pGold")) or 0)+r.gold)
-    exports["[4L]Notification"]:addNotification(player,"Level reward received: $"..r.money.." + "..r.gold.." Gold","success")
-   end
-  end
-  f1SendRewards(player); dbFree(qh)
- end,{p,reward,id},f1db(),"SELECT reward_level FROM f1_level_reward_claims WHERE player_id=? AND reward_level=?",id,reward.level)
-end)
-addEvent("F1:requestReferrals",true)
-addEventHandler("F1:requestReferrals",root,function()
- local p=client; if not isElement(p) then return end
- dbQuery(function(qh,player)
-  if not isElement(player) then dbFree(qh); return end
-  local rows=dbPoll(qh,0) or {}; local out={}
-  for _,r in ipairs(rows) do out[#out+1]={id=tonumber(r.pID),name=tostring(r.pName or "Unknown"),level=tonumber(r.pLevel) or 1} end
-  triggerClientEvent(player,"F1:receiveReferrals",resourceRoot,out); dbFree(qh)
- end,{p},f1db(),"SELECT a.pID,a.pName,a.pLevel FROM f1_referrals f INNER JOIN accounts a ON a.pID=f.referred_id WHERE f.referrer_id=? ORDER BY f.created_at DESC",f1id(p))
-end)
-addCommandHandler("ref",function(p,_,idText)
- if not isElement(p) or getElementData(p,"loggedIn")~=true then return end
- local ref=tonumber(idText); local own=f1id(p)
- if not ref or ref<1 or ref==own then exports["[4L]Notification"]:addNotification(p,"Usage: /ref [Player ID] - self referral is not allowed","error"); return end
- dbQuery(function(qh,player,refID,ownID)
-  if not isElement(player) then dbFree(qh); return end
-  local exists=dbPoll(qh,0) or {}
-  if #exists==0 then exports["[4L]Notification"]:addNotification(player,"Referral ID not found.","error"); dbFree(qh); return end
-  dbQuery(function(ch,p2,rid,oid)
-   if not isElement(p2) then dbFree(ch); return end
-   local linked=dbPoll(ch,0) or {}
-   if #linked>0 then exports["[4L]Notification"]:addNotification(p2,"You have already linked a referral ID.","error")
-   else dbExec(f1db(),"INSERT IGNORE INTO f1_referrals (referred_id,referrer_id) VALUES (?,?)",oid,rid); exports["[4L]Notification"]:addNotification(p2,"Referral linked successfully.","success") end
-   dbFree(ch)
-  end,{player,refID,ownID},f1db(),"SELECT referred_id FROM f1_referrals WHERE referred_id=?",ownID)
-  dbFree(qh)
- end,{p,ref,own},f1db(),"SELECT pID FROM accounts WHERE pID=? LIMIT 1",ref)
 end)

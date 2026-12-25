@@ -1,0 +1,388 @@
+local accSys = exports["[4L]Accounts"]
+local goldSys = exports["[4L]Gold-System"]
+local attachSys = exports["[4L]Attach"]
+local notify = exports["[4L]Notification"]
+
+-- The Biz resource handles all entrance/exit teleport markers.
+local SHOP = { x=207.1016, y=-127.6844, z=1003.5078, int=3, dim=0 }
+local BOT = { x=207.1016, y=-127.6844, z=1003.5078, int=3, dim=0 }
+
+-- Every accessory is attached to the same back bone as the Sniper.
+-- Offsets are individually adjusted for each model so the props sit on the back.
+-- =========================================================
+-- ACCESSORY ATTACH SETTINGS - edit values in this section only
+--
+-- bone: 3 = upper back, 2 = pelvis/waist. Change only if needed.
+-- pos:  x = left/right, y = forward/back, z = up/down.
+-- rot:  rx/ry/rz = rotation in degrees.
+-- scale: object size.
+-- Each entry inside parts = one attached object (Katana uses two).
+-- =========================================================
+local items = {
+    m4 = {
+        name="M4", price=15000,
+        parts={
+            { model=356, bone=1, scale=0.9, pos={0.02,-0.20,0.015}, rot={0,90,90} }
+        }
+    },
+    ak47 = {
+        name="AK47", price=17000,
+        parts={
+            { model=355, bone=3, scale=1.0, pos={0.015,-0.20,0.005}, rot={0,90,90} }
+        }
+    },
+    katana = {
+        name="Katana", price=20000,
+        parts={
+            { model=339, bone=3, scale=0.92, pos={0.115,-0.205,0.145}, rot={0,90,66} },
+            { model=339, bone=3, scale=0.92, pos={-0.115,-0.205,0.145}, rot={0,90,114} }
+        }
+    },
+    sniper = {
+        name="Sniper", price=30000,
+        parts={
+            { model=358, bone=3, scale=1.0, pos={0.02,-0.20,0}, rot={0,90,90} }
+        }
+    },
+    money = {
+        name="Money", price=10000,
+        parts={
+            { model=1550, bone=2, scale=0.68, pos={0,-0.155,-0.105}, rot={0,0,0} }
+        }
+    },
+    deagle = {
+        name="Deagle", price=5000,
+        parts={
+            { model=348, bone=2, scale=0.9, pos={0.075,-0.105,-0.075}, rot={0,90,90} }
+        }
+    }
+}
+local order = {"m4","ak47","katana","sniper","money","deagle"}
+local owned, attached, mode, nearNPC = {}, {}, {}, {}
+
+local function chat(player, text, r, g, b)
+    outputChatBox("#55c8ff[Maket] #ffffff"..text, player, r or 255, g or 255, b or 255, true)
+end
+
+local function playerID(player)
+    return tonumber(accSys:GetPlayerData(player, "pID"))
+end
+
+local function db()
+    return accSys:getMySQLC()
+end
+
+local function validPlayer(player)
+    return isElement(player) and getElementType(player)=="player"
+        and getElementData(player,"loggedIn")==true and playerID(player)
+end
+
+local function destroyAttachments(player, key)
+    if not attached[player] then return end
+    if key then
+        for _, object in ipairs(attached[player][key] or {}) do
+            if isElement(object) then destroyElement(object) end
+        end
+        attached[player][key] = nil
+    else
+        for _, objects in pairs(attached[player]) do
+            for _, object in ipairs(objects) do
+                if isElement(object) then destroyElement(object) end
+            end
+        end
+        attached[player] = nil
+    end
+end
+
+local function applyItem(player, key)
+    local data = items[key]
+    if not data then return end
+    attached[player] = attached[player] or {}
+    destroyAttachments(player, key)
+    attached[player][key] = {}
+
+    for _, part in ipairs(data.parts or {}) do
+        local object = createObject(part.model, 0, 0, 0)
+        if object then
+            setElementDoubleSided(object, true)
+            setElementCollisionsEnabled(object, false)
+            setObjectScale(object, part.scale or 1)
+            setElementInterior(object, getElementInterior(player))
+            setElementDimension(object, getElementDimension(player))
+            local p, r = part.pos, part.rot
+            local ok = attachSys:attachElementToBone(
+                object, player, part.bone,
+                p[1],p[2],p[3],r[1],r[2],r[3]
+            )
+            if not ok then
+                destroyElement(object)
+            else
+                table.insert(attached[player][key], object)
+            end
+        end
+    end
+    setElementData(player, "maket:active:"..key, true, true)
+end
+
+local function disableItem(player, key)
+    destroyAttachments(player, key)
+    setElementData(player, "maket:active:"..key, false, true)
+end
+
+local function loadPlayer(player)
+    if not validPlayer(player) then return false end
+    local connection = db()
+    if not connection then
+        chat(player, "Database connection vojood nadarad. Resource Accounts ra check konid.", 255, 90, 90)
+        return false
+    end
+
+    local q = dbQuery(connection, "SELECT item_key, enabled FROM player_makets WHERE player_id = ?", playerID(player))
+    local result = q and dbPoll(q, 5000) or false
+    if result == false then
+        chat(player, "Jadval player_makets peyda nashod ya query khata dad. SQL 004 ra Import konid.", 255, 90, 90)
+        result = {}
+    end
+
+    owned[player] = {}
+    if type(result) == "table" then
+        for _, row in ipairs(result) do
+            if items[row.item_key] then
+                owned[player][row.item_key] = tonumber(row.enabled)==1
+            end
+        end
+    end
+
+    destroyAttachments(player)
+    for _, key in ipairs(order) do
+        if owned[player][key] then applyItem(player, key) end
+    end
+    triggerClientEvent(player, "maket:owned", resourceRoot, owned[player])
+    return true
+end
+
+local function saveEnabled(player, key, enabled)
+    dbExec(db(), "UPDATE player_makets SET enabled = ? WHERE player_id = ? AND item_key = ?",
+        enabled and 1 or 0, playerID(player), key)
+end
+
+local function openShop(player, screenMode)
+    if not validPlayer(player) then return end
+    mode[player] = screenMode
+    triggerClientEvent(player, "maket:open", resourceRoot, screenMode, items, owned[player] or {})
+end
+
+local function closeShop(player)
+    if mode[player] then
+        mode[player] = nil
+        triggerClientEvent(player, "maket:close", resourceRoot)
+    end
+end
+
+-- NPC interaction zone. No shop marker/elevator is created here.
+local npc = createPed(254, BOT.x, BOT.y, BOT.z, 180)
+setElementInterior(npc, BOT.int)
+setElementDimension(npc, BOT.dim)
+-- Keep the NPC idle through a looping crossed-arms guard animation. Do not freeze it: freezing can stop ped animation updates.
+setPedAnimation(npc, "COP_AMBIENT", "Coplook_loop", -1, true, false, false, false, 250, true)
+setTimer(function()
+    if isElement(npc) then
+        setPedAnimation(npc, "COP_AMBIENT", "Coplook_loop", -1, true, false, false, false, 250, true)
+    end
+end, 1000, 1)
+-- COP_AMBIENT/Coplook_loop: crossed-arms guard idle.
+
+local npcZone = createColSphere(BOT.x, BOT.y, BOT.z, 2.4)
+setElementInterior(npcZone, BOT.int)
+setElementDimension(npcZone, BOT.dim)
+
+-- Safe Zone for the complete Maket Shop room.
+-- Players inside this area cannot damage anyone or fire weapons.
+-- The shop NPC is always protected from damage, including damage from outside.
+local safeZone = createColSphere(BOT.x, BOT.y, BOT.z, 18)
+setElementInterior(safeZone, BOT.int)
+setElementDimension(safeZone, BOT.dim)
+local safePlayers = {}
+
+local function setShopSafeState(player, state)
+    if not isElement(player) or getElementType(player) ~= "player" then return end
+    safePlayers[player] = state and true or nil
+    if state then
+        setPedWeaponSlot(player, 0)
+    end
+    triggerClientEvent(player, "maket:safezone", resourceRoot, state == true)
+end
+
+addEventHandler("onColShapeHit", safeZone, function(element, matchingDimension)
+    if matchingDimension and isElement(element) and getElementType(element) == "player" then
+        setShopSafeState(element, true)
+    end
+end)
+
+addEventHandler("onColShapeLeave", safeZone, function(element)
+    if isElement(element) and getElementType(element) == "player" then
+        setShopSafeState(element, false)
+    end
+end)
+
+-- Permanent NPC god mode: cancel every damage event before health is reduced.
+-- Do not call setPedDamageProof/setElementProofs here: these functions are
+-- unavailable in some server builds and would stop this resource from loading.
+addEventHandler("onPedDamage", npc, function()
+    cancelEvent()
+end)
+
+-- Safe-zone damage protection for players.
+addEventHandler("onPlayerDamage", root, function(attacker)
+    if safePlayers[source] or (isElement(attacker) and getElementType(attacker) == "player" and safePlayers[attacker]) then
+        cancelEvent()
+    end
+end)
+
+-- Server-side weapon lock: players inside the shop cannot equip or fire weapons.
+addEventHandler("onPlayerWeaponSwitch", root, function()
+    if safePlayers[source] then
+        cancelEvent()
+        setPedWeaponSlot(source, 0)
+    end
+end)
+
+addEventHandler("onPlayerWeaponFire", root, function()
+    if safePlayers[source] then
+        cancelEvent()
+        setPedWeaponSlot(source, 0)
+    end
+end)
+
+-- Cover players who are already inside when the resource starts.
+addEventHandler("onResourceStart", resourceRoot, function()
+    for _, player in ipairs(getElementsWithinColShape(safeZone, "player")) do
+        setShopSafeState(player, true)
+    end
+end)
+
+addEventHandler("onColShapeHit", npcZone, function(hit, matchingDimension)
+    if not matchingDimension or not isElement(hit) or getElementType(hit) ~= "player" then return end
+    if getElementInterior(hit) ~= BOT.int or getElementDimension(hit) ~= BOT.dim then return end
+    nearNPC[hit] = true
+    notify:addNotification(hit, "Baraye kharid az dokmeye E estefade konid.", "info")
+    triggerClientEvent(hit, "maket:nearby", resourceRoot, true)
+end)
+
+addEventHandler("onColShapeLeave", npcZone, function(hit)
+    if not isElement(hit) or getElementType(hit) ~= "player" then return end
+    nearNPC[hit] = nil
+    triggerClientEvent(hit, "maket:nearby", resourceRoot, false)
+    closeShop(hit)
+end)
+
+addEvent("maket:requestOpen", true)
+addEventHandler("maket:requestOpen", resourceRoot, function()
+    local player = client
+    if not validPlayer(player) or not nearNPC[player] then return end
+    if getElementInterior(player) ~= SHOP.int or getElementDimension(player) ~= SHOP.dim then return end
+    local x,y,z = getElementPosition(player)
+    if getDistanceBetweenPoints3D(x,y,z,BOT.x,BOT.y,BOT.z) > 3.2 then return end
+    if not loadPlayer(player) then return end
+    openShop(player, "shop")
+end)
+
+addCommandHandler("bag", function(player)
+    if not validPlayer(player) then
+        chat(player, "Baraye estefade az /bag bayad login bashid.", 255, 90, 90)
+        return
+    end
+    if not loadPlayer(player) then return end
+    if not owned[player] or next(owned[player]) == nil then
+        notify:addNotification(player, "Shoma BAG nadarid.", "warning")
+        return
+    end
+    openShop(player, "bag")
+end)
+
+addEvent("maket:buy", true)
+addEventHandler("maket:buy", resourceRoot, function(key)
+    local player = client
+    if not validPlayer(player) or mode[player]~="shop" or not nearNPC[player] or not items[key] then return end
+    if getElementInterior(player) ~= SHOP.int or getElementDimension(player) ~= SHOP.dim then return end
+    local px,py,pz = getElementPosition(player)
+    if getDistanceBetweenPoints3D(px,py,pz,BOT.x,BOT.y,BOT.z) > 3.2 then return end
+
+    owned[player] = owned[player] or {}
+    if owned[player][key] ~= nil then
+        chat(player, "In maket ra ghablan kharidari kardeid.", 255, 190, 60)
+        return
+    end
+
+    local price = items[key].price
+    if (tonumber(goldSys:getPlayerGold(player)) or 0) < price then
+        chat(player, "Gold-e shoma kafi nist.", 255, 90, 90)
+        return
+    end
+
+    local ok = dbExec(db(), "INSERT IGNORE INTO player_makets (player_id,item_key,enabled) VALUES (?,?,0)",
+        playerID(player), key)
+    if not ok then
+        chat(player, "Kharid anjam nashod. Database ra check konid.", 255, 90, 90)
+        return
+    end
+
+    goldSys:takePlayerGold(player, price)
+    owned[player][key] = false
+    chat(player, items[key].name.." ba movafaghiat kharidari shod.", 100, 255, 120)
+    triggerClientEvent(player, "maket:owned", resourceRoot, owned[player])
+end)
+
+addEvent("maket:toggle", true)
+addEventHandler("maket:toggle", resourceRoot, function(key)
+    local player = client
+    if not validPlayer(player) or mode[player]~="bag" or not items[key] then return end
+    owned[player] = owned[player] or {}
+    if owned[player][key] == nil then return end
+
+    if owned[player][key] then
+        saveEnabled(player,key,false)
+        owned[player][key]=false
+        disableItem(player,key)
+        chat(player,items[key].name.." OFF shod.")
+    else
+        saveEnabled(player,key,true)
+        owned[player][key]=true
+        applyItem(player,key)
+        chat(player,items[key].name.." ON shod.")
+    end
+    triggerClientEvent(player,"maket:owned",resourceRoot,owned[player])
+end)
+
+-- Keep accessory objects in the same interior/dimension as their owner.
+local function refreshPlayerAttachments(player)
+    if not owned[player] then return end
+    for _, key in ipairs(order) do
+        if owned[player][key] then
+            applyItem(player, key)
+        end
+    end
+end
+
+addEventHandler("onElementInteriorChange", root, function()
+    if getElementType(source) ~= "player" then return end
+    refreshPlayerAttachments(source)
+    if mode[source] and getElementInterior(source) ~= SHOP.int then
+        closeShop(source)
+    end
+end)
+
+addEventHandler("onElementDimensionChange", root, function()
+    if getElementType(source) == "player" then
+        refreshPlayerAttachments(source)
+    end
+end)
+
+addEventHandler("onPlayerLoggedIn", root, function()
+    setTimer(loadPlayer, 1500, 1, source)
+end)
+
+addEventHandler("onPlayerQuit", root, function()
+    destroyAttachments(source)
+    owned[source], mode[source], nearNPC[source], safePlayers[source] = nil, nil, nil, nil
+end)
