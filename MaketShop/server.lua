@@ -78,9 +78,18 @@ local function disableItem(player, key)
 end
 
 local function loadPlayer(player)
-    if not validPlayer(player) then return end
-    local q = dbQuery(db(), "SELECT item_key, enabled FROM player_makets WHERE player_id = ?", playerID(player))
-    local rows = dbPoll(q, 5000)
+    if not validPlayer(player) then return false end
+    local connection = db()
+    if not connection then
+        chat(player, "Database connection vojood nadarad. Resource Accounts ra check konid.", 255, 90, 90)
+        return false
+    end
+    local q = dbQuery(connection, "SELECT item_key, enabled FROM player_makets WHERE player_id = ?", playerID(player))
+    local rows = q and dbPoll(q, 5000) or false
+    if rows == false then
+        chat(player, "Jadval player_makets peyda nashod ya query khata dad. SQL 004 ra Import konid.", 255, 90, 90)
+        rows = {}
+    end
     owned[player] = {}
     if type(rows) == "table" then
         for _, row in ipairs(rows) do
@@ -92,6 +101,7 @@ local function loadPlayer(player)
         if owned[player][key] then applyItem(player, key) end
     end
     triggerClientEvent(player, "maket:owned", resourceRoot, owned[player])
+    return true
 end
 
 local function saveEnabled(player, key, enabled)
@@ -105,10 +115,16 @@ local function openShop(player, screenMode)
 end
 
 local function teleport(player, destination)
-    setElementInterior(player, destination.int)
-    setElementDimension(player, destination.dim)
-    setElementPosition(player, destination.x, destination.y, destination.z)
-    setElementRotation(player, 0,0,180)
+    if not isElement(player) or getElementType(player) ~= "player" then return end
+    fadeCamera(player, false, 0.25)
+    setTimer(function(p, dest)
+        if not isElement(p) then return end
+        setElementInterior(p, dest.int)
+        setElementDimension(p, dest.dim)
+        setElementPosition(p, dest.x, dest.y, dest.z)
+        setElementRotation(p, 0, 0, 180)
+        setTimer(function(pp) if isElement(pp) then fadeCamera(pp, true, 0.25) end end, 250, 1, p)
+    end, 250, 1, player, destination)
 end
 
 local outsideMarker = createMarker(OUT.x,OUT.y,OUT.z-1,"cylinder",1.5,40,170,255,140)
@@ -130,16 +146,18 @@ setElementFrozen(bot,true)
 setPedAnimation(bot,"COP_AMBIENT","Coplook_loop", -1, true, false, false, false)
 
 addEventHandler("onMarkerHit", outsideMarker, function(hit, matching)
-    if matching and getElementType(hit)=="player" then
+    if matching and isElement(hit) and getElementType(hit)=="player" and not isPedInVehicle(hit) then
         teleport(hit, INSIDE)
-        chat(hit,"Be Maket Shop khosh amadid. Be marker-e jelooye bot beravid.")
+        chat(hit,"Elevator: be Maket Shop vared shodid. Baraye bazgasht az marker-e khorooj estefade konid.")
     end
 end)
 
 addEventHandler("onMarkerHit", exitMarker, function(hit, matching)
-    if matching and getElementType(hit)=="player" then
-        teleport(hit, OUT)
+    if matching and isElement(hit) and getElementType(hit)=="player" and not isPedInVehicle(hit) then
         if mode[hit] then triggerClientEvent(hit,"maket:close",resourceRoot) end
+        mode[hit] = nil
+        teleport(hit, OUT)
+        chat(hit,"Az Maket Shop kharej shodid.")
     end
 end)
 
@@ -151,9 +169,12 @@ addEventHandler("onMarkerHit", shopMarker, function(hit, matching)
 end)
 
 addCommandHandler("bag", function(player)
-    if not validPlayer(player) then return end
+    if not validPlayer(player) then
+        chat(player, "Baraye estefade az /bag bayad login bashid.", 255, 90, 90)
+        return
+    end
     loadPlayer(player)
-    openShop(player,"bag")
+    openShop(player, "bag")
 end)
 
 addEvent("maket:buy", true)
