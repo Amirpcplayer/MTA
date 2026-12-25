@@ -2,9 +2,46 @@ local visible, screenMode, itemData, owned = false, "shop", {}, {}
 local sx, sy = guiGetScreenSize()
 local rows = {"m4","ak47","katana","sniper","money","deagle"}
 local names = {m4="M4",ak47="AK47",katana="Katana",sniper="Sniper",money="Money",deagle="Deagle"}
-local prices = {m4="15,000 Gold",ak47="17,000 Gold",katana="20,000 Gold",sniper="30,000 Gold",money="10,000 Gold",deagle="5,000 Gold"}
-local rowRects = {}
-local hiddenPlayers = {}
+local rowRects, buyRects = {}, {}
+local closeRect, selectedKey = nil, nil
+local hiddenPlayers, previewObjects = {}, {}
+local nearNPC = false
+
+local function clearPreview()
+    for _, object in ipairs(previewObjects) do
+        if isElement(object) then
+            exports["[4L]Attach"]:detachElementFromBone(object)
+            destroyElement(object)
+        end
+    end
+    previewObjects = {}
+end
+
+local function createPreview(key)
+    clearPreview()
+    local data = itemData[key]
+    if not data then return end
+
+    for i, model in ipairs(data.models or {}) do
+        local object = createObject(model, 0, 0, 0)
+        if object then
+            setElementCollisionsEnabled(object, false)
+            setElementDoubleSided(object, true)
+            setElementInterior(object, getElementInterior(localPlayer))
+            setElementDimension(object, getElementDimension(localPlayer))
+            local o = data.offsets[i]
+            local ok = exports["[4L]Attach"]:attachElementToBone(
+                object, localPlayer, data.bones[i],
+                o[1],o[2],o[3],o[4],o[5],o[6]
+            )
+            if ok then
+                table.insert(previewObjects, object)
+            else
+                destroyElement(object)
+            end
+        end
+    end
+end
 
 local function restoreHud()
     for player, alpha in pairs(hiddenPlayers) do
@@ -16,21 +53,50 @@ local function restoreHud()
         setPlayerHudComponentVisible(component, true)
     end
     setCameraTarget(localPlayer)
-    setElementFrozen(localPlayer,false)
+    setElementFrozen(localPlayer, false)
     showCursor(false)
 end
 
 local function closePanel()
-    visible=false
+    visible = false
+    clearPreview()
     restoreHud()
 end
 
-addEvent("maket:open",true)
-addEventHandler("maket:open",resourceRoot,function(mode,data,ownedData)
-    screenMode=mode
-    itemData=data or {}
-    owned=ownedData or {}
-    visible=true
+local function openWithE()
+    if nearNPC and not visible then
+        triggerServerEvent("maket:requestOpen", resourceRoot)
+    end
+end
+
+addEvent("maket:nearby", true)
+addEventHandler("maket:nearby", resourceRoot, function(state)
+    nearNPC = state == true
+    if nearNPC then
+        bindKey("e", "down", openWithE)
+    else
+        unbindKey("e", "down", openWithE)
+    end
+end)
+
+addEvent("maket:open", true)
+addEventHandler("maket:open", resourceRoot, function(mode, data, ownedData)
+    screenMode = mode
+    itemData = data or {}
+    owned = ownedData or {}
+    visible = true
+    selectedKey = nil
+
+    if screenMode == "shop" then
+        for _, key in ipairs(rows) do
+            if owned[key] == nil then selectedKey = key break end
+        end
+        if not selectedKey then selectedKey = rows[1] end
+        createPreview(selectedKey)
+    else
+        clearPreview()
+    end
+
     hiddenPlayers = {}
     for _, player in ipairs(getElementsByType("player", root, true)) do
         if player ~= localPlayer then
@@ -38,92 +104,123 @@ addEventHandler("maket:open",resourceRoot,function(mode,data,ownedData)
             setElementAlpha(player, 0)
         end
     end
-    setElementFrozen(localPlayer,true)
-    local x,y,z=getElementPosition(localPlayer)
-    setCameraMatrix(x+3.2,y-3.8,z+1.35,x,y,z+0.9)
+
+    setElementFrozen(localPlayer, true)
+    local x,y,z = getElementPosition(localPlayer)
+    setCameraMatrix(x+3.2, y-3.8, z+1.35, x, y, z+0.9)
     showChat(false)
     for _, component in ipairs({"all","radar","ammo","weapon","health","armour","breath","clock","money","area_name","vehicle_name","radio","wanted"}) do
-        setPlayerHudComponentVisible(component,false)
+        setPlayerHudComponentVisible(component, false)
     end
     showCursor(true)
 end)
 
-addEvent("maket:owned",true)
-addEventHandler("maket:owned",resourceRoot,function(data) owned=data or {} end)
-addEvent("maket:close",true)
-addEventHandler("maket:close",resourceRoot,closePanel)
+addEvent("maket:owned", true)
+addEventHandler("maket:owned", resourceRoot, function(data)
+    owned = data or {}
+end)
 
-local closeRect = nil
+addEvent("maket:close", true)
+addEventHandler("maket:close", resourceRoot, closePanel)
 
-addEventHandler("onClientRender",root,function()
+addEventHandler("onClientRender", root, function()
     if not visible then return end
-    local bagRows = {}
-    if screenMode == "bag" then
-        for _, key in ipairs(rows) do if owned[key] ~= nil then table.insert(bagRows,key) end end
-    else
-        for _, key in ipairs(rows) do table.insert(bagRows,key) end
-    end
 
-    local w,h,x,y
-    if screenMode=="bag" then
-        w=math.min(430,sx*0.36)
-        h=math.max(150,104+(#bagRows*58))
-        x,y=(sx-w)/2,(sy-h)/2
-    else
-        w,h=sx*0.29,sy*0.68
-        x,y=sx*0.68,sy*0.16
-    end
-
-    dxDrawRectangle(x,y,w,h,tocolor(12,16,24,242))
-    dxDrawRectangle(x,y,w,52,tocolor(25,34,48,250))
-    dxDrawText(screenMode=="shop" and "MAKET SHOP" or "MY BAG",
-        x+18,y+5,x+w-62,y+47,tocolor(255,255,255),1.15,"default-bold","left","center")
-    closeRect={x=x+w-43,y=y+9,w=32,h=32}
-    dxDrawRectangle(closeRect.x,closeRect.y,closeRect.w,closeRect.h,tocolor(190,55,65,235))
-    dxDrawText("X",closeRect.x,closeRect.y,closeRect.x+closeRect.w,closeRect.y+closeRect.h,
-        tocolor(255,255,255),1.1,"default-bold","center","center")
-    dxDrawText(screenMode=="bag" and "Purchased accessories only" or "Click an item to purchase",
-        x+18,y+55,x+w-18,y+82,tocolor(170,190,210),0.82,"default","left","center")
-
-    rowRects={}
-    if #bagRows==0 then
-        dxDrawText("Hich bagi kharidari nakardeid.",x+18,y+91,x+w-18,y+h-18,
-            tocolor(220,225,235),0.95,"default-bold","center","center")
-    else
-        local rowH=screenMode=="bag" and 48 or ((h-155)/6-5)
-        local gap=screenMode=="bag" and 7 or 5
-        for i,key in ipairs(bagRows) do
-            local ry=y+(screenMode=="bag" and 88 or 95)+(i-1)*(rowH+gap)
-            dxDrawRectangle(x+12,ry,w-24,rowH,tocolor(35,43,56,238))
-            local ownedItem=owned[key]~=nil
-            local status=screenMode=="shop" and (ownedItem and "KHARIDARI SHODE" or prices[key]) or (owned[key] and "ON" or "OFF")
-            dxDrawText(names[key],x+25,ry,x+w*0.52,ry+rowH,
-                tocolor(255,255,255),0.95,"default-bold","left","center")
-            dxDrawText(status,x+w*0.52,ry,x+w-25,ry+rowH,
-                ownedItem and tocolor(90,220,140) or tocolor(255,205,90),
-                0.88,"default-bold","right","center")
-            rowRects[#rowRects+1]={x=x+12,y=ry,w=w-24,h=rowH,key=key}
+    local visibleRows = {}
+    for _, key in ipairs(rows) do
+        if screenMode == "shop" or owned[key] ~= nil then
+            table.insert(visibleRows, key)
         end
+    end
+
+    local w = screenMode == "shop" and math.min(500, sx*0.43) or math.min(430, sx*0.37)
+    local rowH = screenMode == "shop" and 48 or 46
+    local h = 88 + (#visibleRows * (rowH + 7)) + 12
+    local x = sx - w - 34
+    local y = (sy - h) / 2
+
+    dxDrawRectangle(x, y, w, h, tocolor(12,16,24,242))
+    dxDrawRectangle(x, y, w, 52, tocolor(25,34,48,250))
+    dxDrawText(screenMode == "shop" and "MAKET SHOP" or "MY BAG",
+        x+18, y+5, x+w-62, y+47, tocolor(255,255,255), 1.12, "default-bold", "left", "center")
+
+    closeRect = {x=x+w-43, y=y+9, w=32, h=32}
+    dxDrawRectangle(closeRect.x, closeRect.y, closeRect.w, closeRect.h, tocolor(190,55,65,235))
+    dxDrawText("X", closeRect.x, closeRect.y, closeRect.x+closeRect.w, closeRect.y+closeRect.h,
+        tocolor(255,255,255), 1.05, "default-bold", "center", "center")
+
+    local subtitle = screenMode == "shop"
+        and "Select an item to preview it, then press BUY."
+        or "Click an accessory to turn it ON or OFF."
+    dxDrawText(subtitle, x+18, y+55, x+w-18, y+82,
+        tocolor(170,190,210), 0.78, "default", "left", "center")
+
+    rowRects, buyRects = {}, {}
+    for i, key in ipairs(visibleRows) do
+        local ry = y + 88 + (i-1)*(rowH+7)
+        local selected = screenMode == "shop" and selectedKey == key
+        dxDrawRectangle(x+12, ry, w-24, rowH,
+            selected and tocolor(52,76,103,245) or tocolor(35,43,56,238))
+
+        dxDrawText(names[key], x+24, ry, x+125, ry+rowH,
+            tocolor(255,255,255), 0.9, "default-bold", "left", "center")
+
+        if screenMode == "shop" then
+            dxDrawText(string.format("%s Gold", string.format("%,d", itemData[key].price)),
+                x+132, ry, x+w-128, ry+rowH,
+                tocolor(255,205,90), 0.83, "default-bold", "center", "center")
+
+            local alreadyOwned = owned[key] ~= nil
+            local bx, by, bw, bh = x+w-108, ry+8, 84, rowH-16
+            dxDrawRectangle(bx, by, bw, bh,
+                alreadyOwned and tocolor(75,85,95,230) or tocolor(42,145,95,245))
+            dxDrawText(alreadyOwned and "OWNED" or "BUY", bx, by, bx+bw, by+bh,
+                tocolor(255,255,255), 0.78, "default-bold", "center", "center")
+            if not alreadyOwned then
+                table.insert(buyRects, {x=bx,y=by,w=bw,h=bh,key=key})
+            end
+        else
+            local status = owned[key] and "ON" or "OFF"
+            local color = owned[key] and tocolor(90,220,140) or tocolor(210,190,120)
+            dxDrawText(status, x+w-104, ry, x+w-25, ry+rowH,
+                color, 0.9, "default-bold", "right", "center")
+        end
+
+        table.insert(rowRects, {x=x+12,y=ry,w=w-24,h=rowH,key=key})
     end
 end)
 
-addEventHandler("onClientClick",root,function(button,state,mx,my)
-    if not visible or button~="left" or state~="down" then return end
-    if closeRect and mx>=closeRect.x and mx<=closeRect.x+closeRect.w
-        and my>=closeRect.y and my<=closeRect.y+closeRect.h then
+addEventHandler("onClientClick", root, function(button, state, mx, my)
+    if not visible or button ~= "left" or state ~= "down" then return end
+
+    if closeRect and mx >= closeRect.x and mx <= closeRect.x+closeRect.w
+        and my >= closeRect.y and my <= closeRect.y+closeRect.h then
         closePanel()
         return
     end
-    for _,r in ipairs(rowRects) do
-        if mx>=r.x and mx<=r.x+r.w and my>=r.y and my<=r.y+r.h then
-            if screenMode=="shop" then
-                if owned[r.key]==nil then triggerServerEvent("maket:buy",resourceRoot,r.key) end
-            elseif owned[r.key]~=nil then
-                triggerServerEvent("maket:toggle",resourceRoot,r.key)
+
+    if screenMode == "shop" then
+        for _, r in ipairs(buyRects) do
+            if mx >= r.x and mx <= r.x+r.w and my >= r.y and my <= r.y+r.h then
+                triggerServerEvent("maket:buy", resourceRoot, r.key)
+                return
             end
-            return
+        end
+        for _, r in ipairs(rowRects) do
+            if mx >= r.x and mx <= r.x+r.w and my >= r.y and my <= r.y+r.h then
+                selectedKey = r.key
+                createPreview(selectedKey)
+                return
+            end
+        end
+    else
+        for _, r in ipairs(rowRects) do
+            if mx >= r.x and mx <= r.x+r.w and my >= r.y and my <= r.y+r.h then
+                triggerServerEvent("maket:toggle", resourceRoot, r.key)
+                return
+            end
         end
     end
 end)
 
--- /bag is closed only with the X button; ESC is intentionally not bound here.
+-- The bag/shop window is closed only with its X button. ESC is not bound.
