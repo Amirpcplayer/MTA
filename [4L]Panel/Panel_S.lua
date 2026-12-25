@@ -358,12 +358,15 @@ addEventHandler("SpeakerYear",getRootElement(),function(thePlayer)
 end)
 -- F1 reward and referral database (referral code = accounts.pID).
 local F1RewardConfig = {
- {level=5,money=25000,gold=100},{level=10,money=50000,gold=150},
- {level=15,money=75000,gold=200},{level=20,money=100000,gold=250},
- {level=25,money=150000,gold=300},{level=30,money=200000,gold=350},
- {level=35,money=250000,gold=400},{level=40,money=300000,gold=500},
- {level=45,money=400000,gold=600},{level=50,money=500000,gold=750},
- {level=55,money=650000,gold=900},{level=60,money=800000,gold=1000}
+ {level=15,money=300000,gold=350},
+ {level=20,money=350000,gold=400},
+ {level=25,money=1000000,gold=1000},
+ {level=30,money=1200000,gold=1200},
+ {level=35,money=1500000,gold=1500},
+ {level=40,money=2000000,gold=2000},
+ {level=45,money=2500000,gold=2500},
+ {level=50,money=3000000,gold=3000},
+ {level=55,money=3200000,gold=3500}
 }
 local function f1db() return accSys:getMySQLC() end
 local function f1id(p) return tonumber(accSys:GetPlayerData(p,"pID")) or 0 end
