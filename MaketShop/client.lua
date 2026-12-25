@@ -21,6 +21,7 @@ local rowRects, buyRects = {}, {}
 local closeRect, selectedKey = nil, nil
 local hiddenPlayers, previewObjects = {}, {}
 local savedHud = nil
+local savedDisAll = nil
 local hudComponents = {"radar","ammo","weapon","health","armour","breath","clock","money","area_name","vehicle_name","radio","wanted"}
 local nearNPC = false
 local inMaketSafeZone = false
@@ -116,12 +117,23 @@ local function restoreHud()
     showChat(true)
     if savedHud then
         for component, wasVisible in pairs(savedHud) do
-            setPlayerHudComponentVisible(component, wasVisible)
+            if component ~= "all" then
+                setPlayerHudComponentVisible(component, wasVisible)
+            end
         end
     else
         setPlayerHudComponentVisible("all", true)
     end
     savedHud = nil
+
+    -- [4L]Hud reads disAll and skips its custom DX drawing while this is true.
+    if savedDisAll ~= nil then
+        setElementData(localPlayer, "disAll", savedDisAll, false)
+        savedDisAll = nil
+    else
+        removeElementData(localPlayer, "disAll")
+    end
+
     setCameraTarget(localPlayer)
     setElementFrozen(localPlayer, false)
     showCursor(false)
@@ -173,6 +185,11 @@ addEventHandler("maket:open", resourceRoot, function(mode, data, ownedData)
             savedHud[component] = isPlayerHudComponentVisible(component)
         end
     end
+    if savedDisAll == nil then
+        savedDisAll = getElementData(localPlayer, "disAll")
+    end
+    -- Hide the custom [4L]Hud as well as GTA's native HUD.
+    setElementData(localPlayer, "disAll", true, false)
     hiddenPlayers = {}
     for _, player in ipairs(getElementsByType("player", root, true)) do
         if player ~= localPlayer then
