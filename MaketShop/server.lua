@@ -104,18 +104,37 @@ local function savePositions()
             }
         end
     end
+
     local encoded = toJSON(saved, true)
-    if not encoded then return false end
+    if type(encoded) ~= "string" or encoded == "" then
+        outputDebugString("[MaketShop/posbag] Save failed: toJSON returned no data.", 1)
+        return false
+    end
+
+    -- positions.json is declared in meta.xml so MTA allows this resource to write it.
     local f
     if fileExists(POSITION_FILE) then
         f = fileOpen(POSITION_FILE, false)
-        if f then fileSetPos(f, 0); fileWrite(f, encoded); fileSetSize(f, #encoded) end
     else
         f = fileCreate(POSITION_FILE)
-        if f then fileWrite(f, encoded) end
     end
-    if f then fileClose(f); return true end
-    return false
+    if not f then
+        outputDebugString("[MaketShop/posbag] Save failed: cannot open/create positions.json. Check resource file permissions.", 1)
+        return false
+    end
+
+    fileSetPos(f, 0)
+    local written = fileWrite(f, encoded)
+    if not written or written < #encoded then
+        fileClose(f)
+        outputDebugString("[MaketShop/posbag] Save failed: incomplete fileWrite ("..tostring(written).."/"..#encoded..").", 1)
+        return false
+    end
+    fileSetSize(f, #encoded)
+    fileFlush(f)
+    fileClose(f)
+    outputDebugString("[MaketShop/posbag] Positions saved immediately to positions.json.", 3)
+    return true
 end
 
 loadSavedPositions()
