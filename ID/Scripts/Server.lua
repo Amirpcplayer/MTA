@@ -34,8 +34,10 @@ addCommandHandler("id", function(player, _, search)
 
     for _, target in ipairs(getElementsByType("player")) do
         local targetName = cleanName(getPlayerName(target))
-        local targetID = tonumber(accSys:GetPlayerData(target, "pID"))
-        local isID = tostring(targetID or "") == query
+        local visibleID = tonumber(getElementData(target, "ID"))
+        local accountID = tonumber(accSys:GetPlayerData(target, "pID"))
+        local isID = (visibleID and tostring(visibleID) == query)
+            or (accountID and tostring(accountID) == query)
         local lowerName = string.lower(targetName)
 
         if isID or lowerName == query then
