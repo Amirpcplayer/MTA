@@ -23,6 +23,35 @@ local fontRegular = dxCreateFont("Files/IranSans.ttf", math.max(9, math.floor(sc
 local fontSmall = dxCreateFont("Files/IranSans.ttf", math.max(8, math.floor(screenH * 0.011))) or "default"
 local fontBold = "default-bold"
 
+local uiTextures = {
+    stat = dxCreateTexture("Imgs/UI/stat_card.png", "argb", true, "clamp"),
+    statActive = dxCreateTexture("Imgs/UI/stat_card_active.png", "argb", true, "clamp"),
+    shop = dxCreateTexture("Imgs/UI/shop_card.png", "argb", true, "clamp"),
+    shopActive = dxCreateTexture("Imgs/UI/shop_card_active.png", "argb", true, "clamp"),
+    spawn = dxCreateTexture("Imgs/UI/spawn_card.png", "argb", true, "clamp"),
+    detail = dxCreateTexture("Imgs/UI/detail_strip.png", "argb", true, "clamp")
+}
+
+local function drawNineSlice(texture, x, y, w, h, sourceW, sourceH, border, color)
+    if not texture then return end
+    local b = math.min(border, sourceW / 3, sourceH / 3)
+    local centerW, centerH = sourceW - b * 2, sourceH - b * 2
+    local leftW, rightW = b, b
+    local topH, bottomH = b, b
+
+    dxDrawImageSection(x, y, leftW, topH, 0, 0, b, b, texture, 0, 0, 0, color, true)
+    dxDrawImageSection(x + leftW, y, w - leftW - rightW, topH, b, 0, centerW, b, texture, 0, 0, 0, color, true)
+    dxDrawImageSection(x + w - rightW, y, rightW, topH, sourceW - b, 0, b, b, texture, 0, 0, 0, color, true)
+
+    dxDrawImageSection(x, y + topH, leftW, h - topH - bottomH, 0, b, b, centerH, texture, 0, 0, 0, color, true)
+    dxDrawImageSection(x + leftW, y + topH, w - leftW - rightW, h - topH - bottomH, b, b, centerW, centerH, texture, 0, 0, 0, color, true)
+    dxDrawImageSection(x + w - rightW, y + topH, rightW, h - topH - bottomH, sourceW - b, b, b, centerH, texture, 0, 0, 0, color, true)
+
+    dxDrawImageSection(x, y + h - bottomH, leftW, bottomH, 0, sourceH - b, b, b, texture, 0, 0, 0, color, true)
+    dxDrawImageSection(x + leftW, y + h - bottomH, w - leftW - rightW, bottomH, b, sourceH - b, centerW, b, texture, 0, 0, 0, color, true)
+    dxDrawImageSection(x + w - rightW, y + h - bottomH, rightW, bottomH, sourceW - b, sourceH - b, b, b, texture, 0, 0, 0, color, true)
+end
+
 local f1Open = false
 local f1SpamTimer
 local playerStats = {}
@@ -86,17 +115,6 @@ local function getLayout()
     }
 end
 
-local function drawPanelRect(x, y, w, h, color, borderColor, borderSize)
-    dxDrawRectangle(x, y, w, h, color, true)
-    if borderColor then
-        local b = borderSize or 1
-        dxDrawRectangle(x, y, w, b, borderColor, true)
-        dxDrawRectangle(x, y + h - b, w, b, borderColor, true)
-        dxDrawRectangle(x, y, b, h, borderColor, true)
-        dxDrawRectangle(x + w - b, y, b, h, borderColor, true)
-    end
-end
-
 local function drawSectionTitle(title, y, iconText)
     local centerX = panelX + panelW / 2
     local width = panelW * 0.22
@@ -119,7 +137,7 @@ end
 
 local function drawStatCard(x, y, w, h, label, value, accent, mx, my)
     local hover = isHover(x, y, w, h, mx, my)
-    dxDrawImage(x, y, w, h, hover and "Imgs/UI/stat_card_active.png" or "Imgs/UI/stat_card.png", 0, 0, 0, tocolor(255,255,255,255), true)
+    drawNineSlice(hover and uiTextures.statActive or uiTextures.stat, x, y, w, h, hover and 303 or 311, hover and 179 or 162, 34, tocolor(255,255,255,255))
     dxDrawRectangle(x, y + h * 0.20, 3, h * 0.60, accent, true)
     dxDrawText(label, x + w * 0.055, y, x + w * 0.47, y + h, colors.muted, 0.88, fontSmall, "left", "center", true, false, true)
     dxDrawText(tostring(value or "-"), x + w * 0.47, y, x + w * 0.95, y + h, colors.white, 0.94, fontRegular, "right", "center", true, false, true)
@@ -129,7 +147,7 @@ local function drawShopCard(item, index, layout, mx, my)
     local x = layout.shopStartX + (index - 1) * (layout.shopCardW + layout.shopGap)
     local y, w, h = layout.shopCardsY, layout.shopCardW, layout.shopCardH
     local hover = isHover(x, y, w, h, mx, my)
-    dxDrawImage(x, y, w, h, hover and "Imgs/UI/shop_card_active.png" or "Imgs/UI/shop_card.png", 0, 0, 0, tocolor(255,255,255,255), true)
+    drawNineSlice(hover and uiTextures.shopActive or uiTextures.shop, x, y, w, h, hover and 314 or 325, hover and 200 or 198, 34, tocolor(255,255,255,255))
 
     local imageW, imageH = w * 0.70, h * 0.66
     dxDrawImage(x + (w - imageW) / 2, y + h * 0.045, imageW, imageH, item.image, 0, 0, 0, tocolor(255, 255, 255, 255), true)
@@ -142,7 +160,7 @@ local function drawSpawnCard(item, index, layout, mx, my)
     local y, w, h = layout.spawnCardsY, layout.spawnCardW, layout.spawnCardH
     local selected = activeSpawn == item.id
     local hover = isHover(x, y, w, h, mx, my)
-    dxDrawImage(x, y, w, h, (selected or hover) and "Imgs/UI/shop_card_active.png" or "Imgs/UI/spawn_card.png", 0, 0, 0, tocolor(255,255,255,255), true)
+    drawNineSlice((selected or hover) and uiTextures.shopActive or uiTextures.spawn, x, y, w, h, (selected or hover) and 314 or 395, (selected or hover) and 200 or 184, 34, tocolor(255,255,255,255))
 
     local imageW, imageH = w * 0.90, h * 0.72
     dxDrawImage(x + (w - imageW) / 2, y + h * 0.035, imageW, imageH, item.image, 0, 0, 0, tocolor(255, 255, 255, 255), true)
@@ -195,7 +213,7 @@ local function drawF1()
 
     -- Compact secondary information strip.
     local d = layout.details
-    dxDrawImage(d.x, d.y, d.w, d.h, "Imgs/UI/detail_strip.png", 0, 0, 0, tocolor(255,255,255,255), true)
+    drawNineSlice(uiTextures.detail, d.x, d.y, d.w, d.h, 517, 223, 38, tocolor(255,255,255,255))
     local detailData = {
         {"MEMBERSHIP", playerStats[7] or "-", 0.20},
         {"RESPECT", playerStats[8] or "-", 0.15},
