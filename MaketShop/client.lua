@@ -23,6 +23,40 @@ local hiddenPlayers, previewObjects = {}, {}
 local savedHud = nil
 local hudComponents = {"radar","ammo","weapon","health","armour","breath","clock","money","area_name","vehicle_name","radio","wanted"}
 local nearNPC = false
+local inMaketSafeZone = false
+local safeControls = {"fire", "aim_weapon", "next_weapon", "previous_weapon", "vehicle_fire"}
+local previousSafeControls = {}
+
+local function applyMaketSafeZone(state)
+    state = state == true
+    if inMaketSafeZone == state then return end
+    inMaketSafeZone = state
+
+    if state then
+        for _, control in ipairs(safeControls) do
+            previousSafeControls[control] = isControlEnabled(control)
+            toggleControl(control, false)
+        end
+        setPedWeaponSlot(localPlayer, 0)
+    else
+        for _, control in ipairs(safeControls) do
+            local wasEnabled = previousSafeControls[control]
+            if wasEnabled ~= nil then
+                toggleControl(control, wasEnabled)
+            end
+        end
+        previousSafeControls = {}
+    end
+end
+
+addEvent("maket:safezone", true)
+addEventHandler("maket:safezone", resourceRoot, applyMaketSafeZone)
+
+addEventHandler("onClientResourceStop", resourceRoot, function()
+    if inMaketSafeZone then
+        applyMaketSafeZone(false)
+    end
+end)
 
 local function clearPreview()
     for _, object in ipairs(previewObjects) do
