@@ -57,6 +57,69 @@ local items = {
         }
     }
 }
+-- Position editor persistence. The server.lua defaults remain the source defaults;
+-- runtime edits are stored in positions.json and loaded by this resource.
+local POSITION_FILE = "positions.json"
+
+local function loadSavedPositions()
+    if not fileExists(POSITION_FILE) then return end
+    local f = fileOpen(POSITION_FILE)
+    if not f then return end
+    local raw = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    local saved = raw and fromJSON(raw)
+    if type(saved) ~= "table" then return end
+
+    for key, parts in pairs(saved) do
+        if items[key] and type(parts) == "table" then
+            for index, values in pairs(parts) do
+                local part = items[key].parts[tonumber(index)]
+                if part and type(values) == "table" then
+                    if tonumber(values.bone) then part.bone = math.floor(tonumber(values.bone)) end
+                    if tonumber(values.scale) then part.scale = math.max(0.1, math.min(3, tonumber(values.scale))) end
+                    for _, field in ipairs({"pos", "rot"}) do
+                        if type(values[field]) == "table" then
+                            part[field] = part[field] or {}
+                            for axis = 1, 3 do
+                                local n = tonumber(values[field][axis])
+                                if n then part[field][axis] = n end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+local function savePositions()
+    local saved = {}
+    for key, data in pairs(items) do
+        saved[key] = {}
+        for index, part in ipairs(data.parts or {}) do
+            saved[key][index] = {
+                bone = part.bone, scale = part.scale,
+                pos = {part.pos[1], part.pos[2], part.pos[3]},
+                rot = {part.rot[1], part.rot[2], part.rot[3]}
+            }
+        end
+    end
+    local encoded = toJSON(saved, true)
+    if not encoded then return false end
+    local f
+    if fileExists(POSITION_FILE) then
+        f = fileOpen(POSITION_FILE)
+        if f then fileSetPos(f, 0); fileWrite(f, encoded); fileSetPos(f, #encoded); fileSetSize(f, #encoded) end
+    else
+        f = fileCreate(POSITION_FILE)
+        if f then fileWrite(f, encoded) end
+    end
+    if f then fileClose(f); return true end
+    return false
+end
+
+loadSavedPositions()
+
 local order = {"m4","ak47","katana","sniper","money","deagle"}
 local owned, attached, mode, nearNPC = {}, {}, {}, {}
 
