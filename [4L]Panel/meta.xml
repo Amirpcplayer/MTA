@@ -14,7 +14,6 @@
     <file src="Imgs/F1-Shop.png" type="client" />
     <file src="Imgs/F1-VIPShop.png" type="client" />
     <file src="Imgs/F1-Status.png" type="client" />
-    <file src="Imgs/F1-Skills.png" type="client" />
     <file src="Imgs/Faction.png" type="client" />
     <file src="Imgs/House.png" type="client" />
     <file src="Imgs/Money.png" type="client" />
@@ -32,13 +31,4 @@
 	<!-- Files -->
     <file src="Files/IranSans.ttf" type="client" />
 	<!-- Weapons -->
-    <file src="Weapons/Skills-24.png" />
-    <file src="Weapons/Skills-25.png" />
-    <file src="Weapons/Skills-26.png" />
-    <file src="Weapons/Skills-28.png" />
-    <file src="Weapons/Skills-29.png" />
-    <file src="Weapons/Skills-30.png" />
-    <file src="Weapons/Skills-31.png" />
-    <file src="Weapons/Skills-32.png" />
-    <file src="Weapons/Skills-33.png" />
 </meta>
