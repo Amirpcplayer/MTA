@@ -100,8 +100,8 @@ end
 local function drawSectionTitle(title, y, iconText)
     local centerX = panelX + panelW / 2
     local width = panelW * 0.22
-    dxDrawRectangle(panelX + panelW * 0.025, y + panelH * 0.022, panelW * 0.95, 2, colors.border, true)
-    drawPanelRect(centerX - width / 2, y, width, panelH * 0.052, colors.header, colors.borderSoft, 1)
+    dxDrawImage(panelX + panelW * 0.025, y + panelH * 0.022, panelW * 0.95, 2, "Imgs/UI/section_divider.png", 0, 0, 0, tocolor(255,255,255,220), true)
+    dxDrawImage(centerX - width / 2, y, width, panelH * 0.052, "Imgs/UI/section_title.png", 0, 0, 0, tocolor(255,255,255,255), true)
     dxDrawText((iconText and iconText .. "   " or "") .. title, centerX - width / 2, y, centerX + width / 2, y + panelH * 0.052,
         colors.white, 1, fontBold, "center", "center", false, false, true)
 end
@@ -119,7 +119,7 @@ end
 
 local function drawStatCard(x, y, w, h, label, value, accent, mx, my)
     local hover = isHover(x, y, w, h, mx, my)
-    drawPanelRect(x, y, w, h, hover and colors.cardHover or colors.card, hover and colors.border or colors.borderSoft, 1)
+    dxDrawImage(x, y, w, h, hover and "Imgs/UI/stat_card_active.png" or "Imgs/UI/stat_card.png", 0, 0, 0, tocolor(255,255,255,255), true)
     dxDrawRectangle(x, y + h * 0.20, 3, h * 0.60, accent, true)
     dxDrawText(label, x + w * 0.055, y, x + w * 0.47, y + h, colors.muted, 0.88, fontSmall, "left", "center", true, false, true)
     dxDrawText(tostring(value or "-"), x + w * 0.47, y, x + w * 0.95, y + h, colors.white, 0.94, fontRegular, "right", "center", true, false, true)
@@ -129,7 +129,7 @@ local function drawShopCard(item, index, layout, mx, my)
     local x = layout.shopStartX + (index - 1) * (layout.shopCardW + layout.shopGap)
     local y, w, h = layout.shopCardsY, layout.shopCardW, layout.shopCardH
     local hover = isHover(x, y, w, h, mx, my)
-    drawPanelRect(x, y, w, h, hover and colors.cardHover or colors.card, hover and colors.purple or colors.borderSoft, hover and 2 or 1)
+    dxDrawImage(x, y, w, h, hover and "Imgs/UI/shop_card_active.png" or "Imgs/UI/shop_card.png", 0, 0, 0, tocolor(255,255,255,255), true)
 
     local imageW, imageH = w * 0.70, h * 0.66
     dxDrawImage(x + (w - imageW) / 2, y + h * 0.045, imageW, imageH, item.image, 0, 0, 0, tocolor(255, 255, 255, 255), true)
@@ -142,8 +142,7 @@ local function drawSpawnCard(item, index, layout, mx, my)
     local y, w, h = layout.spawnCardsY, layout.spawnCardW, layout.spawnCardH
     local selected = activeSpawn == item.id
     local hover = isHover(x, y, w, h, mx, my)
-    drawPanelRect(x, y, w, h, selected and tocolor(36, 22, 72, 250) or (hover and colors.cardHover or colors.card),
-        selected and colors.purple or (hover and colors.border or colors.borderSoft), selected and 3 or 1)
+    dxDrawImage(x, y, w, h, (selected or hover) and "Imgs/UI/shop_card_active.png" or "Imgs/UI/spawn_card.png", 0, 0, 0, tocolor(255,255,255,255), true)
 
     local imageW, imageH = w * 0.90, h * 0.72
     dxDrawImage(x + (w - imageW) / 2, y + h * 0.035, imageW, imageH, item.image, 0, 0, 0, tocolor(255, 255, 255, 255), true)
@@ -159,9 +158,7 @@ local function drawF1()
 
     -- Main shell and header.
     dxDrawRectangle(0, 0, screenW, screenH, tocolor(0, 0, 0, 155), true)
-    dxDrawImage(panelX, panelY, panelW, panelH, "Imgs/bg.png", 0, 0, 0, tocolor(255, 255, 255, 245), true)
-    drawPanelRect(panelX, panelY, panelW, panelH, colors.background, colors.border, 2)
-    drawPanelRect(layout.header.x, layout.header.y, layout.header.w, layout.header.h, colors.header, colors.borderSoft, 1)
+    dxDrawImage(panelX, panelY, panelW, panelH, "Imgs/UI/f1_frame.png", 0, 0, 0, tocolor(255, 255, 255, 255), true)
     dxDrawText("4L", panelX + panelW * 0.025, panelY, panelX + panelW * 0.075, panelY + layout.header.h,
         colors.purple, 1.55, fontBold, "center", "center", false, false, true)
     dxDrawText("ROLEPLAY", panelX + panelW * 0.085, panelY + layout.header.h * 0.10,
@@ -172,14 +169,13 @@ local function drawF1()
     local closeX, closeY = panelX + panelW * 0.955, panelY + layout.header.h * 0.16
     local closeW, closeH = panelW * 0.027, layout.header.h * 0.68
     local closeHover = isHover(closeX, closeY, closeW, closeH, mx, my)
-    drawPanelRect(closeX, closeY, closeW, closeH, closeHover and colors.cardHover or colors.header,
-        closeHover and colors.purple or colors.borderSoft, 1)
+    dxDrawImage(closeX, closeY, closeW, closeH, "Imgs/UI/close_button.png", 0, 0, 0, tocolor(255,255,255,255), true)
     dxDrawText("X", closeX, closeY, closeX + closeW, closeY + closeH, colors.white, 1, fontBold, "center", "center", false, false, true)
 
     -- Player portrait.
     local a = layout.avatar
-    drawPanelRect(a.x, a.y, a.w, a.h, colors.card, colors.purple, 2)
-    dxDrawImage(a.x + 4, a.y + 4, a.w - 8, a.h - 8, avatarPath, 0, 0, 0, tocolor(255, 255, 255, 255), true)
+    dxDrawImage(a.x, a.y, a.w, a.h, avatarPath, 0, 0, 0, tocolor(255, 255, 255, 255), true)
+    dxDrawImage(a.x - 3, a.y - 3, a.w + 6, a.h + 6, "Imgs/UI/avatar_frame.png", 0, 0, 0, tocolor(255,255,255,255), true)
 
     -- Account stats: three compact columns, two rows.
     local statData = {
@@ -199,7 +195,7 @@ local function drawF1()
 
     -- Compact secondary information strip.
     local d = layout.details
-    drawPanelRect(d.x, d.y, d.w, d.h, colors.card, colors.borderSoft, 1)
+    dxDrawImage(d.x, d.y, d.w, d.h, "Imgs/UI/detail_strip.png", 0, 0, 0, tocolor(255,255,255,255), true)
     local detailData = {
         {"MEMBERSHIP", playerStats[7] or "-", 0.20},
         {"RESPECT", playerStats[8] or "-", 0.15},
