@@ -17,6 +17,11 @@ addEventHandler("onClientRender", root, function()
         setPlayerHudComponentVisible("all", false)
     end
 end, true, "high+100")
+addEventHandler("onClientPreRender", root, function()
+    if maketShopPanelOpen then
+        setPlayerHudComponentVisible("all", false)
+    end
+end, true, "high+100")
 setPlayerHudComponentVisible("armour", false)
 setPlayerHudComponentVisible("wanted", false)
 setPlayerHudComponentVisible("weapon", false)
