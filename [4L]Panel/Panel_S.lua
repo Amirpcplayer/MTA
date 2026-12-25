@@ -451,10 +451,18 @@ local function f1ApplyLastLocation(p)
 end
 
 addEventHandler("onPlayerQuit",root,function() f1SaveLastLocation(source) end)
-addEventHandler("onElementDataChange",root,function(key,oldValue,newValue)
-    if getElementType(source) ~= "player" or key ~= "loggedIn" or newValue ~= true then return end
+addEventHandler("onElementDataChange",root,function(key,oldValue)
+    if getElementType(source) ~= "player" or key ~= "loggedIn" then return end
+    if getElementData(source,"loggedIn") ~= true then return end
     local p = source
     setTimer(function() f1ApplyLastLocation(p) end,1800,1)
+end)
+addEventHandler("onResourceStart",resourceRoot,function()
+    for _,p in ipairs(getElementsByType("player")) do
+        if getElementData(p,"loggedIn") == true then
+            setTimer(function() f1ApplyLastLocation(p) end,1800,1)
+        end
+    end
 end)
 addEventHandler("onPlayerWasted",root,function()
     local p = source
