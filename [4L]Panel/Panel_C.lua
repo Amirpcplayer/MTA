@@ -90,10 +90,10 @@ local function profile()
  text("Bank: "..tostring(ui.stats[3] or "$0"),985,294,430,24,C.muted,.78,font.reg)
  image("membership",1498,193,234,74)
  image("memberIcon",1504,196,68,68)
- text(tostring(ui.stats[7] or "No").." Saat",1572,228,150,25,C.white,.9,font.bold,"center")
+ text(tostring(ui.stats[7] or "No"),1572,228,150,25,C.white,.9,font.bold,"center")
  image("khedmat",1498,280,234,74)
  image("khedmatIcon",1504,282,68,68)
- text("PAYAN  ✓",1572,316,150,25,C.white,.9,font.bold,"center")
+ -- Service status is not hardcoded; the supplied background already provides its visual label.
 end
 local function donorPanel()
  image("donor",170,379,318,509)
