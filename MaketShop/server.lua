@@ -36,20 +36,29 @@ local function validPlayer(player)
     return isElement(player) and getElementType(player)=="player" and getElementData(player,"loggedIn")==true and playerID(player)
 end
 
-local function destroyAttachments(player)
-    if attached[player] then
-        for _, object in ipairs(attached[player]) do
+local function destroyAttachments(player, key)
+    if not attached[player] then return end
+    if key then
+        for _, object in ipairs(attached[player][key] or {}) do
             if isElement(object) then destroyElement(object) end
         end
+        attached[player][key] = nil
+    else
+        for _, objects in pairs(attached[player]) do
+            for _, object in ipairs(objects) do
+                if isElement(object) then destroyElement(object) end
+            end
+        end
+        attached[player] = nil
     end
-    attached[player] = nil
 end
 
 local function applyItem(player, key)
     local data = items[key]
     if not data then return end
-    destroyAttachments(player)
-    attached[player] = {}
+    attached[player] = attached[player] or {}
+    destroyAttachments(player, key)
+    attached[player][key] = {}
     for i, model in ipairs(data.models) do
         local object = createObject(model, 0,0,0)
         if object then
@@ -57,15 +66,15 @@ local function applyItem(player, key)
             setElementCollisionsEnabled(object, false)
             local o = data.offsets[i]
             local ok = attachSys:attachElementToBone(object, player, data.bones[i], o[1],o[2],o[3],o[4],o[5],o[6])
-            if ok == false then destroyElement(object) else table.insert(attached[player], object) end
+            if ok == false then destroyElement(object) else table.insert(attached[player][key], object) end
         end
     end
-    setElementData(player, "maket:active", key, true)
+    setElementData(player, "maket:active:"..key, true, true)
 end
 
-local function disableItem(player)
-    destroyAttachments(player)
-    setElementData(player, "maket:active", false, true)
+local function disableItem(player, key)
+    destroyAttachments(player, key)
+    setElementData(player, "maket:active:"..key, false, true)
 end
 
 local function loadPlayer(player)
@@ -78,14 +87,14 @@ local function loadPlayer(player)
             owned[player][row.item_key] = tonumber(row.enabled)==1
         end
     end
-    local active
-    for _, key in ipairs(order) do if owned[player][key] then active=key; break end end
-    if active then applyItem(player, active) else disableItem(player) end
+    destroyAttachments(player)
+    for _, key in ipairs(order) do
+        if owned[player][key] then applyItem(player, key) end
+    end
     triggerClientEvent(player, "maket:owned", resourceRoot, owned[player])
 end
 
 local function saveEnabled(player, key, enabled)
-    dbExec(db(), "UPDATE player_makets SET enabled = 0 WHERE player_id = ?", playerID(player))
     dbExec(db(), "UPDATE player_makets SET enabled = ? WHERE player_id = ? AND item_key = ?", enabled and 1 or 0, playerID(player), key)
 end
 
@@ -175,7 +184,7 @@ addEventHandler("maket:toggle", resourceRoot, function(key)
     if owned[player][key] then
         saveEnabled(player,key,false)
         owned[player][key]=false
-        disableItem(player)
+        disableItem(player,key)
         chat(player,items[key].name.." OFF shod.")
     else
         saveEnabled(player,key,true)
