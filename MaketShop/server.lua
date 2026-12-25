@@ -173,7 +173,11 @@ addCommandHandler("bag", function(player)
         chat(player, "Baraye estefade az /bag bayad login bashid.", 255, 90, 90)
         return
     end
-    loadPlayer(player)
+    if not loadPlayer(player) then return end
+    if not owned[player] or next(owned[player]) == nil then
+        exports["[4L]Notification"]:addNotification(player, "Shoma BAG nadarid.", "warning")
+        return
+    end
     openShop(player, "bag")
 end)
 
