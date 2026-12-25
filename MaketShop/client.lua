@@ -24,7 +24,13 @@ local savedHud = nil
 local hudComponents = {"radar","ammo","weapon","health","armour","breath","clock","money","area_name","vehicle_name","radio","wanted"}
 local nearNPC = false
 local inMaketSafeZone = false
-local safeControls = {"fire", "aim_weapon", "next_weapon", "previous_weapon", "vehicle_fire"}
+local safeControls = {
+    "fire", "aim_weapon", "next_weapon", "previous_weapon",
+    "vehicle_fire", "vehicle_secondary_fire",
+    "weapon_slot_1", "weapon_slot_2", "weapon_slot_3",
+    "weapon_slot_4", "weapon_slot_5", "weapon_slot_6",
+    "weapon_slot_7", "weapon_slot_8", "weapon_slot_9"
+}
 local previousSafeControls = {}
 
 local function applyMaketSafeZone(state)
