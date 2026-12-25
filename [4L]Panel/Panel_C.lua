@@ -415,36 +415,38 @@ guiSetProperty(Status,"Visible","False")
 guiSetProperty(Shop,"Visible","False")
 guiSetProperty(Setting,"Visible","False")
 guiSetProperty(Skills,"Visible","False")
-spams = {}
-bindKey("F1","down",function()
-	if spams[getLocalPlayer()] then return 
-		exports["[4L]Notification"]:addNotification("Lotfan Kami Sabr Konid!","error")
-	end
-	spams[getLocalPlayer()] = setTimer(function()
-	spams[getLocalPlayer()] = nil
-	end,2000,1,getLocalPlayer())
-		guiSetProperty(Status,"Visible","True")
-		showCursor(true)
-		triggerServerEvent("requestDataFromServer",getLocalPlayer(),getLocalPlayer())
-		setElementData(getLocalPlayer(),"disAll",true)
-		showChat(not getElementData(getLocalPlayer(),"disAll"))
-		if getElementData(getLocalPlayer(),"disAll") == false then
-			setPlayerHudComponentVisible("radar", true)
-		else
-			setPlayerHudComponentVisible("radar", false)
-		end
-	else
-		guiSetProperty(Status,"Visible","False")
-		guiSetProperty(Shop,"Visible","False")
-		guiSetProperty(Setting,"Visible","False")
-		guiSetProperty(Skills,"Visible","False")
-		showCursor(false)
-		setElementData(getLocalPlayer(),"disAll",false)
-		showChat(not getElementData(getLocalPlayer(),"disAll"))
-		if getElementData(getLocalPlayer(),"disAll") == false then
-			setPlayerHudComponentVisible("radar", true)
-		else
-			setPlayerHudComponentVisible("radar", false)
-		end
-	end
+local f1Open = false
+local f1SpamTimer
+
+local function closeF1()
+    f1Open = false
+    guiSetProperty(Status, "Visible", "False")
+    guiSetProperty(Shop, "Visible", "False")
+    guiSetProperty(Setting, "Visible", "False")
+    guiSetProperty(Skills, "Visible", "False")
+    if isElement(ChangeNameBG) then guiSetProperty(ChangeNameBG, "Visible", "False") end
+    showCursor(false)
+    setElementData(localPlayer, "disAll", false)
+    showChat(true)
+    setPlayerHudComponentVisible("radar", true)
+end
+
+bindKey("F1", "down", function()
+    if isTimer(f1SpamTimer) then return end
+    f1SpamTimer = setTimer(function() f1SpamTimer = nil end, 350, 1)
+    if f1Open then closeF1(); return end
+    f1Open = true
+    guiSetProperty(Status, "Visible", "True")
+    guiSetProperty(Shop, "Visible", "False")
+    guiSetProperty(Setting, "Visible", "False")
+    guiSetProperty(Skills, "Visible", "False")
+    showCursor(true)
+    triggerServerEvent("requestDataFromServer", localPlayer, localPlayer)
+    setElementData(localPlayer, "disAll", true)
+    showChat(false)
+    setPlayerHudComponentVisible("radar", false)
+end)
+
+bindKey("escape", "down", function()
+    if f1Open then closeF1(); cancelEvent() end
 end)
