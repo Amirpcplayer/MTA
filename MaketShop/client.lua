@@ -20,6 +20,8 @@ local names = {m4="M4",ak47="AK47",katana="Katana",sniper="Sniper",money="Money"
 local rowRects, buyRects = {}, {}
 local closeRect, selectedKey = nil, nil
 local hiddenPlayers, previewObjects = {}, {}
+local savedHud = nil
+local hudComponents = {"radar","ammo","weapon","health","armour","breath","clock","money","area_name","vehicle_name","radio","wanted"}
 local nearNPC = false
 
 local function clearPreview()
@@ -59,15 +61,27 @@ local function createPreview(key)
     end
 end
 
+local function hideNativeHud()
+    setPlayerHudComponentVisible("all", false)
+    for _, component in ipairs(hudComponents) do
+        setPlayerHudComponentVisible(component, false)
+    end
+end
+
 local function restoreHud()
     for player, alpha in pairs(hiddenPlayers) do
         if isElement(player) then setElementAlpha(player, alpha) end
     end
     hiddenPlayers = {}
     showChat(true)
-    for _, component in ipairs({"all","radar","ammo","weapon","health","armour","breath","clock","money","area_name","vehicle_name","radio","wanted"}) do
-        setPlayerHudComponentVisible(component, true)
+    if savedHud then
+        for component, wasVisible in pairs(savedHud) do
+            setPlayerHudComponentVisible(component, wasVisible)
+        end
+    else
+        setPlayerHudComponentVisible("all", true)
     end
+    savedHud = nil
     setCameraTarget(localPlayer)
     setElementFrozen(localPlayer, false)
     showCursor(false)
@@ -113,6 +127,12 @@ addEventHandler("maket:open", resourceRoot, function(mode, data, ownedData)
         clearPreview()
     end
 
+    if not savedHud then
+        savedHud = {all = isPlayerHudComponentVisible("radar") or isPlayerHudComponentVisible("health")}
+        for _, component in ipairs(hudComponents) do
+            savedHud[component] = isPlayerHudComponentVisible(component)
+        end
+    end
     hiddenPlayers = {}
     for _, player in ipairs(getElementsByType("player", root, true)) do
         if player ~= localPlayer then
@@ -125,9 +145,7 @@ addEventHandler("maket:open", resourceRoot, function(mode, data, ownedData)
     local x,y,z = getElementPosition(localPlayer)
     setCameraMatrix(x+3.2, y-3.8, z+1.35, x, y, z+0.9)
     showChat(false)
-    for _, component in ipairs({"all","radar","ammo","weapon","health","armour","breath","clock","money","area_name","vehicle_name","radio","wanted"}) do
-        setPlayerHudComponentVisible(component, false)
-    end
+    hideNativeHud()
     showCursor(true)
 end)
 
@@ -141,6 +159,10 @@ addEventHandler("maket:close", resourceRoot, closePanel)
 
 addEventHandler("onClientRender", root, function()
     if not visible then return end
+
+    -- Some HUD resources re-enable GTA components while the shop is open.
+    -- Re-hide native HUD every frame so it never appears beneath the custom HUD.
+    hideNativeHud()
 
     local visibleRows = {}
     for _, key in ipairs(rows) do
