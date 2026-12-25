@@ -61,7 +61,7 @@ addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
 	StatsData[thePlayer][13] = accSys:GetPlayerData(thePlayer,"pBank")	
 	StatsData[thePlayer][14] = accSys:GetPlayerData(thePlayer,"pCarSlot")	
 	
-	triggerClientEvent("SendDataToClientForStats",thePlayer,thePlayer,StatsData)
+	triggerClientEvent(thePlayer, "SendDataToClientForStats", thePlayer, thePlayer, StatsData)
 	for i=20,50 do
 		if allowedGuns[i] then
 			triggerClientEvent("LoadSkillGuns",thePlayer,thePlayer,accSys:GetPlayerData(thePlayer,"pSkill"..i..""),i)
