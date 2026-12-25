@@ -343,6 +343,9 @@ local posBagItems, posBagOrder = {}, {}
 local posBagKey, posBagPart = "m4", 1
 local posBagRects = {}
 local posBagOldCursor = false
+local posBagX, posBagY = nil, nil
+local posBagDragging = false
+local posBagDragOffsetX, posBagDragOffsetY = 0, 0
 
 local function closePosBag()
     if not posBagOpen then return end
@@ -389,7 +392,13 @@ local function drawPosBagEditor()
     posBagRects = {}
     local sw, sh = guiGetScreenSize()
     local w, h = math.min(700, sw-30), math.min(570, sh-30)
-    local x, y = (sw-w)/2, (sh-h)/2
+    if not posBagX or not posBagY then
+        posBagX, posBagY = (sw-w)/2, (sh-h)/2
+    end
+    local x, y = posBagX, posBagY
+    x = math.max(0, math.min(sw-w, x))
+    y = math.max(0, math.min(sh-h, y))
+    posBagX, posBagY = x, y
     dxDrawRectangle(x, y, w, h, tocolor(10, 15, 23, 248))
     dxDrawRectangle(x, y, w, 48, tocolor(28, 48, 68, 255))
     dxDrawText("MAKET POSITION EDITOR  |  LIVE PREVIEW", x+18, y, x+w-18, y+48,
@@ -445,7 +454,25 @@ end
 addEventHandler("onClientRender", root, drawPosBagEditor)
 
 addEventHandler("onClientClick", root, function(button, state, mx, my)
-    if not posBagOpen or button ~= "left" or state ~= "down" then return end
+    if not posBagOpen or button ~= "left" then return end
+    if state == "up" then
+        posBagDragging = false
+        return
+    end
+    if state ~= "down" then return end
+
+    -- Drag the editor by its title bar; leave the close button clickable.
+    local sw, sh = guiGetScreenSize()
+    local w, h = math.min(700, sw-30), math.min(570, sh-30)
+    local x, y = posBagX or (sw-w)/2, posBagY or (sh-h)/2
+    local closeX, closeY = x+w-42, y+8
+    local onClose = mx >= closeX and mx <= closeX+30 and my >= closeY and my <= closeY+30
+    if not onClose and mx >= x and mx <= x+w and my >= y and my <= y+48 then
+        posBagDragging = true
+        posBagDragOffsetX, posBagDragOffsetY = mx-x, my-y
+        return
+    end
+
     for _, rect in ipairs(posBagRects) do
         if mx >= rect.x and mx <= rect.x+rect.w and my >= rect.y and my <= rect.y+rect.h then
             local action = rect.action
@@ -468,6 +495,14 @@ addEventHandler("onClientClick", root, function(button, state, mx, my)
             return
         end
     end
+end)
+
+addEventHandler("onClientCursorMove", root, function(_, _, cursorX, cursorY)
+    if not posBagOpen or not posBagDragging then return end
+    local sw, sh = guiGetScreenSize()
+    local w, h = math.min(700, sw-30), math.min(570, sh-30)
+    posBagX = math.max(0, math.min(sw-w, cursorX-posBagDragOffsetX))
+    posBagY = math.max(0, math.min(sh-h, cursorY-posBagDragOffsetY))
 end)
 
 addEventHandler("onClientKey", root, function(button, press)
