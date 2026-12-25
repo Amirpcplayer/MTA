@@ -1,7 +1,9 @@
 sx, sy = guiGetScreenSize()
 
 local screenW, screenH = guiGetScreenSize()
-local panelW, panelH = math.min(screenW * 0.90, 1440), math.min(screenH * 0.88, 900)
+-- Compact, centered F1 window. It scales down on smaller resolutions instead of
+-- stretching into a near-fullscreen layout.
+local panelW, panelH = math.min(screenW * 0.90, 1180), math.min(screenH * 0.88, 760)
 local panelX, panelY = (screenW - panelW) / 2, (screenH - panelH) / 2
 
 local colors = {
@@ -74,26 +76,44 @@ local spawnItems = {
 
 local function getLayout()
     local x, y, w, h = panelX, panelY, panelW, panelH
-    local headerH = h * 0.085
-    local avatar = {x = x + w * 0.025, y = y + headerH + h * 0.025, w = w * 0.105, h = h * 0.185}
-    local statsX, statsW = x + w * 0.15, w * 0.825
+    local headerH = h * 0.09
+
+    -- Top profile row: portrait on the left, six evenly sized stat cards on the right.
+    local avatar = {
+        x = x + w * 0.035,
+        y = y + h * 0.125,
+        w = w * 0.125,
+        h = h * 0.205
+    }
+    local statsX, statsW = x + w * 0.19, w * 0.775
     local statGapX, statGapY = w * 0.012, h * 0.018
     local statW = (statsW - statGapX * 2) / 3
-    local statH = h * 0.078
-    local statY = y + headerH + h * 0.035
-    local details = {x = x + w * 0.025, y = y + h * 0.305, w = w * 0.95, h = h * 0.065}
-    local shopTitleY = y + h * 0.405
-    local shopCardsY = y + h * 0.465
-    local shopCardH = h * 0.175
-    local shopGap = w * 0.012
-    local shopCardW = (w * 0.95 - shopGap * 4) / 5
-    local shopStartX = x + w * 0.025
-    local spawnTitleY = y + h * 0.685
-    local spawnCardsY = y + h * 0.745
-    local spawnCardH = h * 0.145
+    local statH = h * 0.075
+    local statY = y + h * 0.145
+
+    -- One aligned information bar below the profile row.
+    local details = {
+        x = x + w * 0.035,
+        y = y + h * 0.355,
+        w = w * 0.93,
+        h = h * 0.075
+    }
+
+    -- Store cards share one baseline and equal dimensions.
+    local shopTitleY = y + h * 0.455
+    local shopCardsY = y + h * 0.505
+    local shopCardH = h * 0.185
+    local shopGap = w * 0.014
+    local shopCardW = (w * 0.93 - shopGap * 4) / 5
+    local shopStartX = x + w * 0.035
+
+    -- Spawn choices form a separate, balanced row near the bottom.
+    local spawnTitleY = y + h * 0.735
+    local spawnCardsY = y + h * 0.785
+    local spawnCardH = h * 0.165
     local spawnGap = w * 0.025
-    local spawnCardW = (w * 0.95 - spawnGap * 2) / 3
-    local spawnStartX = x + w * 0.025
+    local spawnCardW = (w * 0.93 - spawnGap * 2) / 3
+    local spawnStartX = x + w * 0.035
 
     return {
         header = {x = x, y = y, w = w, h = headerH},
