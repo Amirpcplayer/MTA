@@ -143,7 +143,14 @@ addEventHandler("maket:open", resourceRoot, function(mode, data, ownedData)
 
     setElementFrozen(localPlayer, true)
     local x,y,z = getElementPosition(localPlayer)
-    setCameraMatrix(x+3.2, y-3.8, z+1.35, x, y, z+0.9)
+    -- Place the camera behind the player and slightly to their right,
+    -- using the player's current facing direction instead of world axes.
+    local _,_,rz = getElementRotation(localPlayer)
+    local angle = math.rad(rz)
+    local distance, side = 4.2, 0.75
+    local camX = x + math.sin(angle)*distance + math.cos(angle)*side
+    local camY = y - math.cos(angle)*distance + math.sin(angle)*side
+    setCameraMatrix(camX, camY, z+1.45, x, y, z+0.95)
     showChat(false)
     hideNativeHud()
     showCursor(true)
