@@ -1,118 +1,195 @@
 local accSys = exports["[4L]Accounts"]
+local core = exports["[4L]Core"]
+local factionSys = exports["[4L]Faction"]
 
-function findEmptyCarSeat(vehicle)
-    local max = getVehicleMaxPassengers(vehicle)
-    local pas = getVehicleOccupants(vehicle)
-    for i=1, max do
-        if not pas[i] then
-            return i
+local allowedFactions = { [1]=true, [2]=true, [3]=true, [5]=true }
+local MAX_DISTANCE = 10
+local GET_DISTANCE = 20
+
+local function msg(player, text, r, g, b)
+    outputChatBox("#55c8ff[Cuff] #ffffff" .. text, player, r or 255, g or 255, b or 255, true)
+end
+
+local function factionID(player)
+    return tonumber(accSys:GetPlayerData(player, "pFaction")) or 0
+end
+
+local function canCuff(player)
+    if not isElement(player) or getElementData(player, "loggedIn") ~= true then return false end
+    if not allowedFactions[factionID(player)] then
+        msg(player, "Shoma ozv PD, FBI, NG ya ICA nistid.", 255, 90, 90)
+        return false
+    end
+    return true
+end
+
+local function findTarget(player, value)
+    if not value then return false end
+    local byID = tonumber(value)
+    for _, target in ipairs(getElementsByType("player")) do
+        if target ~= player then
+            local id = tonumber(accSys:GetPlayerData(target, "pID"))
+            local name = getPlayerName(target):gsub("#%x%x%x%x%x%x", "")
+            if (byID and id == byID) or name:lower() == tostring(value):lower() then
+                return target
+            end
         end
+    end
+    return core:findPlayer(player, value)
+end
+
+local function closeEnough(a, b, maxDistance)
+    if getElementInterior(a) ~= getElementInterior(b) or getElementDimension(a) ~= getElementDimension(b) then
+        return false
+    end
+    local ax, ay, az = getElementPosition(a)
+    local bx, by, bz = getElementPosition(b)
+    return getDistanceBetweenPoints3D(ax, ay, az, bx, by, bz) <= maxDistance
+end
+
+local function targetIsDuty(target)
+    local id = factionID(target)
+    if not allowedFactions[id] then return false end
+    return factionSys:getPlayerDutyStatus(target) == true
+end
+
+local function applyCuff(target, officer)
+    local stage = tonumber(getElementData(target, "cuff:stage")) or 0
+    if stage >= 2 then
+        msg(officer, "In player ghablan kamelan cuff shode ast.", 255, 190, 60)
+        return
+    end
+
+    if stage == 0 then
+        setElementData(target, "cuff:stage", 1, true)
+        setElementData(target, "inCuffp", true, true)
+        toggleControl(target, "enter_exit", false)
+        toggleControl(target, "enter_passenger", false)
+        setPedAnimation(target, "POLICE", "CopTraf_Away", -1, true, false, false, false)
+        msg(officer, "Player dastband zad shod (marhale 1).", 100, 255, 120)
+        msg(target, "Dastband shodid. Baraye vared/kharj shodan az mashin mahdood hastid.", 255, 190, 60)
+        return
+    end
+
+    if isPedInVehicle(target) then removePedFromVehicle(target) end
+    setElementData(target, "cuff:stage", 2, true)
+    setElementData(target, "inCuffp", true, true)
+    toggleAllControls(target, false)
+    setElementFrozen(target, true)
+    setPedAnimation(target, "CRACK", "crckdeth2", -1, false, false, false, true)
+    msg(officer, "Player be zamin oftad va freeze shod.", 100, 255, 120)
+    msg(target, "Dastband shoma kamel shod.", 255, 90, 90)
+end
+
+local function doCuff(officer, target)
+    if not canCuff(officer) then return end
+    if not isElement(target) or getElementType(target) ~= "player" or target == officer then
+        msg(officer, "Player morede nazar peyda nashod.", 255, 90, 90)
+        return
+    end
+    if targetIsDuty(target) then
+        msg(officer, "In Fard Faction Duty Ast.", 255, 90, 90)
+        return
+    end
+    if not closeEnough(officer, target, MAX_DISTANCE) then
+        msg(officer, "Player kheili door ast.", 255, 190, 60)
+        return
+    end
+    applyCuff(target, officer)
+end
+
+addCommandHandler("cuff", function(player, _, targetArg)
+    if not targetArg then msg(player, "Estefade: /cuff <ID>", 255, 190, 60); return end
+    doCuff(player, findTarget(player, targetArg))
+end)
+
+addCommandHandler("uncuff", function(player, _, targetArg)
+    if not canCuff(player) then return end
+    if not targetArg then msg(player, "Estefade: /uncuff <ID>", 255, 190, 60); return end
+    local target = findTarget(player, targetArg)
+    if not isElement(target) or not closeEnough(player, target, GET_DISTANCE) then
+        msg(player, "Player peyda nashod ya kheili door ast.", 255, 90, 90)
+        return
+    end
+    if (tonumber(getElementData(target, "cuff:stage")) or 0) == 0 then
+        msg(player, "In player cuff nist.", 255, 190, 60)
+        return
+    end
+    setElementData(target, "cuff:stage", 0, true)
+    setElementData(target, "inCuffp", false, true)
+    setElementFrozen(target, false)
+    toggleAllControls(target, true)
+    toggleControl(target, "enter_exit", true)
+    toggleControl(target, "enter_passenger", true)
+    setPedAnimation(target, false)
+    msg(player, "Dastband player baz shod.", 100, 255, 120)
+    msg(target, "Dastband shoma baz shod.", 100, 255, 120)
+end)
+
+local function nearestVehicle(player, maxDistance)
+    local px, py, pz = getElementPosition(player)
+    local best, bestDistance
+    for _, vehicle in ipairs(getElementsByType("vehicle")) do
+        if getElementInterior(vehicle) == getElementInterior(player) and getElementDimension(vehicle) == getElementDimension(player) then
+            local x, y, z = getElementPosition(vehicle)
+            local distance = getDistanceBetweenPoints3D(px, py, pz, x, y, z)
+            if distance <= maxDistance and (not bestDistance or distance < bestDistance) then
+                best, bestDistance = vehicle, distance
+            end
+        end
+    end
+    return best
+end
+
+local function emptySeat(vehicle)
+    for seat = 0, getVehicleMaxPassengers(vehicle) do
+        if not getVehicleOccupant(vehicle, seat) then return seat end
     end
     return false
 end
 
-addCommandHandler("cuffp",function(thePlayer,cmd,target)
-	--if accSys:GetPlayerData(thePlayer,"pFaction") >= 1 and accSys:GetPlayerData(thePlayer,"pFaction") <= 3 or accSys:GetPlayerData(thePlayer,"pFaction") >= 10 and accSys:GetPlayerData(thePlayer,"pFaction") <= 15 or accSys:GetPlayerData(thePlayer,"pMafia") >= 1 then
-	if accSys:GetPlayerData(thePlayer,"pFaction") >= 1 and accSys:GetPlayerData(thePlayer,"pFaction") <= 3 then
-		if target then
-			local taraf = exports["[4L]Core"]:findPlayer(thePlayer,target)
-			if taraf then
-				if getElementData(taraf,"inCuffp") == true then
-					outputChatBox("#ff0000(Error): In Player Cuff Ast!",thePlayer,255,255,255,true)
-				else
-					if isPedInVehicle(taraf) == false then
-						x,y,z = getElementPosition(thePlayer)
-						px,py,pz = getElementPosition(taraf)
-						dis = getDistanceBetweenPoints3D(px,py,pz,x,y,z)
-						if dis <= 10 then
-							toggleAllControls(taraf,false)
-							attachElements(taraf,thePlayer,0,0.5,0)
-							setElementFrozen(taraf,true)
-							setElementData(taraf,"inCuffp",true)
-							outputChatBox("#00ff00(Cuff): #ffffffShoma #cccccc"..getPlayerName(taraf).." #ffffffRa Cuff Kardid",thePlayer,255,255,255,true)
-							outputChatBox("#00ff00(Cuff): #ffffffShoma Tavasot #cccccc"..getPlayerName(thePlayer).." #ffffffCuff Shodid",taraf,255,255,255,true)
-						end
-					else
-						outputChatBox("#ff0000In Player Dar Mashin Ast!",thePlayer,255,255,255,true)
-					end
-				end
-			end
-		else
-			outputChatBox("Bezan : /"..cmd.." <id/partofname>",thePlayer,255,255,255,true)
-		end
-	else
-		outputChatBox("#ff0000(Error): Shoma Ozv Mafia Ya Department Nistid!",thePlayer,255,255,255,true)
-	end
+addCommandHandler("getcuff", function(player, _, targetArg)
+    if not canCuff(player) then return end
+    if not targetArg then msg(player, "Estefade: /getcuff <ID>", 255, 190, 60); return end
+    local target = findTarget(player, targetArg)
+    if not isElement(target) or (tonumber(getElementData(target, "cuff:stage")) or 0) == 0 then
+        msg(player, "Player peyda nashod ya cuff nist.", 255, 90, 90)
+        return
+    end
+    if not closeEnough(player, target, GET_DISTANCE) then
+        msg(player, "Player kheili door ast.", 255, 190, 60)
+        return
+    end
+    local vehicle = getPedOccupiedVehicle(player) or nearestVehicle(player, 5)
+    if not vehicle then
+        msg(player, "Hich mashin-e nazdiki peyda nashod.", 255, 90, 90)
+        return
+    end
+    local seat = emptySeat(vehicle)
+    if seat == false then
+        msg(player, "Mashin jaaye khali nadarad.", 255, 90, 90)
+        return
+    end
+    if isPedInVehicle(target) then removePedFromVehicle(target) end
+    detachElements(target)
+    setElementFrozen(target, false)
+    warpPedIntoVehicle(target, vehicle, seat)
+    if tonumber(getElementData(target, "cuff:stage")) == 2 then
+        toggleAllControls(target, false)
+        setElementFrozen(target, true)
+    end
+    msg(player, "Player cuff shode be mashin montaghel shod.", 100, 255, 120)
 end)
 
-addCommandHandler("uncuffp",function(thePlayer,cmd,target)
-	--if accSys:GetPlayerData(thePlayer,"pFaction") >= 1 and accSys:GetPlayerData(thePlayer,"pFaction") <= 3 or accSys:GetPlayerData(thePlayer,"pFaction") >= 10 and accSys:GetPlayerData(thePlayer,"pFaction") <= 15 or accSys:GetPlayerData(thePlayer,"pMafia") >= 1 then
-	if accSys:GetPlayerData(thePlayer,"pFaction") >= 1 and accSys:GetPlayerData(thePlayer,"pFaction") <= 3 then
-		if target then
-			local taraf = exports["[4L]Core"]:findPlayer(thePlayer,target)
-			if taraf then
-				if getElementData(taraf,"inCuffp") == true then
-					x,y,z = getElementPosition(thePlayer)
-					px,py,pz = getElementPosition(taraf)
-					dis = getDistanceBetweenPoints3D(px,py,pz,x,y,z)
-					if dis <= 10 then
-						toggleAllControls(taraf,true)
-						detachElements(taraf)
-						setElementFrozen(taraf,false)
-						setElementData(taraf,"inCuffp",false)
-						outputChatBox("#00ff00(Cuff): #ffffffShoma #cccccc"..getPlayerName(taraf).." #ffffffRa UnCuff Kardid",thePlayer,255,255,255,true)
-						outputChatBox("#00ff00(Cuff): #ffffffShoma Tavasot #cccccc"..getPlayerName(thePlayer).." #ffffffUnCuff Shodid",taraf,255,255,255,true)
-					end
-				else
-					outputChatBox("#ff0000(Error): In Player Cuff Nist!",thePlayer,255,255,255,true)
-				end
-			end
-		else
-			outputChatBox("Bezan : /"..cmd.." <id/partofname>",thePlayer,255,255,255,true)
-		end
-	else
-		outputChatBox("#ff0000(Error): Shoma Ozv Department Nistid!",thePlayer,255,255,255,true)
-	end
+addEvent("cuff:requestTarget", true)
+addEventHandler("cuff:requestTarget", resourceRoot, function(target)
+    local officer = client
+    if not isElement(officer) or not isElement(target) then return end
+    doCuff(officer, target)
 end)
 
-addCommandHandler("getcuffp",function(thePlayer,cmd,target)
-	--if accSys:GetPlayerData(thePlayer,"pFaction") >= 1 and accSys:GetPlayerData(thePlayer,"pFaction") <= 3 or accSys:GetPlayerData(thePlayer,"pFaction") >= 10 and accSys:GetPlayerData(thePlayer,"pFaction") <= 15 or accSys:GetPlayerData(thePlayer,"pMafia") >= 1 then
-	if accSys:GetPlayerData(thePlayer,"pFaction") >= 1 and accSys:GetPlayerData(thePlayer,"pFaction") <= 3 then
-		if target then
-			local taraf = exports["[4L]Core"]:findPlayer(thePlayer,target)
-			if taraf then
-				if getElementData(taraf,"inCuffp") == true then
-					x,y,z = getElementPosition(thePlayer)
-					px,py,pz = getElementPosition(taraf)
-					dis = getDistanceBetweenPoints3D(px,py,pz,x,y,z)
-					if dis <= 20 then
-						Vehicle = getPedOccupiedVehicle(thePlayer)
-						if isPedInVehicle(taraf) == true and isPedInVehicle(thePlayer) == false then
-							removePedFromVehicle(taraf)
-							toggleAllControls(taraf,false)
-							attachElements(taraf,thePlayer,0,0.5,0)
-							setElementFrozen(taraf,true)
-							outputChatBox("#00ff00(Cuff): #ffffffShoma #cccccc"..getPlayerName(taraf).." #ffffffRa Remove GetCuff Kardid",thePlayer,255,255,255,true)
-							outputChatBox("#00ff00(Cuff): #ffffffShoma Tavasot #cccccc"..getPlayerName(thePlayer).." #ffffffRemove GetCuff Shodid",taraf,255,255,255,true)
-						elseif isPedInVehicle(thePlayer) == false and isPedInVehicle(taraf) == false then
-							outputChatBox("#ff0000(Error): Shoma Dar Mashin Nistid!",thePlayer,255,255,255,true)
-						elseif isPedInVehicle(thePlayer) == true and findEmptyCarSeat(Vehicle) and isPedInVehicle(taraf) == false then
-							detachElements(taraf)
-							warpPedIntoVehicle(taraf,Vehicle,findEmptyCarSeat(Vehicle))
-							outputChatBox("#00ff00(Cuff): #ffffffShoma #cccccc"..getPlayerName(taraf).." #ffffffRa GetCuff Kardid",thePlayer,255,255,255,true)
-							outputChatBox("#00ff00(Cuff): #ffffffShoma Tavasot #cccccc"..getPlayerName(thePlayer).." #ffffffGetCuff Shodid",taraf,255,255,255,true)
-						else
-							outputChatBox("#ff0000(Error): Mashin Jaye Khali Nadarad!",thePlayer,255,255,255,true)
-						end
-					end
-				else
-					outputChatBox("#ff0000(Error): In Player Cuff Nist!",thePlayer,255,255,255,true)
-				end
-			end
-		else
-			outputChatBox("Bezan : /"..cmd.." <id/partofname>",thePlayer,255,255,255,true)
-		end
-	else
-		outputChatBox("#ff0000(Error): Shoma Ozv Department Nistid!",thePlayer,255,255,255,true)
-	end
+addEventHandler("onPlayerQuit", root, function()
+    if getElementData(source, "cuff:stage") then
+        setElementData(source, "cuff:stage", 0)
+    end
 end)
