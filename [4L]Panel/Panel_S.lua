@@ -62,6 +62,7 @@ addEventHandler("requestDataFromServer",getRootElement(),function(thePlayer)
 	StatsData[thePlayer][14] = accSys:GetPlayerData(thePlayer,"pCarSlot")	
 	
 	triggerClientEvent(thePlayer, "SendDataToClientForStats", thePlayer, thePlayer, StatsData)
+    triggerClientEvent(thePlayer, "F1SetSpawn", thePlayer, tonumber(accSys:GetPlayerData(thePlayer, "pSpawn")) or 0)
 	for i=20,50 do
 		if allowedGuns[i] then
 			triggerClientEvent("LoadSkillGuns",thePlayer,thePlayer,accSys:GetPlayerData(thePlayer,"pSkill"..i..""),i)
@@ -302,8 +303,10 @@ addEvent("ClearFP",true)
 addEventHandler("ClearFP",getRootElement(),function(thePlayer)
 	if accSys:GetPlayerData(thePlayer,"pGold") >= 400 then
 		accSys:SetPlayerData(thePlayer,"pGold",tonumber(accSys:GetPlayerData(thePlayer,"pGold"))-400)
-		exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Movafaghiat 60 FP Khod Ra Pak Kardid","success")
-		accSys:SetPlayerData(thePlayer,"pFactionPunish",tonumber(accSys:GetPlayerData(thePlayer,"pFactionPunish"))-60)
+        local currentFP = tonumber(accSys:GetPlayerData(thePlayer,"pFactionPunish")) or 0
+        local clearedFP = math.min(30, math.max(0, currentFP))
+        accSys:SetPlayerData(thePlayer,"pFactionPunish", math.max(0, currentFP - 30))
+        exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Movafaghiat "..clearedFP.." FP Khod Ra Pak Kardid","success")
 	else
 		exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Gold Kafi Nadarid!","error")
 	end
@@ -323,16 +326,19 @@ end)
 addEvent("House",true)
 addEventHandler("House",getRootElement(),function(thePlayer)
 	accSys:SetPlayerData(thePlayer,"pSpawn",2)
+    triggerClientEvent(thePlayer, "F1SetSpawn", thePlayer, 2)
 	exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Spawn Khod Ra Be House Kardid","success")
 end)
 addEvent("Civilian",true)
 addEventHandler("Civilian",getRootElement(),function(thePlayer)
 	accSys:SetPlayerData(thePlayer,"pSpawn",0)
+    triggerClientEvent(thePlayer, "F1SetSpawn", thePlayer, 0)
 	exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Spawn Khod Ra Be Civilian Kardid","success")
 end)
 addEvent("Faction",true)
 addEventHandler("Faction",getRootElement(),function(thePlayer)
 	accSys:SetPlayerData(thePlayer,"pSpawn",1)
+    triggerClientEvent(thePlayer, "F1SetSpawn", thePlayer, 1)
 	exports["[4L]Notification"]:addNotification(thePlayer,"Shoma Ba Spawn Khod Ra Be Faction Kardid","success")
 end)
 
