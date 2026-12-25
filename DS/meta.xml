@@ -1,0 +1,9 @@
+<meta>
+    <info author="DS" version="1.1" name="Thunderking" type="script" />
+	
+	<script src="script.lua" type="client" />
+	<file src="3062.col" type="client" />
+	<file src="3062.dff" type="client" />
+	<file src="3062.txd" type="client" />
+	
+</meta>

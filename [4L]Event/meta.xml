@@ -1,0 +1,26 @@
+<meta>
+	<script src="events_s.lua" type="server" cache="false" />
+	<script src="events_c.lua" type="client" cache="false" />
+	
+	<file src="assets/Background.png"/>
+	<file src="assets/Font.ttf"/>
+	<file src="assets/Derby.png"/>
+	<file src="assets/duel.png"/>
+	<file src="assets/dice.png"/>
+	<file src="assets/LCS.png"/>
+	<file src="assets/paintball.png"/>
+	<file src="assets/Race.png"/>
+	<file src="assets/check.png"/>
+	<file src="assets/first.png"/>
+	<file src="assets/stunt.png" />
+	<file src="assets/parkour.png" />
+	<file src="assets/custom.png" />
+	<file src="assets/war.png" />
+	<file src="assets/hide.png" />
+	<file src="assets/confirm.png" />
+	<file src="assets/close.png" />
+	<file src="assets/event.png" />
+	<file src="assets/sound.mp3" />
+	<file src="bg1.png" />
+
+</meta>

@@ -1,0 +1,5 @@
+<meta>
+	<info description="Thunderking" version="0.1.3" type="script" />
+	<script src="client.lua" type="client" />
+	<file src="kmb_atmx.txd" type="client" />
+</meta>

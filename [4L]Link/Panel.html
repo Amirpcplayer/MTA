@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppinsadisplay=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        *:focus,
+        *:active {
+            outline: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            display: grid;
+            height: 100%;
+            width: 100%;
+            font-family: "Poppins", sans-serif;
+            place-items: center;
+        }
+
+        .wrapper {
+            display: inline-flex;
+            list-style: none;
+            background: linear-gradient(-45deg, #ff0000, #40ff00);
+            padding: 60px;
+            justify-content: center;
+            border-radius: 35px;
+            background-size: 400% 400%;
+            -webkit-animation: Gradient 9s ease infinite;
+            -moz-animation: Gradient 9s ease infinite;
+            animation: Gradient 9s ease infinite;
+            line-height: 1.3;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @-webkit-keyframes Gradient {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        .wrapper .icon {
+            position: relative;
+            background: #ffffff;
+            border-radius: 50%;
+            padding: 15px;
+            margin: 10px;
+            width: 50px;
+            height: 50px;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .wrapper .tooltip {
+            position: absolute;
+            top: 0;
+            font-size: 14px;
+            background: #ffffff;
+            color: #ffffff;
+            padding: 5px 8px;
+            border-radius: 5px;
+            box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .wrapper .tooltip::before {
+            position: absolute;
+            content: "";
+            height: 8px;
+            width: 8px;
+            background: #ffffff;
+            bottom: -13px;
+            left: 50%;
+            border-radius: 50px;
+            transform: translate(-50%) rotate(45deg);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .wrapper .icon:hover .tooltip {
+            top: -45px;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .wrapper .icon:hover span,
+        .wrapper .icon:hover .tooltip {
+            text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        .wrapper .instagram:hover,
+        .wrapper .instagram:hover .tooltip,
+        .wrapper .instagram:hover .tooltip::before {
+            background: linear-gradient(315deg, #feda75, #fa7e1e, #d62976, #4f5bd5);
+            color: #ffffff;
+        }
+
+        .wrapper .telegram:hover,
+        .wrapper .telegram:hover .tooltip,
+        .wrapper .telegram:hover .tooltip::before {
+            background: linear-gradient(315deg, #229ED9, #229ED9);
+            color: #ffffff;
+        }
+
+        .wrapper .discord:hover,
+        .wrapper .discord:hover .tooltip,
+        .wrapper .discord:hover .tooltip::before {
+            background: linear-gradient(315deg, #000cf6, #000cf6);
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <ul class="wrapper">
+        <li class="icon instagram" data-link="instagram">
+            <span class="tooltip">instagram</span>
+            <img class="thunder" src='Files/Instagram.png' style='width:20px;height:20px;top: 50%;'>
+        </li>
+        <li class="icon telegram" data-link="telegram">
+            <span class="tooltip">Telegram</span>
+            <img class="thunder" src='Files/Telegram.png' style='width:20px;height:20px;top: 50%;'>
+        </li>
+        <li class="icon discord" data-link="discord">
+			<span class="tooltip">Discord</span>
+            <img class="thunder" src='Files/Discord.png' style='width:20px;height:18px;top: 50%;'>
+        </li>
+    </ul>
+</body>
+<script>
+    document.querySelectorAll(".instagram").forEach(element => {
+        element.addEventListener("click", function(){
+            mta.triggerEvent("showSocialPanel", element.dataset.link);
+        });
+    });
+    document.querySelectorAll(".telegram").forEach(element => {
+        element.addEventListener("click", function(){
+            mta.triggerEvent("showSocialPanel", element.dataset.link);
+        });
+    });
+    document.querySelectorAll(".discord").forEach(element => {
+        element.addEventListener("click", function(){
+            mta.triggerEvent("showSocialPanel", element.dataset.link);
+        });
+    });
+</script>
+</html>

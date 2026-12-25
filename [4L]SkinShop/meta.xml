@@ -1,0 +1,17 @@
+<meta>
+	<info name="Skin Shop" author="Thunderking" version="1.0.0" type="script" description="Tel : @Thunderking"/>
+
+	<script src="client.lua" type="client" cache="false"/>
+	<script src="server.lua" type="server" />
+
+	<file src="Files/line.png" />
+	<file src="Files/left.png" />
+	<file src="Files/right.png" />
+	
+	<file src="Files/calibri_bold.ttf" />
+	<file src="Files/calibri_default.ttf" />
+
+    <file src="Files/shader.fx" />
+	
+    <file src="Sounds/Click.mp3" />
+</meta>

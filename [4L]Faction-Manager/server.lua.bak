@@ -1,0 +1,222 @@
+local accSys = exports["[MR]Accounts"]
+local miscSys = exports["[MR]Core"]
+local dbpTime = 500
+
+addEvent("openFactionPanel",true)
+addEventHandler("openFactionPanel", root,
+function ( thePlayer )
+	if getElementData(thePlayer, "loggedIn") == true then
+		local rank = tonumber(accSys:GetPlayerData(thePlayer,"pFactionRank"))
+		if rank >= 6 then
+			triggerClientEvent("toggleFcPanel", thePlayer, thePlayer)
+		end
+	end
+end)
+
+addEvent("infoFaction",true)
+addEventHandler("infoFaction", root,
+function (root)
+	local query = dbQuery(accSys:getMySQLC(), "SELECT * FROM accounts;" )
+	local result, numrows = dbPoll(query, dbpTime)
+	for index, row in pairs(result) do
+		local myFac = tonumber(accSys:GetPlayerData(root,"pFaction"))
+		local factioneyaru = row['pFaction']
+		if tonumber(factioneyaru) == tonumber(myFac) then
+			local name = row['pName']
+			local rank = row['pFactionRank']
+			local lvl = tostring(row['pLevel'])
+			local fmember = name
+			triggerClientEvent("infoFactionPanel", root, fmember, lvl)
+		end
+	end
+end)
+
+addEvent("getPlayerFactionData",true)
+addEventHandler("getPlayerFactionData",getRootElement(),function(client,finalName)
+	local query = dbQuery(accSys:getMySQLC(), "SELECT * FROM accounts;" )
+	local result, numrows = dbPoll(query, dbpTime)
+	for index, row in pairs(result) do
+		local pName = row["pName"]
+		if pName == finalName then
+			local pLevel = row["pLevel"]
+			local pFWarn = row["pFactionWarn"]
+			local pLastLogin = row["pLastLogin"]
+			local pRank = row["pFactionRank"]
+			if pRank == 7 then
+				finalRank = "Leader"
+			elseif pRank == 6 then
+				finalRank = "Sub-Leader"
+			else
+				finalRank = "Rank "..pRank..""
+			end
+			triggerClientEvent("SetPlayerDataOnGui",client,client,pLevel,pFWarn,pLastLogin,finalRank)
+		end
+	end
+end)
+
+
+addEvent("KickFromFaction",true)
+addEventHandler("KickFromFaction",getRootElement(),function(client,fName,fFp)
+	if tonumber(fFp) <= 60 and 0 <= tonumber(fFp) then
+		if getPlayerFromName(fName) then
+			local Player = getPlayerFromName(fName)
+			local rank = tonumber(accSys:GetPlayerData(Player,"pFactionRank"))
+		    if rank ~= 7 then
+				setPlayerNametagColor(Player,255,255,255)
+				setElementModel(Player,accSys:GetPlayerData(Player,"pSkin"))
+				accSys:SetPlayerData(Player, "pFaction", 0)
+				accSys:SetPlayerData(Player, "pSpawn", 0)
+				accSys:SetPlayerData(Player, "pFactionWarn", 0)
+				accSys:SetPlayerData(Player, "pFactionPunish", tonumber(fFp))
+				accSys:SetPlayerData(Player, "pFactionRank",0)
+				exports["[MR]Notification"]:addNotification(Player,"Shoma Ba "..fFp.." Az Faction Kick Shodid!","info")
+				if tonumber(accSys:GetPlayerData(Player,"pSpawn")) == 1 then
+					accSys:SetPlayerData(Player, "pSpawn", 0)
+				end
+			else
+				exports["[MR]Notification"]:addNotification(client,"Leader Ro Ke Nemishe Kick Kard!","error")
+			end
+		else
+			local query = dbQuery(accSys:getMySQLC(), "SELECT * FROM accounts;" )
+			local result, numrows = dbPoll(query, dbpTime)
+			for index, row in pairs(result) do
+				local pName = row["pName"]
+				if pName == fName then
+					local pID = row["pID"]
+					local queryFw = dbQuery(accSys:getMySQLC(), "UPDATE `accounts` SET `pFactionWarn` = ? WHERE `pID` = '"..pID.."'",0)
+					dbFree( queryFw )
+					local pSpawn = row["pSpawn"]
+					if pSpawn == 1 then
+						local query2 = dbQuery(accSys:getMySQLC(), "UPDATE `accounts` SET `pSpawn` = ? WHERE `pID` = '"..pID.."'",0)
+						dbFree( query2 )
+					end
+					local query1 = dbQuery(accSys:getMySQLC(), "UPDATE `accounts` SET `pFaction` = ?, `pFactionRank` = ?, `pFactionPunish` = ?, `pSkin` = ? WHERE `pID` = '"..pID.."'",0,0,tonumber(fFp),0)
+					dbFree( query1 )
+				end
+			end
+		end
+		exports["[MR]Notification"]:addNotification(client,"Player "..fName.." Ba Fp "..fFp.." Az Faction Ba Movafaqiat Kick Shod!","info")
+		triggerEvent("infoFaction",client,client)
+		triggerClientEvent("reloadPageEvent",client,client)
+	else
+		exports["[MR]Notification"]:addNotification(client,"Fp Bayad (0-60) Bashe","error")
+	end
+end)
+
+addEvent("GiveFW",true)
+addEventHandler("GiveFW",getRootElement(),function(client,finalPlayerName)
+	if getPlayerFromName(finalPlayerName) then
+		local Player = getPlayerFromName(finalPlayerName)
+			local rank = tonumber(accSys:GetPlayerData(Player,"pFactionRank"))
+		    if rank ~= 7 then
+			local SarjamFw = tonumber(accSys:GetPlayerData(Player,"pFactionWarn"))+1
+			accSys:SetPlayerData(Player,"pFactionWarn", tonumber(SarjamFw) )
+			if SarjamFw == 3 then
+				setPlayerNametagColor(Player,255,255,255)
+				setElementModel(Player,accSys:GetPlayerData(Player,"pSkin"))
+				accSys:SetPlayerData(Player, "pFaction", 0)
+				accSys:SetPlayerData(Player, "pFactionWarn", 0)
+				accSys:SetPlayerData(Player, "pFactionPunish",60)
+				accSys:SetPlayerData(Player, "pFactionRank",0)
+				takeAllWeapons( Player )
+				exports["[MR]Notification"]:addNotification(client,"Player "..getPlayerName(Player).." Be Dalil Daryaft 3 Faction Warn, Az Faction Ba 60Fp Kick Shod! ","info")
+				exports["[MR]Notification"]:addNotification(Player,"Shoma Be Dalil Daryaft 3 Faction Warn, Az Faction Ba 60Fp Kick Shodid!","warning")
+				if tonumber(accSys:GetPlayerData(Player,"pSpawn")) == 1 then
+				accSys:SetPlayerData(Player, "pSpawn", 0)
+				end
+			else
+				exports["[MR]Notification"]:addNotification(client,"Shoma Be Member "..finalPlayerName.." Meqdare 1 Faction Warn Dadid!","success")
+			end
+		else
+			exports["[MR]Notification"]:addNotification(Player,"Be Leader Ke Nemishe Fw Dad!","error")
+		end
+	else
+		local query = dbQuery(accSys:getMySQLC(), "SELECT * FROM accounts;" )
+		local result, numrows = dbPoll(query, dbpTime)
+		for index, row in pairs(result) do
+			local pName = row["pName"]
+			if pName == finalPlayerName then
+				local pID = row["pID"]
+				local pFwarns = row["pFactionWarn"]
+				local pRank = row["pFactionRank"]
+				if pRank ~= 7 then
+				local NextFw = tonumber(pFwarns) + 1
+				if NextFw == 3 then
+					local queryFw = dbQuery(accSys:getMySQLC(), "UPDATE `accounts` SET `pFactionWarn` = ? WHERE `pID` = '"..pID.."'",0)
+					dbFree( queryFw )
+					local pSpawn = row["pSpawn"]
+					if pSpawn == 1 then
+						local query2 = dbQuery(accSys:getMySQLC(), "UPDATE `accounts` SET `pSpawn` = ? WHERE `pID` = '"..pID.."'",0)
+						dbFree( query2 )
+					end
+					local query1 = dbQuery(accSys:getMySQLC(), "UPDATE `accounts` SET `pFaction` = ?, `pFactionRank` = ?, `pFactionPunish` = ?, `pSkin` = ? WHERE `pID` = '"..pID.."'",0,0,60,0)
+					dbFree( query1 )
+				else
+					local queryFw = dbQuery(accSys:getMySQLC(), "UPDATE `accounts` SET `pFactionWarn` = ? WHERE `pID` = '"..pID.."'",NextFw)
+					dbFree( queryFw )
+				end
+			end
+		end
+		end
+	end
+	triggerEvent("infoFaction",client,client)
+	triggerClientEvent("reloadPageEvent",client,client)
+end)
+
+
+addEvent("removeFw",true)
+addEventHandler("removeFw",getRootElement(),function(client,finalPlayerName)
+	local query = dbQuery(accSys:getMySQLC(), "SELECT * FROM accounts;" )
+	local result, numrows = dbPoll(query, dbpTime)
+	for index, row in pairs(result) do
+		local pName = row["pName"]
+		if pName == finalPlayerName then
+			if getPlayerName(client) ~= finalPlayerName then
+				local pRank = row["pFactionRank"]
+				if pRank ~= 7 then
+					local pFwarns = row["pFactionWarn"]
+					if pFwarns > 0 then
+						if pFwarns == 1 then
+							if getPlayerFromName(finalPlayerName) then
+								accSys:SetPlayerData(getPlayerFromName(finalPlayerName),'pFactionWarn',0)
+								exports["[MR]Notification"]:addNotification(client,"Shoma 1 Faction Warn Member "..finalPlayerName.." Ra Pak Kardid!","success")
+								local esmeesh = getPlayerName(client)
+								local rankesh = tonumber(accSys:GetPlayerData(client,"pFactionRank"))
+								if rankesh == 6 then  magham = "Sub-Leader" elseif rankesh == 7 then  magham = "Leader" end
+								exports["[MR]Notification"]:addNotification(getPlayerFromName(finalPlayerName),""..magham.." "..esmeesh.." 1 Faction Warn Shoma Ra Pak Kard!","info")
+							else
+								exports["[MR]Notification"]:addNotification(client,"Shoma 1 Faction Warn Member "..finalPlayerName.." Ra Pak Kardid!","success")
+								local theID = row["pID"]
+								local queryFw = dbQuery(accSys:getMySQLC(), "UPDATE `accounts` SET `pFactionWarn` = ? WHERE `pID` = '"..theID.."'",0)
+								dbFree(queryFw)
+							end
+						elseif pFwarns == 2 then
+							if getPlayerFromName(finalPlayerName) then
+								accSys:SetPlayerData(getPlayerFromName(finalPlayerName),'pFactionWarn',1)
+								exports["[MR]Notification"]:addNotification(client,"Shoma 1 Faction Warn Member "..finalPlayerName.." Ra Pak Kardid!","success")
+								
+								
+								local esmeesh = getPlayerName(client)
+								local rankesh = tonumber(accSys:GetPlayerData(client,"pFactionRank"))
+								if rankesh == 6 then  magham = "Sub-Leader" elseif rankesh == 7 then  magham = "Leader" end
+								exports["[MR]Notification"]:addNotification(getPlayerFromName(finalPlayerName),""..magham.." "..esmeesh.." 1 Faction Warn Shoma Ra Pak Kard!","success")
+							else
+								exports["[MR]Notification"]:addNotification(client,"Shoma 1 Faction Warn Member "..finalPlayerName.." Ra Pak Kardid!","info")
+					
+								local theID = row["pID"]
+								local queryFw = dbQuery(accSys:getMySQLC(), "UPDATE `accounts` SET `pFactionWarn` = ? WHERE `pID` = '"..theID.."'",1)
+								dbFree(queryFw)
+							end
+						end
+					else
+						exports["[MR]Notification"]:addNotification(client,"In Player Faction Warn Nadarad!","error")
+					end
+				else
+					exports["[MR]Notification"]:addNotification(client,"Leader Faction Warn Nadarad!","error")
+				end
+			else
+				exports["[MR]Notification"]:addNotification(client,"Shoma Ejaze Remove Kardane Faction Warn Khod Ra Nadarid!","error")
+			end
+		end
+	end
+end)

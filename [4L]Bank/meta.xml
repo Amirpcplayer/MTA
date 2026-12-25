@@ -1,0 +1,17 @@
+<meta>
+    <info author="Thunderking" name="Bank System" version="1.0.0"></info>
+	
+	<!--Scripts-->
+    <script src="bank_s.lua" type="server" cache="false" />
+    <script src="bank_c.lua" type="client" cache="false" />
+   
+	<!--Files-->
+	<file src="IranSans.ttf" />
+	<file src="Files/BankBG.png" />
+	<file src="Files/Variz.png" />
+	<file src="Files/Enteghal.png" />
+	<file src="Files/Bardasht.png" />
+	<file src="Files/Mojoodi.png" />
+	<file src="Files/Bazgasht.png" />
+
+</meta>

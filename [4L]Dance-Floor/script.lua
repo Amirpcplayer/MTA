@@ -1,0 +1,8 @@
+﻿txd = engineLoadTXD ( "DanceFloor.txd" )
+engineImportTXD ( txd, 1934 )
+col = engineLoadCOL ( "DanceFloor.col" )
+engineReplaceCOL ( col, 1934 )
+dff = engineLoadDFF ( "DanceFloor.dff", 0 )
+engineReplaceModel ( dff, 1934,true )
+engineSetModelLODDistance(1934, 300)
+setOcclusionsEnabled( false )

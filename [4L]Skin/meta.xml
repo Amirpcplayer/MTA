@@ -1,0 +1,153 @@
+ <meta>
+    <info type="misc" name="Skin" author="4lifeMTA" description="" version="1.0" />
+	
+	<file src="Female/11.txd"></file>
+    <file src="Female/11.dff"></file>
+	<file src="Female/zanpd.txd"></file>
+    <file src="Female/zanpd.dff"></file>
+	<file src="Female/12.txd"></file>
+    <file src="Female/12.dff"></file>
+	<file src="Female/46.txd"></file>
+    <file src="Female/46.dff"></file>
+	<file src="Female/13.txd"></file>
+    <file src="Female/13.dff"></file>
+	<file src="Female/91.txd"></file>
+    <file src="Female/91.dff"></file>
+	<file src="Female/131.txd"></file>
+    <file src="Female/131.dff"></file>
+	<file src="Female/148.txd"></file>
+    <file src="Female/148.dff"></file>
+	<file src="Female/145.txd"></file>
+    <file src="Female/145.dff"></file>
+	<file src="Female/151.txd"></file>
+    <file src="Female/151.dff"></file>
+	<file src="Female/152.txd"></file>
+    <file src="Female/152.dff"></file>
+	<file src="Female/129.dff"></file>
+	<file src="Female/129.txd"></file> 
+	<file src="Female/6.dff"></file>
+	<file src="Female/6.txd"></file> 
+	
+	
+	
+	
+	
+	
+	
+	<file src="Male/1.dff"></file>
+	<file src="Male/1.txd"></file>	
+	<file src="Male/2.dff"></file>
+	<file src="Male/2.txd"></file>
+	<file src="Male/22.dff"></file>
+	<file src="Male/22.txd"></file>
+	<file src="Male/15.dff"></file>
+	<file src="Male/15.txd"></file>
+	<file src="Male/16.dff"></file>
+	<file src="Male/16.txd"></file>
+	<file src="Male/17.dff"></file>
+	<file src="Male/17.txd"></file>
+	<file src="Male/19.dff"></file>
+	<file src="Male/19.txd"></file>
+	<file src="Male/21.dff"></file>
+	<file src="Male/21.txd"></file>
+	<file src="Male/24.dff"></file>
+	<file src="Male/24.txd"></file>
+	<file src="Male/25.dff"></file>
+	<file src="Male/25.txd"></file>
+	<file src="Male/28.dff"></file>
+	<file src="Male/28.txd"></file>
+	<file src="Male/37.dff"></file>
+	<file src="Male/37.txd"></file>
+	
+	<file src="Male/44.dff"></file>
+	<file src="Male/44.txd"></file>
+	<file src="Male/45.dff"></file>
+	<file src="Male/45.txd"></file>
+	<file src="Male/47.dff"></file>
+	<file src="Male/47.txd"></file>
+	<file src="Male/48.dff"></file>
+	<file src="Male/48.txd"></file>
+	<file src="Male/49.dff"></file>
+	<file src="Male/49.txd"></file>
+	<file src="Male/51.dff"></file>
+	<file src="Male/51.txd"></file>
+	<file src="Male/52.dff"></file>
+	<file src="Male/52.txd"></file>
+	<file src="Male/57.dff"></file>
+	<file src="Male/57.txd"></file>
+	<file src="Male/58.dff"></file>
+	<file src="Male/58.txd"></file>
+	<file src="Male/60.dff"></file>
+	<file src="Male/60.txd"></file>
+	
+	<file src="Male/62.dff"></file>
+	<file src="Male/62.txd"></file>
+	<file src="Male/66.dff"></file>
+	<file src="Male/66.txd"></file>
+	<file src="Male/68.dff"></file>
+	<file src="Male/68.txd"></file>
+	<file src="Male/78.dff"></file>
+	<file src="Male/78.txd"></file>
+	<file src="Male/80.dff"></file>
+	<file src="Male/80.txd"></file>
+	<file src="Male/81.dff"></file>
+	<file src="Male/81.txd"></file>
+	<file src="Male/82.dff"></file>
+	<file src="Male/82.txd"></file>
+	<file src="Male/83.dff"></file>
+	<file src="Male/83.txd"></file>
+	<file src="Male/84.dff"></file>
+	<file src="Male/84.txd"></file>
+	<file src="Male/87.dff"></file>
+	<file src="Male/87.txd"></file>
+	<file src="Male/95.dff"></file>
+	<file src="Male/95.txd"></file>
+	
+	<file src="Male/99.dff"></file>
+	<file src="Male/99.txd"></file>
+	<file src="Male/113.dff"></file>
+	<file src="Male/113.txd"></file>
+	<file src="Male/118.dff"></file>
+	<file src="Male/118.txd"></file>
+	<file src="Male/121.dff"></file>
+	<file src="Male/121.txd"></file>
+	<file src="Male/126.dff"></file>
+	<file src="Male/126.txd"></file>
+	<file src="Male/127.dff"></file>
+	<file src="Male/127.txd"></file>
+	<file src="Male/132.dff"></file>
+	<file src="Male/132.txd"></file>
+	<file src="Male/134.dff"></file>
+	<file src="Male/134.txd"></file>
+	<file src="Male/135.dff"></file>
+	<file src="Male/135.txd"></file>
+	<file src="Male/137.dff"></file>
+	<file src="Male/137.txd"></file>
+	<file src="Male/142.dff"></file>
+	<file src="Male/142.txd"></file>
+	
+	<file src="Male/153.dff"></file>
+	<file src="Male/153.txd"></file>
+	<file src="Male/168.dff"></file>
+	<file src="Male/168.txd"></file>
+	<file src="Male/183.dff"></file>
+	<file src="Male/183.txd"></file>
+	<file src="Male/203.dff"></file>
+	<file src="Male/203.txd"></file>
+	<file src="Male/204.dff"></file>
+	<file src="Male/204.txd"></file>
+	<file src="Male/213.dff"></file>
+	<file src="Male/213.txd"></file>
+	<file src="Male/221.dff"></file>
+	<file src="Male/221.txd"></file>
+	<file src="Male/234.dff"></file>
+	<file src="Male/234.txd"></file>
+	<file src="Male/255.dff"></file>
+	<file src="Male/255.txd"></file>
+	<file src="Male/261.dff"></file>
+	<file src="Male/261.txd"></file>
+	<file src="Male/279.dff"></file>
+	<file src="Male/279.txd"></file>
+	
+	<script type="client" src="skins.lua" />
+</meta>

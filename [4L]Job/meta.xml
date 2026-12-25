@@ -1,0 +1,18 @@
+<meta>
+    <info author="Thunderking" />
+	
+	<!--Client -->
+	<script src="Job_C.lua" type="client" cache="false" />
+
+	<!--Server -->
+	<script src="Job_S.lua" type="server" cache="false" />
+
+	<!-- Files -->
+	<file src="Files/Box.png" />
+	<file src="Files/BoxJobInv.png" />
+	<file src="Files/Font.ttf" />
+	
+	<!-- Object -->
+	<file src="Object/Kolang.txd" />
+	<file src="Object/Kolang.dff" />
+</meta>

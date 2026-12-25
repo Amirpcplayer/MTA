@@ -1,0 +1,44 @@
+<meta>
+	<!-- Scripts -->
+    <script src="Panel_S.lua" type="server" cache="false" />
+    <script src="Panel_C.lua" type="client" cache="false" />
+	<!-- Imgs -->
+    <file src="Imgs/ChangeName.png" type="client" />
+    <file src="Imgs/Civilian.png" type="client" />
+    <file src="Imgs/ClearFP.png" type="client" />
+    <file src="Imgs/ClickNext.png" type="client" />
+    <file src="Imgs/ClickBack.png" type="client" />
+    <file src="Imgs/CName.png" type="client" />
+    <file src="Imgs/ColorName.png" type="client" />
+    <file src="Imgs/F1-Settings.png" type="client" />
+    <file src="Imgs/F1-Shop.png" type="client" />
+    <file src="Imgs/F1-VIPShop.png" type="client" />
+    <file src="Imgs/F1-Status.png" type="client" />
+    <file src="Imgs/F1-Skills.png" type="client" />
+    <file src="Imgs/Faction.png" type="client" />
+    <file src="Imgs/House.png" type="client" />
+    <file src="Imgs/Money.png" type="client" />
+    <file src="Imgs/CarSlot.png" type="client" />
+    <file src="Imgs/VIP-7.png" type="client" />
+    <file src="Imgs/VIP-30.png" type="client" />
+    <file src="Imgs/Sniper.png" type="client" />
+    <file src="Imgs/Katana.png" type="client" />
+    <file src="Imgs/MoneyMaket.png" type="client" />
+    <file src="Imgs/Minigun.png" type="client" />
+    <file src="Imgs/SpeakerMonth.png" type="client" />
+    <file src="Imgs/SpeakerYear.png" type="client" />
+	<!-- Sounds -->
+    <file src="Sounds/Click.mp3" type="client" />
+	<!-- Files -->
+    <file src="Files/IranSans.ttf" type="client" />
+	<!-- Weapons -->
+    <file src="Weapons/Skills-24.png" />
+    <file src="Weapons/Skills-25.png" />
+    <file src="Weapons/Skills-26.png" />
+    <file src="Weapons/Skills-28.png" />
+    <file src="Weapons/Skills-29.png" />
+    <file src="Weapons/Skills-30.png" />
+    <file src="Weapons/Skills-31.png" />
+    <file src="Weapons/Skills-32.png" />
+    <file src="Weapons/Skills-33.png" />
+</meta>

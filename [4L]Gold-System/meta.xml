@@ -1,0 +1,7 @@
+<meta>
+    <info author="**ThunderMTA Scripters Team**" type="script" />
+	    <script src="ServerSide.lua" type="server" />
+	<export function="takePlayerGold" type="server" />
+	<export function="givePlayerGold" type="server" />
+	<export function="getPlayerGold" type="server" />
+</meta>

@@ -1,0 +1,5 @@
+<meta>
+	<info author="Thunderking"  name="Death Match Time" version="1.3.0" type="script" />
+	<script src="DMT_S.lua" type="server"/>	
+	<script src="DMT_C.lua" type="client"/>	
+</meta>

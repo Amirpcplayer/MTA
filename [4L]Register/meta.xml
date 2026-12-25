@@ -1,0 +1,18 @@
+<meta>
+	<info author="Thunderking" version="1.0" name="Register" description="Thunderking"/>
+	<script src="register_s.lua" type="server" />
+	<script src="register_c.lua" type="client" cache="false"/>
+	
+	<file src="assets/Male.png"/>
+	<file src="assets/MaleA.png"/>
+	<file src="assets/Female.png"/>
+	<file src="assets/FemaleA.png"/>
+	<file src="assets/Register.png"/>
+	<file src="assets/Submit.png"/>
+	<file src="assets/SubmitA.png"/>
+	<file src="assets/Click.mp3"/>
+	<file src="assets/Notification.mp3"/>
+	<file src="assets/rage.ttf"/>
+	
+	<export function="OpenRegisterMenu" type="server"/>
+</meta>

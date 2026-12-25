@@ -1,0 +1,52 @@
+<meta>
+	
+	<info author="GG Team" name="Speedometer" type="misc" description="Speedometer" version="1.2"/>
+	<script src="sourceC.lua" type="client" validate="false"/>
+	<script src="sourceS.lua" type="server" />
+
+	<file src="hud_mask.fx" type="client" />
+	<file src="font.ttf" type="client" />
+	<file src="font1.ttf" type="client" />
+	<file src="GOTHIC.ttf" type="client" />
+	
+	
+	<file src="include/tex_matrix.fx" type="client" />
+	<file src="images/speedofeher.png" type="client" />
+	<file src="images/dot.png" type="client" />
+	<file src="images/benzin.png" type="client" />
+	<file src="images/speedonyil.png" type="client" />
+	<file src="images/speedoteljes.png" type="client" />
+	<file src="images/speedoteljes1.png" type="client" />
+	<file src="images/kadrdande.png" type="client" />
+	<file src="images/speedoteljes2.png" type="client" />
+	<file src="images/speedoteljes3.png" type="client" />
+	<file src="images/speedoszamok.png" type="client" />
+	<file src="images/speedoszamok1.png" type="client" />
+	<file src="images/speedoszamok2.png" type="client" />
+	<file src="images/speedoszamok3.png" type="client" />
+	<file src="images/bg.png" type="client" />
+	<file src="images/speedobenzinnitro.png" type="client" />
+	<file src="images/speedobenzin.png" type="client" />
+	<file src="images/speedonitro.png" type="client" />
+	<file src="images/f_big.png" type="client" />
+	<file src="images/f_small.png" type="client" />
+	<file src="images/f_mid.png" type="client" />
+	<file src="images/speedo.png" type="client" />
+	<script src="hou_circle.lua" type="client" />
+	<file src="hou_circle.fx" type="client" />
+	<file src="images/engine.png" type="client" />
+	<file src="images/lock.png" type="client" />
+	<file src="images/unlock.png" type="client" />
+	<file src="images/belt.png" type="client" />
+	<file src="images/FuelScale.png" type="client" />
+	<file src="images/light.png" type="client" />
+	<file src="images/handbrake.png" type="client" />+
+	<file src="sound/belt_close.mp3" type="client" />
+	<file src="sound/belt_open.mp3" type="client" />
+	<file src="sound/brake_false.mp3" type="client" />
+	<file src="sound/brake_true.mp3" type="client" />
+	<file src="sound/police_1.wav" type="client" />
+	<file src="sound/police_2.wav" type="client" />
+	<file src="sound/fuel_operation.mp3" type="client" />
+	<file src="sound/engine.mp3" type="client" />
+</meta>

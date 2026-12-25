@@ -1,0 +1,11 @@
+<meta>
+    <script src="report_s.lua" type="server" cache="false" />
+    <script src="report_c.lua" type="client" cache="false" />
+    <file src="BG.png" /> 
+    <file src="Image.png" />
+    <file src="IRANSans.ttf" />
+	<!-- Files -->
+	<file src="Files/BG_Report.png" type="client" />
+	<file src="Files/Close.png" type="client" />
+	<file src="Files/Sabt.png" type="client" />
+</meta>

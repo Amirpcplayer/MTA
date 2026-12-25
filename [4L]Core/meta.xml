@@ -1,0 +1,73 @@
+<meta>
+	<script src="core_s.lua" type="server" cache="false"/>
+	<script src="pay.lua" type="server" cache="false"/>
+	<script src="fps.lua" type="client" cache="false"/>
+	
+	<script src="core_c.lua" type="client" cache="false"/>
+	<script src="Veh_Color_C.lua" type="client" cache="false"/>
+	<script src="Veh_Color_S.lua" type="server" cache="false"/>
+	<script src="firstperson.lua" type="client" cache="false"/>
+	
+	<!-- Files -->
+	<file src="img/kadr.png"/>
+	<file src="files/ad.mp3"/>
+	
+	<file src="files/Font1.ttf"/>
+	<file src="files/Font2.ttf"/>
+	<file src="files/font3.ttf"/>
+	<file src="files/font4.ttf"/>
+	<file src="files/font5.ttf"/>
+	<file src="files/shader.fx"/>
+	
+	<file src="files/Stats.png"/>
+	<file src="files/paycheck.mp3"/>
+	<file src="files/Click.mp3"/>
+	
+	<!-- Crosshair System -->
+	<file src="img/texreplace.fx"/>
+	<file src="img/1.png"/>
+	<file src="img/2.png"/>
+	<file src="img/3.png"/>
+	<file src="img/4.png"/>
+	<file src="img/5.png"/>
+	<file src="img/6.png"/>
+	<file src="img/7.png"/>
+	<file src="img/8.png"/>
+	<file src="img/9.png"/>
+	<file src="img/10.png"/>
+	<file src="img/11.png"/>
+	<file src="img/12.png"/>
+	<file src="img/13.png"/>
+	<file src="img/14.png"/>
+	<file src="img/15.png"/>
+	<file src="img/16.png"/>
+	<file src="img/17.png"/>
+	<file src="img/18.png"/>
+	<file src="img/19.png"/>
+	<file src="img/20.png"/>
+	<file src="img/21.png"/>
+	<file src="img/22.png"/>
+	<file src="img/23.png"/>
+	<file src="img/24.png"/>
+	<file src="img/25.png"/>
+	<file src="img/26.png"/>
+	<file src="img/27.png"/>
+	<file src="img/28.png"/>
+	<file src="img/29.png"/>
+	<file src="img/Close.png"/>
+	<file src="img/white.png"/>
+	<file src="img/Color1.jpg"/>
+	<file src="img/Color2.jpg"/>
+	<file src="img/Color3.jpg"/>
+	<file src="img/Color_Back.jpg"/>
+	<file src="img/30.png"/>	
+	
+	
+	<!-- Functions -->
+	<export function="SpawnThatPlayer" type="server"/>
+	<export function="findPlayer" type="server"/>
+	<export function="FormatPN" type="server"/>
+	
+	
+	<file src="font.ttf" type="client" />			
+</meta>

@@ -1,0 +1,13 @@
+<meta>
+    <info author="Thunderking" type="script" description="Thunderking"/>
+
+	<script src="Link_C.lua" type="client" cache="false" />
+	<script src="Link_S.lua" type="server" cache="false" />
+	
+	<file src="Panel.html" cache="false" />	
+	
+	<file src="Files/Discord.png"/>
+	<file src="Files/Instagram.png"/>
+	<file src="Files/Telegram.png"/>
+	
+</meta>

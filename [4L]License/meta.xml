@@ -1,0 +1,24 @@
+<meta>
+	<info author="Thunderking" description="ThunderMTA" version="1.0" type="misc"/>
+
+	<!-- Scripts -->
+	<script src="Scripts/Server.lua" type="server"/>
+        <script src="Scripts/Client.lua" type="client" cache="false" />
+
+	<!-- Map -->
+	<map src="ExamMap.map" dimension="0"></map>
+
+	<!-- Files -->
+	<file src="Files/Main.png"/>
+	<file src="Files/Click.png"/>
+	<file src="Files/StartCar.png"/>
+	<file src="Files/StartBike.png"/>
+	<file src="Files/Close.png"/>
+	<file src="Files/Exam.png"/>
+	<file src="Files/Failed.png"/>
+	<file src="Files/Back.png"/>
+	<file src="Files/Passed.png"/>
+	<file src="Files/Rules.png"/>
+	<file src="Files/Font.TTF"/>
+
+</meta>

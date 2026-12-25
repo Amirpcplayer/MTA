@@ -1,0 +1,7 @@
+<meta>
+	<script src="KamionMat_S.lua" type="server" cache="false" />
+	<script src="KamionMat_C.lua" type="client" cache="false"/>
+	<file src="IRANSans.ttf"/>
+	<file src="588.txd"/>
+	<file src="588.dff"/>
+	</meta>

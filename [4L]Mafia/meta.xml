@@ -1,0 +1,121 @@
+<meta>
+    <info author="Thunderking" name="Mafia System" version="1.0.0"></info>
+	
+	<!--Scripts-->
+    <script src="mafia_s.lua" type="server" cache="false" />
+    <script src="mafia_c.lua" type="client" cache="false" />
+   
+	<!--Files-->
+	<file src="IranSans.ttf" />
+	
+	<!--Logo-->
+    <file src = "Logo/1.png" />
+    <file src = "Logo/2.png" />
+    <file src = "Logo/3.png" />
+    <file src = "Logo/4.png" />
+    <file src = "Logo/5.png" />
+    <file src = "Logo/6.png" />
+    <file src = "Logo/7.png" />
+    <file src = "Logo/8.png" />
+    <file src = "Logo/9.png" />
+    <file src = "Logo/10.png" />
+    <file src = "Logo/11.png" />
+    <file src = "Logo/12.png" />
+    <file src = "Logo/13.png" />
+    <file src = "Logo/14.png" />
+    <file src = "Logo/15.png" />
+    <file src = "Logo/16.png" />
+    <file src = "Logo/17.png" />
+    <file src = "Logo/18.png" />
+    <file src = "Logo/19.png" />
+    <file src = "Logo/20.png" />
+    <file src = "Logo/21.png" />
+    <file src = "Logo/22.png" />
+    <file src = "Logo/23.png" />
+    <file src = "Logo/24.png" />
+    <file src = "Logo/25.png" />
+    <file src = "Logo/26.png" />
+    <file src = "Logo/27.png" />
+    <file src = "Logo/28.png" />
+    <file src = "Logo/29.png" />
+    <file src = "Logo/30.png" />
+    <file src = "Logo/31.png" />
+    <file src = "Logo/32.png" />
+    <file src = "Logo/33.png" />
+    <file src = "Logo/34.png" />
+    <file src = "Logo/35.png" />
+    <file src = "Logo/36.png" />
+    <file src = "Logo/37.png" />
+    <file src = "Logo/38.png" />
+    <file src = "Logo/39.png" />
+    <file src = "Logo/40.png" />
+    <file src = "Logo/41.png" />
+    <file src = "Logo/42.png" />
+    <file src = "Logo/43.png" />
+    <file src = "Logo/44.png" />
+    <file src = "Logo/45.png" />
+    <file src = "Logo/46.png" />
+    <file src = "Logo/47.png" />
+    <file src = "Logo/48.png" />
+    <file src = "Logo/49.png" />
+    <file src = "Logo/50.png" />
+    <file src = "Logo/51.png" />
+    <file src = "Logo/52.png" />
+    <file src = "Logo/53.png" />
+    <file src = "Logo/54.png" />
+    <file src = "Logo/55.png" />
+    <file src = "Logo/56.png" />
+    <file src = "Logo/57.png" />
+    <file src = "Logo/58.png" />
+    <file src = "Logo/59.png" />
+    <file src = "Logo/60.png" />
+    <file src = "Logo/61.png" />
+    <file src = "Logo/62.png" />
+    <file src = "Logo/63.png" />
+    <file src = "Logo/64.png" />
+    <file src = "Logo/65.png" />
+    <file src = "Logo/66.png" />
+    <file src = "Logo/67.png" />
+    <file src = "Logo/68.png" />
+    <file src = "Logo/69.png" />
+    <file src = "Logo/70.png" />
+    <file src = "Logo/71.png" />
+    <file src = "Logo/72.png" />
+    <file src = "Logo/73.png" />
+    <file src = "Logo/74.png" />
+    <file src = "Logo/75.png" />
+    <file src = "Logo/76.png" />
+    <file src = "Logo/77.png" />
+    <file src = "Logo/78.png" />
+    <file src = "Logo/79.png" />
+    <file src = "Logo/80.png" />
+    <file src = "Logo/81.png" />
+    <file src = "Logo/82.png" />
+    <file src = "Logo/83.png" />
+    <file src = "Logo/84.png" />
+	
+	<!--Files-->
+	<file src="IranSans.ttf" type="client" />
+	<file src="Files/MafiaBG.png" type="client" />
+	<file src="Files/MafiaBox.png" type="client" />
+	<file src="Files/Box.png" type="client" />
+	<file src="Files/BoxMini.png" type="client" />
+	<file src="Files/X.png" type="client" />
+	<file src="Files/VehicleIcon.png" type="client" />
+	<file src="Files/PardakhtMatIcon.png" type="client" />
+	<file src="Files/SettingIcon.png" type="client" />
+	
+	<!--TimeMats-->
+	<file src="TimeMats/KamionPool_17.png" type="client" />
+	<file src="TimeMats/Kamion_18.png" type="client" />
+	<file src="TimeMats/Kamion_23.png" type="client" />
+	<file src="TimeMats/Keshti_20.png" type="client" />
+	<file src="TimeMats/Capture_15.png" type="client" />
+	<file src="TimeMats/AirDrop_19.png" type="client" />
+	<file src="TimeMats/AirDrop_22.png" type="client" />
+	<file src="TimeMats/AirPlane_16.png" type="client" />
+	
+	<!--Sounds-->
+	<file src="Sound/Sound1.wav" type="client" />
+	<file src="Sound/Sound2.wav" type="client" />
+</meta>

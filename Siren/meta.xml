@@ -1,0 +1,7 @@
+<meta>
+	<script src="script.lua" type="client" />
+	
+	<file src="1248.txd" />
+	<file src="1248.dff" />
+	<file src="1248.col" />
+</meta>

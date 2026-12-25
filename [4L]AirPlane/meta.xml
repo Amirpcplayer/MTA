@@ -1,0 +1,6 @@
+<meta>
+    <info author="Thunderking" name="AirPlane System" scripter="Thunderking" version="1.0.0"></info>
+
+    <script src="airplane_s.lua" type="server" />
+    <script src="airplane_c.lua" type="client" />
+</meta>

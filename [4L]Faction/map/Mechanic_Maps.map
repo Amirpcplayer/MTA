@@ -1,0 +1,3 @@
+<map edf:definitions="editor_main">
+    <removeWorldObject id="removeWorldObject (ci_watertank01) (1)" radius="22.796053" interior="0" model="5838" lodModel="6005" posX="895.25781" posY="-1256.9297" posZ="31.23438" rotX="0" rotY="0" rotZ="0"></removeWorldObject>
+</map>

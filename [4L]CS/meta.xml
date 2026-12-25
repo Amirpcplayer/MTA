@@ -1,0 +1,8 @@
+<meta>
+	<info name="Maket" author="Thunderking" version="1.0.0" type="script" />
+	
+	<!-- Scripts -->
+	<script src="CS_S.lua" type="server" />
+	<script src="CS_C.lua" type="client" />
+
+</meta>

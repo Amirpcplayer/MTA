@@ -1,0 +1,5 @@
+
+<meta>
+    <info author="ChatGPT" name="My Location" type="script" />
+    <script src="client.lua" type="client" />
+</meta>

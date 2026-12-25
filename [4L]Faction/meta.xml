@@ -1,0 +1,75 @@
+<meta>
+	<oop>true</oop>
+	<info author="Thunderking" version="1.0" name="Faction-System" description="MasterMTA"/>
+	
+	<map src="map/LSPD.map" dimension="0"></map>
+	<map src="map/FBI.map" dimension="0"></map>
+	<map src="map/NG.map" dimension="0"></map>
+	<!-- ICA fleet is spawned and access-controlled server-side in faction_s.lua. -->
+	<map src="map/Medic.map" dimension="0"></map>
+	<!--<map src="map/LSFD.map" dimension="0"></map> -->
+	<map src="map/News.map" dimension="0"></map>
+	<map src="map/School.map" dimension="0"></map>
+	<map src="map/Mechanic_Maps.map" dimension="0"></map>
+	<map src="map/Prison.map" dimension="0"></map>
+	
+	
+	
+	
+	
+    <settings>
+        <setting name="#maxplayers" value="[ 128 ]"></setting>
+        <setting name="#useLODs" value="[ false ]"></setting>
+        <setting name="#gamespeed" value="[ 1 ]"></setting>
+        <setting name="#minplayers" value="[ 0 ]"></setting>
+        <setting name="#gravity" value="[ 0.0080000004 ]"></setting>
+        <setting name="#waveheight" value="[ 0 ]"></setting>
+        <setting name="#locked_time" value="[ true ]"></setting>
+        <setting name="#weather" value="[ 0 ]"></setting>
+        <setting name="#time" value="5:0"></setting>
+    </settings>
+    <script src="map/mapEditorScriptingExtension_s.lua" type="server"></script>
+    <script src="map/mapEditorScriptingExtension_c.lua" type="client" validate="false"></script>
+   
+	
+	
+	<script src="faction_s.lua" type="server" cache="false"/>
+	<script src="Mechanic.lua" type="server" cache="false"/>
+	<script src="faction_c.lua" type="client" cache="false" />
+	<script src="ica_contract_c.lua" type="client" cache="false" />
+	
+	<script src="client.lua" type="client" cache="false" />
+	
+	<file src="Files/Siren.mp3" />
+	<file src="Files/Police.png" />
+	<file src="Files/Font.ttf" />
+	<file src="IRANSans.ttf" />
+	
+	<export function="SpawnPlayerInJail" type="server"/>
+	<export function="getFactionData" type="server"/>
+	<export function="setFactionData" type="server"/>
+	<export function="UnjailPlayer" type="server"/>
+	<export function="getPlayerDutyStatus" type="server"/>
+	
+	
+	
+	<script src="mafia/mafia_s.lua" type="server" cache="false"/>
+	<script src="mafia/mafia_c.lua" type="client" cache="false"/>
+
+	<file src="Files/bg.png"/>
+	<file src="Files/Font1.ttf"/>
+	<file src="Files/10.png"/>
+	<file src="Files/11.png"/>
+	<file src="Files/12.png"/>
+	<file src="Files/13.png"/>
+	<file src="Files/14.png"/>
+	<file src="Files/15.png"/>
+	
+	<file src="Files/warbg.png"/>
+	<file src="Files/vs.png"/>
+	<file src="Files/soon.png"/>
+	<file src="Files/bg2.png"/>
+	
+	<export function="acceptMaterial" type="server"/>
+	<export function="rejectMaterial" type="server"/>
+</meta>

@@ -1,0 +1,8 @@
+setting = {
+    usedKey = "rshift",
+    usedCommand = "hedit33",
+    language = "english",
+    template = "default",
+    lockVehicleWhenEditing = true,
+    dragmeterEnabled = true,
+}

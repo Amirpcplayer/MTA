@@ -1,0 +1,41 @@
+<config>
+    <config>
+        <!--<gate gActive="yes" gX="264.123046875" gY="-1333.623046875" gZ="54" gLeft="5.5" gOwner="1" gKey="66" gID="1" gModel="980" gRotZ="30" /> -->
+        
+        <!--<gate gActive="yes" gX="1497.5947265625" gY="-698.5439453125" gZ="96" gLeft="5.5" gOwner="1" gKey="GodJoker" gID="2" gModel="980" gRotZ="0" /> -->
+        
+        <gate gActive="yes" gX="320.8916015625" gY="-1188" gZ="78" gLeft="5.5" gOwner="1" gKey="0" gID="3" gModel="980" gRotZ="40" />
+        
+        <gate gActive="yes" gX="278.5587890625" gY="-1255" gZ="75" gLeft="5.5" gOwner="1" gKey="0" gID="4" gModel="980" gRotZ="130" />
+        
+        <gate gActive="yes" gX="249.4169921875" gY="-1265" gZ="68" gLeft="5.5" gOwner="1" gKey="0" gID="5" gModel="985" gRotZ="40" />
+        
+        <gate gActive="yes" gX="2187.6999023438" gY="1360.3000488281" gZ="12.5" gLeft="5.5" gOwner="1" gKey="1123" gID="6" gModel="980" gRotZ="0" />
+        
+        <gate gActive="yes" gX="2227.6999023438" gY="1360.3000488281" gZ="12.5" gLeft="5.5" gOwner="1" gKey="1123" gID="7" gModel="980" gRotZ="0" />
+        
+        <gate gActive="yes" gX="2227.6999023438" gY="1204.8000488281" gZ="12.5" gLeft="5.5" gOwner="1" gKey="1123" gID="8" gModel="980" gRotZ="180" />
+        
+        <gate gActive="yes" gX="2187.6999023438" gY="1204.8" gZ="12.5" gLeft="5.5" gOwner="1" gKey="1123" gID="9" gModel="980" gRotZ="180" />
+        
+        <gate gActive="yes" gX="2082.6000976562" gY="1645.0999755859" gZ="12.39999961853" gLeft="5.5" gOwner="1" gKey="8585" gID="10" gModel="980" gRotZ="90" />
+        
+        <gate gActive="yes" gX="2090.8000488281" gY="1721.3000488281" gZ="12.5" gLeft="12.39999961853" gOwner="1" gKey="8585" gID="11" gModel="980" gRotZ="65" />
+        
+        <gate gActive="yes" gX="1878.47460937" gY="703.2626953" gZ="11.82031" gLeft="5.6" gOwner="Sina20000" gKey="123" gID="12" gModel="980" gRotZ="93" />
+        
+        <gate gActive="yes" gX="-1917.4" gY="-859.4" gZ="33.8" gLeft="5.6" gOwner="Thunderking" gKey="0" gID="13" gModel="980" gRotZ="90" />
+        
+        <gate gActive="yes" gX="-1987.8" gY="-710.1" gZ="33.8" gLeft="5.6" gOwner="Thunderking" gKey="0" gID="14" gModel="980" gRotZ="0" />
+        
+        <gate gActive="yes" gX="1979.8" gY="733.4" gZ="12.6" gLeft="5.6" gOwner="Thunderking" gKey="123" gID="15" gModel="980" gRotZ="270" />
+        
+        <!--<gate gActive="yes" gX="1003.4" gY="-644.1" gZ="122" gLeft="5.6" gOwner="Thunderking" gKey="123" gID="16" gModel="980" gRotZ="25" />-->
+        
+        <gate gActive="yes" gX="2400" gY="1213" gZ="8.9" gLeft="5.6" gOwner="Thunderking" gKey="1123" gID="17" gModel="980" gRotZ="270" />
+        
+        <gate gActive="yes" gX="2400" gY="1353.5" gZ="8.9" gLeft="5.6" gOwner="Thunderking" gKey="1123" gID="18" gModel="980" gRotZ="270" />
+        
+        <gate gActive="yes" gX="2628.7" gY="2305.7" gZ="12.45" gLeft="5.6" gOwner="Thunderking" gKey="Power" gID="19" gModel="980" gRotZ="180" />
+    </config>
+</config>

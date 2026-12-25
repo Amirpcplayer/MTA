@@ -1,0 +1,28 @@
+<meta>
+<info author="Thunderking" version="1.0" name="Account-System" description="MasterMTA"/>
+	<script src="accounts_s.lua" type="server" cache="false"/>
+	<script src="accounts_c.lua" type="client" cache="false"/>
+	
+	<file src="html/login.html" cache="false" />
+	<file src="html/css/login.css" cache="false" />
+	<file src="html/css/alert.css"  cache="false"/>
+	<file src="html/images/bg.jpg" />
+	<file src="html/images/Logo.png" />
+	<file src="html/images/fa-eye.png" />
+	<file src="html/images/fa-eye-slash.png" />
+	<file src="html/images/close.png" />
+	<file src="html/images/error.png" />
+	<file src="html/js/supersized-init.js" />
+	<file src="assets/welcome.png" />
+	
+	<file src="sounds/click.wav" />
+	<file src="sounds/login.mp3" />
+	
+	
+	<export function="getMySQLC" type="server"/>
+	<export function="GetPlayerData" type="server"/>
+	<export function="SetPlayerData" type="server"/>
+	<export function="GetAccountFromReferralID" type="server"/>
+	<export function="SetPlayerAccountData" type="server"/>
+	
+</meta>

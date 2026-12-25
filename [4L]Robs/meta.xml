@@ -1,0 +1,48 @@
+<meta>
+
+    <info author='Thunderking' version='1.0' type='script' />  
+
+    <script src='RobShop/RobShop_S.lua' type='server' cache="false" />  
+    <script src='RobShop/RobShop_C.lua' type='client' cache="false" /> 
+	<script src='RobMiniBank/RobMiniBank_S.lua' type='server' cache="false" />  
+    <script src='RobMiniBank/RobMiniBank_C.lua' type='client' cache="false" /> 
+	
+	
+    <script src='Model/client.lua' type='client' cache="false" />  
+    <file src='Model/files/posto.txd' type='client' cache="false" />  
+    <file src='Model/files/posto.dff' type='client' cache="false" />  
+    <file src='Model/files/posto.col' type='client' cache="false" />
+    <file src='Model/files/stuff.txd' type='client' cache="false" />  
+    <file src='Model/files/stuff.dff' type='client' cache="false" />  
+    <file src='Model/files/stuff.col' type='client' cache="false" />
+    <file src='Model/files/food.txd' type='client' cache="false" />  
+    <file src='Model/files/food.dff' type='client' cache="false" />  
+    <file src='Model/files/food.col' type='client' cache="false" />
+    <file src='Model/files/door.txd' type='client' cache="false" />  
+    <file src='Model/files/door.dff' type='client' cache="false" />  
+    <file src='Model/files/door.col' type='client' cache="false" />
+	<file src='Model/files/MiniBank.txd' type='client' cache="false" />  
+    <file src='Model/files/MiniBank.dff' type='client' cache="false" />  
+    <file src='Model/files/MiniBank.col' type='client' cache="false" />
+    <file src='Files/Font.ttf' type='client' cache="false" />
+    <file src='Files/Box.png' type='client' cache="false" />
+    <file src='Files/Alarm.mp3' type='client' cache="false" />
+	
+	<oop>true</oop>
+    <info type="map" version="1.0.0"></info>
+    <map src="Map/MiniBankMap.map" dimension="0"></map>
+    <settings>
+        <setting name="#maxplayers" value="[ 128 ]"></setting>
+        <setting name="#useLODs" value="[ false ]"></setting>
+        <setting name="#gamespeed" value="[ 1 ]"></setting>
+        <setting name="#minplayers" value="[ 0 ]"></setting>
+        <setting name="#gravity" value="[ 0.008 ]"></setting>
+        <setting name="#waveheight" value="[ 0 ]"></setting>
+        <setting name="#locked_time" value="[ false ]"></setting>
+        <setting name="#weather" value="[ 0 ]"></setting>
+        <setting name="#time" value="12:0"></setting>
+    </settings>
+    <script src="Map/mapEditorScriptingExtension_s.lua" type="server"></script>
+    <script src="Map/mapEditorScriptingExtension_c.lua" type="client" validate="false"></script>
+	
+</meta>

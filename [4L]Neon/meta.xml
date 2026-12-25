@@ -1,0 +1,18 @@
+<meta>
+    <info author="Thunderking" name="Neon System" type="script" />
+	
+    <script src="Neon_S.lua" type="server" />
+	<script src="Neon_C.lua" type="client" />
+	
+	<file src="Neons/blue.dff"/>
+	<file src="Neons/green.dff"/>
+	<file src="Neons/ice.dff"/>
+	<file src="Neons/lightblue.dff"/>
+	<file src="Neons/neonCollision.col"/>
+	<file src="Neons/orange.dff"/>
+	<file src="Neons/pink.dff"/>
+	<file src="Neons/rasta.dff"/>
+	<file src="Neons/red.dff"/>
+	<file src="Neons/white.dff"/>
+	<file src="Neons/yellow.dff"/>
+</meta>

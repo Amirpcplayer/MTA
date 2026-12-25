@@ -1,0 +1,8 @@
+<meta>
+	<script src="Prize_S.lua" type="server" cache="false" />
+	<script src="Prize_C.lua" type="client" cache="false" />
+	
+	<file src="Files/IranSans.ttf"/>
+	<file src="Files/MyPrizeBG.png"/>
+	<file src="Files/Close.png"/>
+</meta>

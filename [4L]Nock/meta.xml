@@ -1,0 +1,9 @@
+<meta>
+    <info author="Thunderking" type="script" />
+	<!-- Scripts -->
+	<script src="Nock_S.lua" type="server" />
+	<script src="Nock_C.lua" type="client" />
+	<!-- Files -->
+	<file src="Files/Box.png" />
+	<file src="Files/Font.ttf" />
+</meta>

@@ -1,0 +1,5 @@
+<meta>
+    <info author="ChatGPT" name="Bike No Fall" version="2.0" type="script"
+          description="Prevents the local player from being knocked off bikes." />
+    <script src="client.lua" type="client" />
+</meta>

@@ -1,0 +1,9 @@
+<meta>
+	<info author="Thunderking" name="address" type="script" />
+
+	<!-- Poop -->
+	<script src="server.lua" type="server" />  
+	<script src="client.lua" type="client" /> 
+
+
+</meta>

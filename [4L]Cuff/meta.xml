@@ -1,0 +1,8 @@
+<meta>
+	<info name="Cuff" author="Thunderking" version="1.0.0" type="script" />
+	
+	<!-- Scripts -->
+	<script src="Cuff_S.lua" type="server" />
+	<script src="Cuff_C.lua" type="client" />
+
+</meta>

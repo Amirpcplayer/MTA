@@ -1,0 +1,14 @@
+<meta>
+	<script src="sourceC.lua" type="client" cache="false"/>
+	<script src="sourceS.lua" type="server" />
+	
+	<file src="files/fonts/roboto.ttf" />
+	<file src="files/fonts/icons.ttf" />
+	
+	<file src="files/noti.mp3"/>
+	<file src="beep.mp3"/>
+	<export function="addNotification" type="client" />
+	<export function="addNotification" type="server" />
+	
+	
+</meta>

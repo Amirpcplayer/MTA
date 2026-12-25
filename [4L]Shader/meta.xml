@@ -1,0 +1,24 @@
+<meta>
+	<info description="Thunderking" version="0.1.3" type="script" />
+	
+	<script src="c_main.lua" type="client" />
+	<script src="c_exported_functions.lua" type="client" />
+	<script src="c_helper_functions.lua" type="client" />
+	
+	<file src="fx/fx_pre_object.fx" type="client" />
+	<file src="fx/fx_pre_object_noMRT.fx" type="client" />
+	<file src="fx/fx_pre_object_replace.fx" type="client" />
+	<file src="fx/fx_pre_object_replace_noMRT.fx" type="client" />
+	
+	<file src="fx/fx_pre_ped.fx" type="client" />
+	<file src="fx/fx_pre_ped_noMRT.fx" type="client" />
+	<file src="fx/fx_pre_ped_replace.fx" type="client" />
+	<file src="fx/fx_pre_ped_replace_noMRT.fx" type="client" />
+	
+	<file src="fx/fx_pre_vehicle.fx" type="client" />
+	<file src="fx/fx_pre_vehicle_noMRT.fx" type="client" />
+	<file src="fx/fx_pre_vehicle_replace.fx" type="client" />
+	<file src="fx/fx_pre_vehicle_replace_noMRT.fx" type="client" />
+
+	
+</meta>

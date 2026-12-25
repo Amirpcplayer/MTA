@@ -1,0 +1,136 @@
+ <meta>
+    <info type="misc" name="Skin" author="4LifeMTA" description="" version="1.0" />
+	
+	         <!-- Pes Skins -->
+	
+	
+<!-- Medic -->
+	<file src="Peds/Medic/256.txd"></file>
+    <file src="Peds/Medic/256.dff"></file>
+	<file src="Peds/Medic/276.txd"></file>
+    <file src="Peds/Medic/276.dff"></file>
+	<file src="Peds/Medic/275.txd"></file>
+    <file src="Peds/Medic/275.dff"></file>
+	<file src="Peds/Medic/Leader.txd"></file>
+    <file src="Peds/Medic/Leader.dff"></file>
+	
+	
+	<script type="client" src="Peds/skins.lua" />
+	
+<!-- School -->
+	<file src="Peds/School/172.txd"></file>
+    <file src="Peds/School/172.dff"></file>
+	<file src="Peds/School/227.txd"></file>
+    <file src="Peds/School/227.dff"></file>
+	
+	
+<!-- Rob -->
+
+
+<!-- Hitman -->
+
+<file src="Peds/Hitman/1.txd" />
+<file src="Peds/Hitman/1.dff" />
+
+<file src="Peds/Hitman/2.txd" />
+<file src="Peds/Hitman/2.dff" />
+
+<file src="Peds/Hitman/3.txd" />
+<file src="Peds/Hitman/3.dff" />
+
+<file src="Peds/Hitman/4.txd" />
+<file src="Peds/Hitman/4.dff" />
+
+	
+	
+<!-- Mechanic -->
+	<file src="Peds/Mechanic/310.txd"></file>
+    <file src="Peds/Mechanic/310.dff"></file>
+	
+<!-- PD -->
+	<file src="Peds/PD/1.txd"></file>
+    <file src="Peds/PD/1.dff"></file>
+
+	<file src="Peds/PD/2.txd"></file>
+    <file src="Peds/PD/2.dff"></file>
+
+	<file src="Peds/PD/3.txd"></file>
+    <file src="Peds/PD/3.dff"></file>
+
+	<file src="Peds/PD/4.txd"></file>
+    <file src="Peds/PD/4.dff"></file>
+
+	<file src="Peds/PD/5.txd"></file>
+    <file src="Peds/PD/5.dff"></file>
+
+	<file src="Peds/PD/rpskinmard.txd"></file>
+    <file src="Peds/PD/rpskinmard.dff"></file>
+
+	<file src="Peds/PD/rpskinzan.txd"></file>
+    <file src="Peds/PD/rpskinzan.dff"></file>
+
+	<file src="Peds/PD/zanpdd.txd"></file>
+    <file src="Peds/PD/zanpdd.dff"></file>
+
+	<file src="Peds/PD/zanpd.txd"></file>
+    <file src="Peds/PD/zanpd.dff"></file>
+
+	<file src="Peds/PD/6.txd"></file>
+    <file src="Peds/PD/6.dff"></file>
+	
+<!-- FBI -->
+	<file src="Peds/FBI/1.txd"></file>
+    <file src="Peds/FBI/1.dff"></file>
+	<file src="Peds/FBI/2.txd"></file>
+    <file src="Peds/FBI/2.dff"></file>
+	<file src="Peds/FBI/3.txd"></file>
+    <file src="Peds/FBI/3.dff"></file>
+	<file src="Peds/FBI/4.txd"></file>
+    <file src="Peds/FBI/4.dff"></file>
+	<file src="Peds/FBI/5.txd"></file>
+    <file src="Peds/FBI/5.dff"></file>
+	
+<!-- NG -->
+	
+	<file src="Peds/NG/1.txd"></file>
+    <file src="Peds/NG/1.dff"></file>
+	<file src="Peds/NG/2.txd"></file>
+    <file src="Peds/NG/2.dff"></file>
+	<file src="Peds/NG/3.txd"></file>
+    <file src="Peds/NG/3.dff"></file>
+	<file src="Peds/NG/4.txd"></file>
+    <file src="Peds/NG/4.dff"></file>
+	<file src="Peds/NG/5.txd"></file>
+    <file src="Peds/NG/5.dff"></file>
+	<file src="Peds/NG/6.txd"></file>
+    <file src="Peds/NG/6.dff"></file>	
+	<file src="Peds/NG/7.txd"></file>
+    <file src="Peds/NG/7.dff"></file>	
+	<file src="Peds/NG/8.txd"></file>
+    <file src="Peds/NG/8.dff"></file>		
+
+<!-- Jail -->
+
+<file src="Jail/210.txd"></file>
+<file src="Jail/210.dff"></file>
+<file src="Jail/297.txd"></file>
+<file src="Jail/297.dff"></file>
+<file src="Jail/291.txd"></file>
+<file src="Jail/291.dff"></file>
+<file src="Jail/304.txd"></file>
+<file src="Jail/304.dff"></file>
+
+	
+    <file src="Peds/Medic/zan.txd" />
+    <file src="Peds/Medic/zan.dff" />
+    <file src="Peds/Mechanic/50.txd" />
+    <file src="Peds/Mechanic/50.dff" />
+    <file src="Peds/Mechanic/zanmc.txd" />
+    <file src="Peds/Mechanic/zanmc.dff" />
+    <file src="Peds/Mechanic/305.txd" />
+    <file src="Peds/Mechanic/305.dff" />
+    <file src="Peds/Mechanic/268.txd" />
+    <file src="Peds/Mechanic/268.dff" />
+    <file src="Peds/Mechanic/zanmc.txd" />
+    <file src="Peds/Mechanic/zanmc.dff" />
+</meta>

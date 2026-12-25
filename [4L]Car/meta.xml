@@ -1,0 +1,24 @@
+﻿<meta>
+     <info author="Thunderking" type="Car" name="Car System" description="Thunderking" />
+     <script src="script.lua" type="client" />
+
+
+     <file src="412.dff" />
+     <file src="412.txd" />
+	 
+     <file src="495.txd" />
+     <file src="495.dff" />
+
+	<file src="545.txd" />
+    <file src="545.dff" />
+	
+	<file src="576.txd" />
+    <file src="576.dff" />
+	
+	<file src="402.txd" />
+    <file src="402.dff" />
+	
+	<file src="404.txd" />
+    <file src="404.dff" />
+
+</meta>

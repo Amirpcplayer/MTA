@@ -1,0 +1,15 @@
+<meta>
+	<script src="c_bloom.lua" type="client"/>
+	<script src="c_rtpool.lua" type="client"/>
+	<script src="c_switch.lua" type="client"/>
+	<file src="mta-helper.fx" />
+	<file src="blurV.fx" />
+	<file src="blurH.fx" />
+	<file src="brightPass.fx" />
+	<file src="addBlend.fx" />
+	<file src="fx/mta-helper.fx" />
+	<file src="fx/blurV.fx" />
+	<file src="fx/blurH.fx" />
+	<file src="fx/brightPass.fx" />
+	<file src="fx/addBlend.fx" />
+</meta>

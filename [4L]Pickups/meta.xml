@@ -1,0 +1,30 @@
+<meta>
+    <info author="Pickup System" version="1.1" name="Thunderking" type="script" />
+	
+	<script src="Models.lua" type="client" />
+	
+	<file src="Models/Pickups/1274.dff" type="client" />
+	<file src="Models/Pickups/1274.txd" type="client" />
+	
+	<file src="Models/Pickups/1318.txd" type="client" />
+	<file src="Models/Pickups/1318.dff" type="client" />
+	
+	<file src="Models/Pickups/Mafia.txd" type="client" />
+	<file src="Models/Pickups/Mafia.dff" type="client" />
+	
+	<file src="Models/Pickups/GLogo.txd" type="client" />
+	<file src="Models/Pickups/GLogo.dff" type="client" />
+	
+	<file src="Models/Pickups/P.txd" type="client" />
+	<file src="Models/Pickups/P2.txd" type="client" />
+	<file src="Models/Pickups/P.dff" type="client" />
+	
+	<file src="Models/Pickups/House.dff" type="client" />
+	<file src="Models/Pickups/RangAbi.txd" type="client" />
+	<file src="Models/Pickups/RangSabz.txd" type="client" />
+	
+</meta>
+
+<!-- Thunderking Developer -->
+<!-- Thunderking Developer -->
+<!-- Thunderking Developer -->

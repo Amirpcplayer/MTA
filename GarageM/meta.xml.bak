@@ -1,0 +1,9 @@
+<meta>
+    <info author="Thunderking" version="1.1" name="Garage" type="script" />
+	
+	<script src="script.lua" type="client" />
+	<file src="1.col" type="client" />
+	<file src="1.dff" type="client" />
+	<file src="1.txd" type="client" />
+
+</meta>

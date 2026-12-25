@@ -1,0 +1,5 @@
+<meta>
+    <info author="Thunderking" version="1.0.0" name="Drug System" description="For Trap MTA" type="script" />
+    <script src="Drug_S.lua" type="server" cache="false" />
+    <script src="Drug_C.lua" type="client" cache="false" />
+</meta>

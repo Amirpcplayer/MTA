@@ -1,0 +1,5 @@
+<meta>
+    <script src = "Shooti_C.lua" type = "client"/>
+    <script src = "Shooti_S.lua" type = "Server"/>
+	<file src = "File/Panel.png" type = "client"/>
+</meta>

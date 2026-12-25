@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+	<title>iAmirM SV</title>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="css/login.css">
+	<link rel="stylesheet" href="css/alert.css">
+</head>
+
+<body>
+	<div class="container">
+		<div class="login-container">
+			<div class="login-wrap">
+				<div class="login-html">
+					<div class="login-logo">
+						<img src="http://mta/local/html/images/Logo.png" alt="">
+					</div>
+					<input id="tab1" type="radio" name="tab" class="login" checked><label for="tab1"
+						class="tab">Login</label></input>
+					<input id="tab2" type="radio" name="tab" class="register"><label for="tab2"
+						class="tab">Register</label></input>
+
+					<div class="login-form">
+						<div class="login-contents">
+							<form action="#">
+								<div class="group">
+									<label for="loginUser" class="label">username</label>
+									<input id="loginUser" type="text" class="input" required>
+								</div>
+								<div class="group">
+									<label for="loginPass" class="label">password</label>
+									<input id="loginPass" type="password" class="input" required>
+									<img class="show-password" src="images/fa-eye-slash.png" onclick="showPass()">
+								</div>
+								<div class="group">
+									<input id="loginSave" type="checkbox" class="check">
+									<label for="loginSave" class="remember"><span class="icon"></span> remember
+										me</label>
+								</div>
+								<div class="group">
+									<input type="submit" class="button" value="Login" onclick="login()">
+								</div>
+							</form>
+							<div class="login-name">
+								<span style="color: #e9a615ce;"> iAmirM My Sv MTA <span style="color: #e9a615ce;">V1</span></span>
+							</div>
+						</div>
+
+						<!-- Master-MTARegister -->
+						<div class="register-contents">
+							<form action="#">
+								<div class="group">
+									<label for="registerUser" class="label">username</label>
+									<input id="registerUser" type="text" class="input" required>
+								</div>
+								<div class="group">
+									<label for="registerPass" class="label">password</label>
+									<input id="registerPass" type="password" class="input" required>
+								</div>
+								<div class="group">
+									<label for="registerEmail" class="label">email</label>
+									<input id="registerEmail" type="email" class="input" required>
+								</div>
+								<div class="group">
+									<input id="rulesRead" type="checkbox" class="check">
+									<label for="rulesRead" class="read"><span class="icon"></span> I Have Read The
+										Rules</label>
+								</div>
+								<div class="group">
+									<input type="submit" class="button" value="Register" onclick="register()">
+								</div>
+							</form>
+						</div>
+
+						<!-- Master-MTAAccount -->
+						<div class="myaccount-contents">
+							<div class="group">
+								<label for="accountEmail" class="label">Email</label>
+								<input id="accountEmail" type="text" class="input">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<audio controls autoplay loop hidden="true"></audio>
+	<script>
+		function closeAlert() {
+			document.getElementById("alert").innerHTML = "";
+		}
+
+		function login() {
+			var username = document.getElementById("loginUser").value;
+			var password = document.getElementById("loginPass").value;
+			var checksave = document.getElementById("loginSave").checked;
+			mta.triggerEvent("accounts:requestLogin", username, password, checksave);
+		}
+
+		function register() {
+			var username = document.getElementById("registerUser").value;
+			var password = document.getElementById("registerPass").value;
+			var email = document.getElementById("registerEmail").value;
+			var regCheck = document.getElementById("rulesRead").checked;
+			mta.triggerEvent("accounts:requestRegister", username, password, email, regCheck);
+		}
+
+		function showPass() {
+			var inputpass = document.getElementById("loginPass");
+			var eyeimg = document.getElementsByClassName("show-password")[0];
+			if (inputpass.type === "text") {
+				inputpass.type = "password";
+				eyeimg.src = "images/fa-eye-slash.png";
+			} else {
+				inputpass.type = "text";
+				eyeimg.src = "images/fa-eye.png";
+			}
+		}
+	</script>
+</body>
+
+</html>

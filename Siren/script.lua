@@ -1,0 +1,8 @@
+﻿txd = engineLoadTXD ( "1248.txd" )
+engineImportTXD ( txd, 1248 )
+col = engineLoadCOL ( "1248.col" )
+engineReplaceCOL ( col, 1248 )
+dff = engineLoadDFF ( "1248.dff", 0 )
+engineReplaceModel ( dff, 1248,true )
+engineSetModelLODDistance(1248, 300)
+setOcclusionsEnabled( false )

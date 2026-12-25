@@ -1,0 +1,40 @@
+<meta>
+    <info author="Thunderking" name="Practice-System" version="1.0.0" type="script" />
+    <script src="Practice_C.lua" type="client" cache="false" />
+    <script src="Practice_S.lua" type="server" />
+    <script src="Client.lua" type="client" cache="false" />
+
+    <file src="Box.png" />
+    <file src="Sbg.png" />
+    <file src="Files/BG_Box.png" />
+    <file src="Files/Guns1.png" />
+    <file src="Files/Guns2.png" />
+    <file src="Files/Line.png" />
+    <file src="Files/Roboto.ttf" />
+    <file src="Files/horizontal_flip.fx" />
+    <file src="Verdanab.ttf" />
+
+    <file src="Files/Guns/22.png" />
+    <file src="Files/Guns/23.png" />
+    <file src="Files/Guns/24.png" />
+    <file src="Files/Guns/25.png" />
+    <file src="Files/Guns/26.png" />
+    <file src="Files/Guns/27.png" />
+    <file src="Files/Guns/28.png" />
+    <file src="Files/Guns/29.png" />
+    <file src="Files/Guns/30.png" />
+    <file src="Files/Guns/31.png" />
+    <file src="Files/Guns/32.png" />
+    <file src="Files/Guns/33.png" />
+	<file src="Gunicon/ak47s.png" />
+	<file src="Gunicon/Deagles.png" />
+	<file src="Gunicon/m4s.png" />
+	<file src="Gunicon/mp5s.png" />
+	<file src="Gunicon/pistols.png" />
+	<file src="Gunicon/Saweds.png" />
+	<file src="Gunicon/Shutguns.png" />
+	<file src="Gunicon/snips.png" />
+	<file src="Gunicon/spaz12s.png" />
+	<file src="Gunicon/uzis.png" />
+
+</meta>

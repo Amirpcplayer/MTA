@@ -1,0 +1,12 @@
+<meta>
+	<info description="Rob-System" author="Thunderking" version="1.0.0" />
+	<script src="server.lua" type="server" />
+	<script src="client.lua" type="client" cache="false"/>
+	<file src="Data/Party.png"/> 
+	<file src="Data/Font.ttf"/>
+	<file src="Data/Alarm.mp3"/>
+	<file src="Data/timebomb.mp3"/>
+	<file src="Data/open1.mp3"/>
+	<file src="Data/music.mp3"/>
+	<file src="Data/Hack.png"/>
+</meta>

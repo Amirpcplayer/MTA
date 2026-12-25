@@ -1,0 +1,24 @@
+ <meta>
+<info type="misc" name="Skin" author="GGMTA" description="" version="1.0" />	
+<file src="37.dff"></file>
+<file src="37.txd"></file>
+<file src="247.dff"></file>
+<file src="247.txd"></file>
+<file src="248.dff"></file>
+<file src="248.txd"></file>
+<file src="180.dff"></file>
+<file src="180.txd"></file>
+<file src="144.dff"></file>
+<file src="144.txd"></file>
+<file src="254.dff"></file>
+<file src="254.txd"></file>
+<file src="102.dff"></file>
+<file src="102.txd"></file>
+<file src="105.dff"></file>
+<file src="105.txd"></file>
+<file src="107.dff"></file>
+<file src="107.txd"></file>
+<file src="79.dff"></file>
+<file src="79.txd"></file>
+<script type="client" src="skins.lua" />
+</meta>

@@ -1,0 +1,4 @@
+<meta>
+	<info description="Thunderking" version="0.1.3" type="script" />
+	<script src="blip.lua" type="client" />
+</meta>

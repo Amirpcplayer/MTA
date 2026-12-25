@@ -1,0 +1,55 @@
+<meta>
+    <script src="server.lua" type="server"/>
+    <script src="client.lua" type="client"/>
+    <file src="Files/Font.ttf"/>
+    <file src="Files/Font2.ttf"/>
+    <file src="Files/Font3.ttf"/>
+    <file src="Files/Font4.ttf"/>
+    <file src="Files/Health.png"/>
+    <file src="Files/Armor.png"/>
+    <file src="Files/Name.png"/>
+    <file src="Files/Ping.png"/>
+    <file src="Files/Wanted.png"/>
+	
+	<file src="Weapons/0.png"/>
+	<file src="Weapons/1.png"/>
+	<file src="Weapons/2.png"/>
+	<file src="Weapons/3.png"/>
+	<file src="Weapons/4.png"/>
+	<file src="Weapons/5.png"/>
+	<file src="Weapons/6.png"/>
+	<file src="Weapons/7.png"/>
+	<file src="Weapons/8.png"/>
+	<file src="Weapons/9.png"/>
+	<file src="Weapons/10.png"/>
+	<file src="Weapons/11.png"/>
+	<file src="Weapons/12.png"/>
+	<file src="Weapons/14.png"/>
+	<file src="Weapons/15.png"/>
+	<file src="Weapons/16.png"/>
+	<file src="Weapons/17.png"/>
+	<file src="Weapons/18.png"/>
+	<file src="Weapons/22.png"/>
+	<file src="Weapons/23.png"/>
+	<file src="Weapons/24.png"/>
+	<file src="Weapons/25.png"/>
+	<file src="Weapons/26.png"/>
+	<file src="Weapons/27.png"/>
+	<file src="Weapons/28.png"/>
+	<file src="Weapons/29.png"/>
+	<file src="Weapons/30.png"/>
+	<file src="Weapons/31.png"/>
+	<file src="Weapons/32.png"/>
+	<file src="Weapons/33.png"/>
+	<file src="Weapons/34.png"/>
+	<file src="Weapons/35.png"/>
+	<file src="Weapons/36.png"/>
+	<file src="Weapons/37.png"/>
+	<file src="Weapons/38.png"/>
+	<file src="Weapons/39.png"/>
+	<file src="Weapons/40.png"/>
+	<file src="Weapons/41.png"/>
+	<file src="Weapons/42.png"/>
+	<file src="Weapons/43.png"/>
+	<file src="Weapons/46.png"/>
+</meta>

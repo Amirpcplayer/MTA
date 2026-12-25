@@ -1,0 +1,10 @@
+<meta>
+	<script src="Dozdi/Server.lua" type="server" />
+	<script src="Dozdi/Client.lua" type="client" cache="false" />
+	<file src="Dozdi/Files/brrring.mp3" />
+	<file src="Dozdi/Files/damn.mp3" />
+	<file src="Dozdi/Files/giggles.ogg" />
+	<script src="Dozdi/dozdiimage/countdown.lua" type="client" />
+	<file src="Dozdi/dozdiimage/images/1.png" />
+	<file src="Dozdi/dozdiimage/images/2.png" />
+</meta>
