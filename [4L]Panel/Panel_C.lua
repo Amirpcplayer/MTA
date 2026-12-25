@@ -1,8 +1,8 @@
 sx, sy = guiGetScreenSize()
-Status = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
+Status = guiCreateStaticImage(sx*0.08, sy*0.08, sx*0.84, sy*0.84, "Imgs/bg.png", false)
 guiSetAlpha(Status,1)
 
-ClickNext = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Status)
+ClickNext = guiCreateStaticImage(0.57, 0.82, 0.075, 0.055, "Imgs/ClickNext.png", true, Status)
 
 function playClick()
 	local ClickSound = playSound("Sounds/Click.mp3",false)
@@ -123,9 +123,9 @@ local function addF1Header(page, activePage, pageTitle)
     guiSetFont(title, "default-bold-small")
     guiLabelSetColor(title, 245, 247, 255)
     guiLabelSetHorizontalAlign(title, "center", false)
-    local tabs = {"STATS", "SHOP", "VIP SHOP", "SETTINGS", "SKILLS"}
+    local tabs = {"STATS", "SHOP", "SETTINGS", "SKILLS"}
     for index, tabName in ipairs(tabs) do
-        local x = 0.205 + (index - 1) * 0.12
+        local x = 0.245 + (index - 1) * 0.17
         local tab = guiCreateLabel(x, 0.115, 0.115, 0.035, tabName, true, page)
         guiSetFont(tab, "default-bold-small")
         guiLabelSetHorizontalAlign(tab, "center", true)
@@ -140,230 +140,60 @@ end
 
 addF1Header(Status, 1, "PLAYER OVERVIEW")
 
--- Main SHOP page and VIP SHOP are separate pages.
-ShopMain = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
-addF1Header(ShopMain, 2, "PREMIUM STORE")
--- Main SHOP items restored (Car Slot, Change Name, VIP, Color Name, Clear FP, Money).
-CarSlot = guiCreateStaticImage(sx*0.08, sy*0.225, sx*0.15, sy*0.225, "Imgs/VehicleSlot.png", false, ShopMain)
-ChangeName = guiCreateStaticImage(sx*0.24, sy*0.225, sx*0.15, sy*0.225, "Imgs/ChangeName.png", false, ShopMain)
-VIP7 = guiCreateStaticImage(sx*0.40, sy*0.225, sx*0.15, sy*0.225, "Imgs/VIP-7.png", false, ShopMain)
-VIP30 = guiCreateStaticImage(sx*0.56, sy*0.225, sx*0.15, sy*0.225, "Imgs/VIP-30.png", false, ShopMain)
-ColorName = guiCreateStaticImage(sx*0.16, sy*0.465, sx*0.15, sy*0.225, "Imgs/ColorrName.png", false, ShopMain)
-ClearFP = guiCreateStaticImage(sx*0.32, sy*0.465, sx*0.15, sy*0.225, "Imgs/Clear30FP.png", false, ShopMain)
-Money = guiCreateStaticImage(sx*0.48, sy*0.465, sx*0.15, sy*0.225, "Imgs/Money.png", false, ShopMain)
+-- SHOP: Money Pack, Change Name and VIP offers are removed.
+ShopMain = guiCreateStaticImage(sx*0.08, sy*0.08, sx*0.84, sy*0.84, "Imgs/bg.png", false)
+addF1Header(ShopMain, 2, "PLAYER STORE")
+-- Product artwork is 150x100 (3:2); preserve the original PNG ratio.
+local shopCardW = 0.14
+local shopCardH = shopCardW * 1.5 * (sx*0.84) / (sy*0.84)
+local shopCardY = 0.34
+CarSlot = guiCreateStaticImage(0.17, shopCardY, shopCardW, shopCardH, "Imgs/VehicleSlot.png", true, ShopMain)
+ColorName = guiCreateStaticImage(0.43, shopCardY, shopCardW, shopCardH, "Imgs/ColorrName.png", true, ShopMain)
+ClearFP = guiCreateStaticImage(0.69, shopCardY, shopCardW, shopCardH, "Imgs/Clear30FP.png", true, ShopMain)
+local function isShopProduct(e) return e == CarSlot or e == ColorName or e == ClearFP end
+addEventHandler("onClientMouseEnter", root, function() if isShopProduct(source) then guiSetAlpha(source,0.72); playClick() end end)
+addEventHandler("onClientMouseLeave", root, function() if isShopProduct(source) then guiSetAlpha(source,1) end end)
+ShopMainNext = guiCreateStaticImage(0.57,0.82,0.075,0.055,"Imgs/ClickNext.png",true,ShopMain)
+ShopMainBack = guiCreateStaticImage(0.35,0.82,0.075,0.055,"Imgs/ClickBack.png",true,ShopMain)
+addEventHandler("onClientMouseEnter",root,function() if source==ShopMainNext or source==ShopMainBack then guiSetAlpha(source,0.65); playClick() end end)
+addEventHandler("onClientMouseLeave",root,function() if source==ShopMainNext or source==ShopMainBack then guiSetAlpha(source,1) end end)
+addEventHandler("onColorPickerOK2",root,function(element,hex) triggerServerEvent("setColorName",localPlayer,localPlayer,hex) end)
 
-addEventHandler("onClientMouseEnter", root, function()
-    if source == CarSlot or source == ChangeName or source == VIP7 or source == VIP30
-        or source == ColorName or source == ClearFP or source == Money then
-        guiSetAlpha(source, 0.5)
-        playClick()
-    end
-end)
-addEventHandler("onClientMouseLeave", root, function()
-    if source == CarSlot or source == ChangeName or source == VIP7 or source == VIP30
-        or source == ColorName or source == ClearFP or source == Money then
-        guiSetAlpha(source, 1)
-    end
-end)
-
-ShopMainNext = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, ShopMain)
-ShopMainBack = guiCreateStaticImage(sx*0.31, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, ShopMain)
-
-Shop = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
-addF1Header(Shop, 3, "VIP STORE")
-
-ClickNext2 = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Shop)
-
-ClickBack = guiCreateStaticImage(sx*0.31, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Shop)
-
-addEventHandler("onClientMouseEnter", getRootElement(), function()
-	if (source == ClickNext2) then
-		guiSetAlpha(ClickNext2,0.5)
-		playClick()
-	elseif (source == ClickBack) then
-		guiSetAlpha(ClickBack,0.5)
-		playClick()
-	end
-end)
-addEventHandler("onClientMouseLeave", getRootElement(), function()
-	if (source == ClickNext2) then
-		guiSetAlpha(ClickNext2,1)
-	elseif (source == ClickBack) then
-		guiSetAlpha(ClickBack,1)
-	end
-end)
-
-addEventHandler("onClientMouseEnter", getRootElement(), function()
-    if source == ShopMainNext or source == ShopMainBack then
-        guiSetAlpha(source, 0.5)
-        playClick()
-    end
-end)
-addEventHandler("onClientMouseLeave", getRootElement(), function()
-    if source == ShopMainNext or source == ShopMainBack then
-        guiSetAlpha(source, 1)
-    end
-end)
-
--- VIP Shop: only Speaker packages are available for purchase.
-SpeakerMonth = guiCreateStaticImage(sx*0.21, sy*0.23, sx*0.19, sy*0.28, "Imgs/Speaker_1Month.png", false, Shop)
-SpeakerYear = guiCreateStaticImage(sx*0.41, sy*0.23, sx*0.19, sy*0.28, "Imgs/Speaker_Lifetime.png", false, Shop)
-
-addEventHandler("onClientMouseEnter", getRootElement(), function()
-    if source == SpeakerMonth or source == SpeakerYear then
-        guiSetAlpha(source, 0.55)
-        playClick()
-    end
-end)
-addEventHandler("onClientMouseLeave", getRootElement(), function()
-    if source == SpeakerMonth or source == SpeakerYear then guiSetAlpha(source, 1) end
-end)
-
--- Change Name 
-screenW,screenH = guiGetScreenSize()
-ChangeNameBG = guiCreateStaticImage((screenW - 500) / 2, (screenH - 500) / 2, 500, 350, "Imgs/CName.png", false)
-ChangeNameEdit = guiCreateEdit((500 - 450) / 2, (500 - 30) / 2, 263, 38, "", false, ChangeNameBG)
-ChangeNameButton = guiCreateButton(15, 285, 140, 45, "Change-Name", false, ChangeNameBG)
-guiSetAlpha(ChangeNameButton,0.0)
-CheckNameButton = guiCreateButton(160, 285, 140, 45, "Check-Name", false, ChangeNameBG)
-guiSetAlpha(CheckNameButton,0.0)
-ChangeNameClose = guiCreateButton(465, 317, 25, 25, "Close", false, ChangeNameBG)
-guiSetAlpha(ChangeNameClose,0.0)
-guiSetProperty(ChangeNameBG, "Visible", "false")	
-local supportedCharacters = {
-	["q"] = true, ["w"] = true, ["x"] = true, ["4"] = true, ["T"] = true, ["Z"] = true, ["V"] = true,
-	["e"] = true, ["r"] = true, ["c"] = true, ["5"] = true, ["U"] = true, ["I"] = true, ["B"] = true,
-	["t"] = true, ["z"] = true, ["v"] = true, ["6"] = true, ["O"] = true, ["P"] = true, ["N"] = true,
-	["u"] = true, ["i"] = true, ["b"] = true, ["7"] = true, ["A"] = true, ["S"] = true, ["M"] = true,
-	["o"] = true, ["p"] = true, ["n"] = true, ["8"] = true, ["D"] = true, ["F"] = true, ["#"] = true,
-	["a"] = true, ["s"] = true, ["m"] = true, ["9"] = true, ["G"] = true, ["H"] = true, ["@"] = true,
-	["d"] = true, ["f"] = true, ["0"] = true, ["-"] = true, ["J"] = true, ["K"] = true, ["."] = true,
-	["g"] = true, ["h"] = true, ["1"] = true, ["_"] = true, ["L"] = true, ["Y"] = true,
-	["j"] = true, ["k"] = true, ["2"] = true, ["Q"] = true, ["W"] = true, ["X"] = true,
-	["l"] = true, ["y"] = true, ["3"] = true, ["E"] = true, ["R"] = true, ["C"] = true,
-}
--- End GUI 
-addEventHandler("onClientGUIClick",root,function()
-    if source == ChangeNameClose then
-        guiSetProperty( ChangeNameBG, "Visible", "False" )
-		showCursor(false)
-	elseif source == ChangeName then 
-        guiSetProperty( ShopMain, "Visible", "False" )
-        guiSetProperty( Shop, "Visible", "False" )
-        guiSetProperty( ChangeNameBG, "Visible", "True" )
-    elseif source == ChangeNameButton then
-        local NewName = guiGetText(ChangeNameEdit)
-        if NewName then
-            if #tostring( NewName ) > 2 then
-                for i=1 , tonumber(string.len(NewName)) do
-                    local NowCharacter = string.sub( NewName, i, i )
-                    if not supportedCharacters[NowCharacter] then
-                        exports["[4L]Notification"]:addNotification( "* Faghat Character Haye (( A - Z , 1 - 9 , # , @ , . , - , _  )) Mojaz Hastan! *" , 'error')
-                        return
-                    end
-                end
-                triggerServerEvent("RequestChangeName", localPlayer, NewName )
-            else
-                exports["[4L]Notification"]:addNotification( "* Esme Jadid Bayad Hadaghal 3 Character Bashad! *" , 'error')
-            end
-        else
-            exports["[4L]Notification"]:addNotification( "* Name Jadid Sahih Nist! *" , 'error')
-        end
-    elseif source == CheckNameButton then 
-        local NewName = guiGetText(ChangeNameEdit)
-		if NewName then
-			if #tostring( NewName ) > 2 then
-				for i=1 , tonumber(string.len(NewName)) do
-					local NowCharacter = string.sub( NewName, i, i )
-					if not supportedCharacters[NowCharacter] then
-						exports["[4L]Notification"]:addNotification( "* Faghat Character Haye (( A - Z , 1 - 9 , # , @ , . , - , _  )) Mojaz Hastan! *" , 'error')
-						return
-					end
-				end
-				triggerServerEvent("RequestCheckName", localPlayer, NewName )
-			else
-				exports["[4L]Notification"]:addNotification( "* Esme Jadid Bayad Hadaghal 3 Character Bashad! *" , 'error')
-			end
-		else
-			exports["[4L]Notification"]:addNotification( "* Name Jadid Sahih Nist! *" , 'error')
-        end
-    end
-end)
-
-addEventHandler("onColorPickerOK2", root,
-function(element, hex)
-triggerServerEvent("setColorName", getLocalPlayer(), getLocalPlayer(), hex)
-end)
-
-Setting = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
-addF1Header(Setting, 4, "SPAWN SETTINGS")
-
-Civilian = guiCreateStaticImage(sx*0.16, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawn_Civilian.png", false, Setting)
-Faction = guiCreateStaticImage(sx*0.32, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawn_FactionFamily.png", false, Setting)
-House = guiCreateStaticImage(sx*0.48, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawn_House.png", false, Setting)
-
--- The check PNG is a transparent overlay; matching each card's bounds keeps
--- its checkmark pinned to the card's upper-right corner.
-SpawnActiveCivilian = guiCreateStaticImage(sx*0.16, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawnactive.png", false, Setting)
-SpawnActiveFaction = guiCreateStaticImage(sx*0.32, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawnactive.png", false, Setting)
-SpawnActiveHouse = guiCreateStaticImage(sx*0.48, sy*0.3, sx*0.15, sy*0.225, "Imgs/spawnactive.png", false, Setting)
-guiSetProperty(SpawnActiveCivilian, "Visible", "False")
-guiSetProperty(SpawnActiveFaction, "Visible", "False")
-guiSetProperty(SpawnActiveHouse, "Visible", "False")
-
-local function setActiveSpawn(spawnID)
-    guiSetProperty(SpawnActiveCivilian, "Visible", tostring(tonumber(spawnID) or -1) == "0" and "True" or "False")
-    guiSetProperty(SpawnActiveFaction, "Visible", tostring(tonumber(spawnID) or -1) == "1" and "True" or "False")
-    guiSetProperty(SpawnActiveHouse, "Visible", tostring(tonumber(spawnID) or -1) == "2" and "True" or "False")
+Setting = guiCreateStaticImage(sx*0.08,sy*0.08,sx*0.84,sy*0.84,"Imgs/bg.png",false)
+addF1Header(Setting,3,"SPAWN SETTINGS")
+-- Spawn artwork is 150x100; transparent active-check overlay shares its bounds.
+local spawnCardW=0.16
+local spawnCardH=spawnCardW*1.5*(sx*0.84)/(sy*0.84)
+local spawnCardY=0.32
+Civilian=guiCreateStaticImage(0.15,spawnCardY,spawnCardW,spawnCardH,"Imgs/spawn_Civilian.png",true,Setting)
+Faction=guiCreateStaticImage(0.42,spawnCardY,spawnCardW,spawnCardH,"Imgs/spawn_FactionFamily.png",true,Setting)
+House=guiCreateStaticImage(0.69,spawnCardY,spawnCardW,spawnCardH,"Imgs/spawn_House.png",true,Setting)
+SpawnActiveCivilian=guiCreateStaticImage(0.15,spawnCardY,spawnCardW,spawnCardH,"Imgs/spawnactive.png",true,Setting)
+SpawnActiveFaction=guiCreateStaticImage(0.42,spawnCardY,spawnCardW,spawnCardH,"Imgs/spawnactive.png",true,Setting)
+SpawnActiveHouse=guiCreateStaticImage(0.69,spawnCardY,spawnCardW,spawnCardH,"Imgs/spawnactive.png",true,Setting)
+guiSetProperty(SpawnActiveCivilian,"Visible","False")
+guiSetProperty(SpawnActiveFaction,"Visible","False")
+guiSetProperty(SpawnActiveHouse,"Visible","False")
+local function setActiveSpawn(id)
+ id=tonumber(id) or -1
+ guiSetProperty(SpawnActiveCivilian,"Visible",id==0 and "True" or "False")
+ guiSetProperty(SpawnActiveFaction,"Visible",id==1 and "True" or "False")
+ guiSetProperty(SpawnActiveHouse,"Visible",id==2 and "True" or "False")
 end
-
-addEvent("F1SetSpawn", true)
-addEventHandler("F1SetSpawn", root, setActiveSpawn)
-
-ClickNext3 = guiCreateStaticImage(sx*0.41, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickNext.png", false, Setting)
-
-ClickBack2 = guiCreateStaticImage(sx*0.31, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Setting)
-
-addEventHandler("onClientMouseEnter", getRootElement(), function()
-	if (source == Civilian) then
-		guiSetAlpha(Civilian,0.5)
-		playClick()
-	elseif (source == Faction) then
-		guiSetAlpha(Faction,0.5)
-		playClick()
-	elseif (source == House) then
-		guiSetAlpha(House,0.5)
-		playClick()
-	elseif (source == ClickNext3) then
-		guiSetAlpha(ClickNext3,0.5)
-		playClick()
-	elseif (source == ClickBack2) then
-		guiSetAlpha(ClickBack2,0.5)
-		playClick()
-	end
-end)
-addEventHandler("onClientMouseLeave", getRootElement(), function()
-	if (source == Civilian) then
-		guiSetAlpha(Civilian,1)
-	elseif (source == Faction) then
-		guiSetAlpha(Faction,1)
-	elseif (source == House) then
-		guiSetAlpha(House,1)
-	elseif (source == ClickNext3) then
-		guiSetAlpha(ClickNext3,1)
-	elseif (source == ClickBack2) then
-		guiSetAlpha(ClickBack2,1)
-	end
-end)
-
--- Legacy VIP maket shop removed; use the dedicated MaketShop resource.
+addEvent("F1SetSpawn",true)
+addEventHandler("F1SetSpawn",root,setActiveSpawn)
+ClickNext3=guiCreateStaticImage(0.57,0.82,0.075,0.055,"Imgs/ClickNext.png",true,Setting)
+ClickBack2=guiCreateStaticImage(0.35,0.82,0.075,0.055,"Imgs/ClickBack.png",true,Setting)
+local function isSpawnOption(e) return e==Civilian or e==Faction or e==House end
+addEventHandler("onClientMouseEnter",root,function() if isSpawnOption(source) or source==ClickNext3 or source==ClickBack2 then guiSetAlpha(source,0.7); playClick() end end)
+addEventHandler("onClientMouseLeave",root,function() if isSpawnOption(source) or source==ClickNext3 or source==ClickBack2 then guiSetAlpha(source,1) end end)
 
 ---------------------------------------------------------------------- Skills ----------------------------------------------------------------------
 
-Skills = guiCreateStaticImage(sx*0.1, sy*0.05, sx*0.8, sy*0.9, "Imgs/bg.png", false)
-addF1Header(Skills, 5, "WEAPON SKILLS")
+Skills = guiCreateStaticImage(sx*0.08, sy*0.08, sx*0.84, sy*0.84, "Imgs/bg.png", false)
+addF1Header(Skills, 4, "WEAPON SKILLS")
 
-ClickBackSkills = guiCreateStaticImage(sx*0.31, sy*0.725+35, sx*0.08, sy*0.055, "Imgs/ClickBack.png", false, Skills)
+ClickBackSkills = guiCreateStaticImage(0.35, 0.82, 0.075, 0.055, "Imgs/ClickBack.png", true, Skills)
 
 SkillsGun = {}
 LabelSkillsGun = {}
@@ -425,66 +255,38 @@ end)
 
 ---------------------------------------------------------------------- Skills ----------------------------------------------------------------------
 
-addEventHandler("onClientGUIClick",getRootElement(),function()
-    if source == CarSlot then
-        triggerServerEvent("CarSlot", localPlayer, localPlayer)
-    elseif source == VIP7 then
-        triggerServerEvent("VIP7", localPlayer, localPlayer)
-    elseif source == VIP30 then
-        triggerServerEvent("VIP30", localPlayer, localPlayer)
-    elseif source == ColorName then
-        triggerServerEvent("ColorName", localPlayer, localPlayer)
-        exports["[4L]Cpicker2"]:openPicker(localPlayer, "#ffffff", "Change Color Name")
-    elseif source == ClearFP then
-        triggerServerEvent("ClearFP", localPlayer, localPlayer)
-    elseif source == Money then
-        triggerServerEvent("Money", localPlayer, localPlayer)
-    elseif source == SpeakerMonth then
-        triggerServerEvent("SpeakerMonth", localPlayer, localPlayer)
-    elseif source == SpeakerYear then
-        triggerServerEvent("SpeakerYear", localPlayer, localPlayer)
-    elseif source == ClickNext then
-        guiSetProperty(Status, "Visible", "False")
-        guiSetProperty(ShopMain, "Visible", "True")
-    elseif source == ShopMainNext then
-        guiSetProperty(ShopMain, "Visible", "False")
-        guiSetProperty(Setting, "Visible", "True")
-    elseif source == ShopMainBack then
-        guiSetProperty(ShopMain, "Visible", "False")
-        guiSetProperty(Status, "Visible", "True")
-    elseif source == ClickNext2 then
-        guiSetProperty(Shop, "Visible", "False")
-        guiSetProperty(Skills, "Visible", "True")
-    elseif source == ClickBack then
-        guiSetProperty(Shop, "Visible", "False")
-        guiSetProperty(Setting, "Visible", "True")
-    elseif source == ClickBack2 then
-        guiSetProperty(Setting, "Visible", "False")
-        guiSetProperty(ShopMain, "Visible", "True")
-    elseif source == ClickNext3 then
-        guiSetProperty(Setting, "Visible", "False")
-        guiSetProperty(Shop, "Visible", "True")
-    elseif source == ClickBackSkills then
-        guiSetProperty(Skills, "Visible", "False")
-        guiSetProperty(Shop, "Visible", "True")
-    elseif source == House then
-        triggerServerEvent("House", localPlayer, localPlayer)
-        guiSetProperty(Setting, "Visible", "False")
-        showCursor(false)
-    elseif source == Faction then
-        triggerServerEvent("Faction", localPlayer, localPlayer)
-        guiSetProperty(Setting, "Visible", "False")
-        showCursor(false)
-    elseif source == Civilian then
-        triggerServerEvent("Civilian", localPlayer, localPlayer)
-        guiSetProperty(Setting, "Visible", "False")
-        showCursor(false)
-    end
+addEventHandler("onClientGUIClick",root,function()
+ if source==CarSlot then
+  triggerServerEvent("CarSlot",localPlayer,localPlayer)
+ elseif source==ColorName then
+  triggerServerEvent("ColorName",localPlayer,localPlayer)
+  exports["[4L]Cpicker2"]:openPicker(localPlayer,"#ffffff","Change Color Name")
+ elseif source==ClearFP then
+  triggerServerEvent("ClearFP",localPlayer,localPlayer)
+ elseif source==ClickNext then
+  guiSetProperty(Status,"Visible","False"); guiSetProperty(ShopMain,"Visible","True")
+ elseif source==ShopMainNext then
+  guiSetProperty(ShopMain,"Visible","False"); guiSetProperty(Setting,"Visible","True")
+ elseif source==ShopMainBack then
+  guiSetProperty(ShopMain,"Visible","False"); guiSetProperty(Status,"Visible","True")
+ elseif source==ClickBack2 then
+  guiSetProperty(Setting,"Visible","False"); guiSetProperty(ShopMain,"Visible","True")
+ elseif source==ClickNext3 then
+  guiSetProperty(Setting,"Visible","False"); guiSetProperty(Skills,"Visible","True")
+ elseif source==ClickBackSkills then
+  guiSetProperty(Skills,"Visible","False"); guiSetProperty(Setting,"Visible","True")
+ elseif source==House then
+  triggerServerEvent("House",localPlayer,localPlayer); guiSetProperty(Setting,"Visible","False"); showCursor(false)
+ elseif source==Faction then
+  triggerServerEvent("Faction",localPlayer,localPlayer); guiSetProperty(Setting,"Visible","False"); showCursor(false)
+ elseif source==Civilian then
+  triggerServerEvent("Civilian",localPlayer,localPlayer); guiSetProperty(Setting,"Visible","False"); showCursor(false)
+ end
 end)
 
 guiSetProperty(Status,"Visible","False")
 guiSetProperty(ShopMain,"Visible","False")
-guiSetProperty(Shop,"Visible","False")
+
 guiSetProperty(Setting,"Visible","False")
 guiSetProperty(Skills,"Visible","False")
 local f1Open = false
@@ -494,10 +296,10 @@ local function closeF1()
     f1Open = false
     guiSetProperty(Status, "Visible", "False")
     guiSetProperty(ShopMain, "Visible", "False")
-    guiSetProperty(Shop, "Visible", "False")
+
     guiSetProperty(Setting, "Visible", "False")
     guiSetProperty(Skills, "Visible", "False")
-    if isElement(ChangeNameBG) then guiSetProperty(ChangeNameBG, "Visible", "False") end
+
     showCursor(false)
     setElementData(localPlayer, "disAll", false)
     showChat(true)
@@ -511,7 +313,7 @@ bindKey("F1", "down", function()
     f1Open = true
     guiSetProperty(Status, "Visible", "True")
     guiSetProperty(ShopMain, "Visible", "False")
-    guiSetProperty(Shop, "Visible", "False")
+
     guiSetProperty(Setting, "Visible", "False")
     guiSetProperty(Skills, "Visible", "False")
     showCursor(true)
