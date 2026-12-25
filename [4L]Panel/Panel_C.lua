@@ -207,7 +207,7 @@ end)
 
 -- VIP Shop: only Speaker packages are available for purchase.
 SpeakerMonth = guiCreateStaticImage(sx*0.21, sy*0.23, sx*0.19, sy*0.28, "Imgs/Speaker_1Month.png", false, Shop)
-SpeakerYear = guiCreateStaticImage(sx*0.41, sy*0.23, sx*0.19, sy*0.28, "Imgs/SpeakerYear.png", false, Shop)
+SpeakerYear = guiCreateStaticImage(sx*0.41, sy*0.23, sx*0.19, sy*0.28, "Imgs/Speaker_Lifetime.png", false, Shop)
 
 addEventHandler("onClientMouseEnter", getRootElement(), function()
     if source == SpeakerMonth or source == SpeakerYear then
