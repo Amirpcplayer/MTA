@@ -400,7 +400,6 @@ local function closeF1()
     f1Open = false
     guiSetProperty(Status, "Visible", "False")
     guiSetProperty(ShopMain, "Visible", "False")
-    guiSetProperty(ShopMain, "Visible", "False")
     guiSetProperty(Shop, "Visible", "False")
     guiSetProperty(Setting, "Visible", "False")
     guiSetProperty(Skills, "Visible", "False")
@@ -417,6 +416,7 @@ bindKey("F1", "down", function()
     if f1Open then closeF1(); return end
     f1Open = true
     guiSetProperty(Status, "Visible", "True")
+    guiSetProperty(ShopMain, "Visible", "False")
     guiSetProperty(Shop, "Visible", "False")
     guiSetProperty(Setting, "Visible", "False")
     guiSetProperty(Skills, "Visible", "False")
