@@ -144,6 +144,7 @@ setElementInterior(npc, BOT.int)
 setElementDimension(npc, BOT.dim)
 setElementFrozen(npc, true)
 setPedAnimation(npc, "GANGS", "prtial_gngtlkA", -1, true, false, false, false)
+-- Optional guard-like stance found in GTA SA: COP_AMBIENT / Coplook_nod (hands crossed).
 
 local npcZone = createColSphere(BOT.x, BOT.y, BOT.z, 2.4)
 setElementInterior(npcZone, BOT.int)
