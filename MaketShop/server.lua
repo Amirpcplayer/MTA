@@ -196,6 +196,62 @@ local npcZone = createColSphere(BOT.x, BOT.y, BOT.z, 2.4)
 setElementInterior(npcZone, BOT.int)
 setElementDimension(npcZone, BOT.dim)
 
+-- Safe Zone for the complete Maket Shop room.
+-- Players inside this area cannot damage anyone or fire weapons.
+-- The shop NPC is always protected from damage, including damage from outside.
+local safeZone = createColSphere(BOT.x, BOT.y, BOT.z, 18)
+setElementInterior(safeZone, BOT.int)
+setElementDimension(safeZone, BOT.dim)
+local safePlayers = {}
+
+local function setShopSafeState(player, state)
+    if not isElement(player) or getElementType(player) ~= "player" then return end
+    safePlayers[player] = state and true or nil
+    if state then
+        setPedWeaponSlot(player, 0)
+    end
+    triggerClientEvent(player, "maket:safezone", resourceRoot, state == true)
+end
+
+addEventHandler("onColShapeHit", safeZone, function(element, matchingDimension)
+    if matchingDimension and isElement(element) and getElementType(element) == "player" then
+        setShopSafeState(element, true)
+    end
+end)
+
+addEventHandler("onColShapeLeave", safeZone, function(element)
+    if isElement(element) and getElementType(element) == "player" then
+        setShopSafeState(element, false)
+    end
+end)
+
+-- Protect the NPC unconditionally.
+addEventHandler("onPedDamage", npc, function()
+    cancelEvent()
+end)
+
+-- Safe-zone damage protection for players.
+addEventHandler("onPlayerDamage", root, function(attacker)
+    if safePlayers[source] or (isElement(attacker) and getElementType(attacker) == "player" and safePlayers[attacker]) then
+        cancelEvent()
+    end
+end)
+
+-- Server-side backup: bullets are rejected even if a modified client fires.
+addEventHandler("onPlayerWeaponFire", root, function()
+    if safePlayers[source] then
+        cancelEvent()
+        setPedWeaponSlot(source, 0)
+    end
+end)
+
+-- Cover players who are already inside when the resource starts.
+addEventHandler("onResourceStart", resourceRoot, function()
+    for _, player in ipairs(getElementsWithinColShape(safeZone, "player")) do
+        setShopSafeState(player, true)
+    end
+end)
+
 addEventHandler("onColShapeHit", npcZone, function(hit, matchingDimension)
     if not matchingDimension or not isElement(hit) or getElementType(hit) ~= "player" then return end
     if getElementInterior(hit) ~= BOT.int or getElementDimension(hit) ~= BOT.dim then return end
@@ -319,5 +375,5 @@ end)
 
 addEventHandler("onPlayerQuit", root, function()
     destroyAttachments(source)
-    owned[source], mode[source], nearNPC[source] = nil, nil, nil
+    owned[source], mode[source], nearNPC[source], safePlayers[source] = nil, nil, nil, nil
 end)
