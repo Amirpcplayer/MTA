@@ -1,0 +1,11 @@
+# MaketShop install
+
+1. Import `database/updates/004_maket_shop.sql` into the same MySQL database used by `[4L]Accounts`.
+2. Copy the `MaketShop` resource folder into the server's `resources` directory.
+3. Ensure these resources are started before MaketShop: `[4L]Accounts`, `[4L]Gold-System`, and `[4L]Attach`.
+4. Start the resource from the MTA server console: `start MaketShop`.
+5. Restart `[4L]Cuff` after updating its scripts and meta file.
+
+The shop uses the existing account ID (`pID`) and Gold balance. Purchased items are stored in `player_makets`; only one accessory is active on the character at a time. Use `/bag` to toggle owned items.
+
+The vehicle-fleet duty restriction and ID fixes are in the same working branch. Test on a staging server before merging this branch into `main`.
