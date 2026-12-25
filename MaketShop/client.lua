@@ -115,14 +115,14 @@ local function restoreHud()
     end
     hiddenPlayers = {}
     showChat(true)
+    -- Reset GTA HUD visibility first, then restore each component's exact prior state.
+    setPlayerHudComponentVisible("all", true)
     if savedHud then
         for component, wasVisible in pairs(savedHud) do
             if component ~= "all" then
                 setPlayerHudComponentVisible(component, wasVisible)
             end
         end
-    else
-        setPlayerHudComponentVisible("all", true)
     end
     savedHud = nil
 
