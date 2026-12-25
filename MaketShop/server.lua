@@ -243,11 +243,27 @@ addEventHandler("maket:toggle", resourceRoot, function(key)
     triggerClientEvent(player,"maket:owned",resourceRoot,owned[player])
 end)
 
--- Close the shop UI when the player leaves the MaketShop interior via Biz.
+-- Keep accessory objects in the same interior/dimension as their owner.
+local function refreshPlayerAttachments(player)
+    if not owned[player] then return end
+    for _, key in ipairs(order) do
+        if owned[player][key] then
+            applyItem(player, key)
+        end
+    end
+end
+
 addEventHandler("onElementInteriorChange", root, function()
-    if getElementType(source) == "player" and mode[source]
-        and getElementInterior(source) ~= SHOP.int then
+    if getElementType(source) ~= "player" then return end
+    refreshPlayerAttachments(source)
+    if mode[source] and getElementInterior(source) ~= SHOP.int then
         closeShop(source)
+    end
+end)
+
+addEventHandler("onElementDimensionChange", root, function()
+    if getElementType(source) == "player" then
+        refreshPlayerAttachments(source)
     end
 end)
 
