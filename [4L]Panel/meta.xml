@@ -29,6 +29,19 @@
     <file src="Imgs/SpeakerMonth.png" type="client" />
     <file src="Imgs/SpeakerYear.png" type="client" />
     <file src="Imgs/bg.png" type="client" />
+    <!-- Custom F1 PNG UI frames -->
+    <file src="Imgs/UI/f1_frame.png" type="client" />
+    <file src="Imgs/UI/stat_card.png" type="client" />
+    <file src="Imgs/UI/stat_card_active.png" type="client" />
+    <file src="Imgs/UI/header_strip.png" type="client" />
+    <file src="Imgs/UI/section_title.png" type="client" />
+    <file src="Imgs/UI/shop_card.png" type="client" />
+    <file src="Imgs/UI/shop_card_active.png" type="client" />
+    <file src="Imgs/UI/spawn_card.png" type="client" />
+    <file src="Imgs/UI/detail_strip.png" type="client" />
+    <file src="Imgs/UI/avatar_frame.png" type="client" />
+    <file src="Imgs/UI/close_button.png" type="client" />
+    <file src="Imgs/UI/section_divider.png" type="client" />
     <file src="Imgs/Clear30FP.png" type="client" />
     <file src="Imgs/ColorrName.png" type="client" />
     <file src="Imgs/Speaker_1Month.png" type="client" />
